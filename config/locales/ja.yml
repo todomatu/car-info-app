@@ -4,6 +4,8 @@ ja:
       car: 車
       grade: グレード
       spec_value: スペック値
+      location: ロケーション
+      car_location: 車のロケーション
     attributes:
       car:
         name: 車名
@@ -53,6 +55,21 @@ ja:
         updated_at: 更新日
       spec_comment:
         content: コメント内容
+        created_at: 登録日
+        updated_at: 更新日
+      location:
+        name: ロケーション名
+        latitude: 緯度
+        longitude: 経度
+        description: 説明
+        location_type: タイプ
+        created_at: 登録日
+        updated_at: 更新日
+      car_location:
+        car_id: 車
+        location_id: ロケーション
+        visited_date: 訪問日
+        notes: メモ
         created_at: 登録日
         updated_at: 更新日
     errors:
@@ -122,3 +139,17 @@ ja:
     article: 記事情報
     prediction: 予測情報
     ai_research: AI調べ
+  location_types:
+    dealership: ディーラー
+    showroom: ショールーム
+    track: サーキット
+    test_facility: テスト施設
+    garage: ガレージ
+    service_center: サービスセンター
+    parking_area: 駐車場
+    other: その他
+  locations:
+    messages:
+      created: ロケーション情報を追加しました
+      updated: ロケーション情報を更新しました
+      deleted: ロケーション情報を削除しました

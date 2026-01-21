@@ -1,0 +1,14 @@
+<div class="container">
+  <div class="page-header">
+    <h1>📍 ロケーション編集</h1>
+    <p class="breadcrumb">
+      <%= link_to "ロケーション", locations_path %> >
+      <%= link_to @location.name, location_path(@location) %> >
+      編集
+    </p>
+  </div>
+
+  <div class="form-container" style="max-width: 500px; margin: 0 auto;">
+    <%= render 'form', location: @location %>
+  </div>
+</div>
