@@ -1,6 +1,8 @@
 class Car < ApplicationRecord
   has_many :grades, dependent: :destroy
   has_many :spec_values, through: :grades
+  has_many :article_cars, dependent: :destroy
+  has_many :articles, through: :article_cars
   has_many_attached :images
 
   validates :name, presence: true

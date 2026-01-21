@@ -1,0 +1,111 @@
+<% content_for :title, '気になる記事' %>
+
+<div class="page-header">
+  <h1>📰 気になる記事</h1>
+  <% if @selected_car %>
+    <span class="filter-badge">
+      <%= @selected_car.maker %> <%= @selected_car.name %> の記事
+      <%= link_to "✕", articles_path, class: "clear-filter" %>
+    </span>
+  <% end %>
+</div>
+
+<% if notice.present? %>
+  <div class="notice"><%= notice %></div>
+<% end %>
+
+<!-- 車でフィルタリング -->
+<div class="article-filter">
+  <label>車で絞り込み:</label>
+  <%= select_tag :car_filter,
+      options_from_collection_for_select(@cars, :id, ->(c) { "#{c.maker} #{c.name}" }, params[:car_id]),
+      include_blank: "すべての記事",
+      onchange: "window.location.href = this.value ? '/articles?car_id=' + this.value : '/articles'" %>
+</div>
+
+<!-- 新規記事追加フォーム -->
+<div class="article-form-section">
+  <%= form_with model: @new_article, class: "article-form" do |f| %>
+    <% if @new_article.errors.any? %>
+      <div class="error-messages">
+        <h3><%= pluralize(@new_article.errors.count, "件") %>のエラーがあります</h3>
+        <ul>
+          <% @new_article.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="form-group">
+      <%= f.label :url, "記事のURL" %>
+      <%= f.url_field :url, placeholder: "https://example.com/article", required: true %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :title, "タイトル" %>
+      <%= f.text_field :title, placeholder: "タイトル（空欄で自動取得）" %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :comment, "コメント" %>
+      <%= f.text_area :comment, rows: 3, placeholder: "記事についてのコメント（任意）" %>
+    </div>
+
+    <!-- 車との紐付け（複数選択可） -->
+    <div class="form-group">
+      <label>関連する車（任意・複数選択可）</label>
+      <div class="car-checkboxes">
+        <% @cars.each do |car| %>
+          <%= check_box_tag "car_ids[]", car.id, false, id: "car_#{car.id}" %>
+          <%= label_tag "car_#{car.id}", "#{car.maker} #{car.name}" %>
+        <% end %>
+      </div>
+    </div>
+
+    <%= f.submit "保存", class: "btn btn-primary" %>
+  <% end %>
+</div>
+
+<!-- 記事一覧（掲示板風） -->
+<div class="article-board">
+  <% if @articles.any? %>
+    <% @articles.each do |article| %>
+      <div class="article-item">
+        <div class="article-header">
+          <a href="<%= article.url %>" target="_blank" rel="noopener noreferrer" class="article-link">
+            <%= article.title.presence || article.url.truncate(50) %>
+          </a>
+          <span class="article-date"><%= l(article.created_at, format: :short) rescue article.created_at.strftime("%Y/%m/%d") %></span>
+        </div>
+
+        <!-- 紐付けられた車を表示 -->
+        <% if article.cars.any? %>
+          <div class="article-cars">
+            <% article.cars.each do |car| %>
+              <%= link_to "#{car.maker} #{car.name}", car_path(car), class: "car-badge" %>
+            <% end %>
+          </div>
+        <% end %>
+
+        <% if article.comment.present? %>
+          <div class="article-comment">
+            <%= simple_format article.comment %>
+          </div>
+        <% end %>
+
+        <div class="article-actions">
+          <%= link_to "削除", article_path(article), method: :delete,
+              data: { turbo_confirm: "この記事を削除しますか？" }, class: "btn btn-small btn-danger" %>
+        </div>
+      </div>
+    <% end %>
+  <% else %>
+    <div class="empty-state">
+      <p>記事がまだ登録されていません。</p>
+      <p>気になる記事のURLを登録して、後で読むことができます。</p>
+    </div>
+  <% end %>
+</div>
+
+<%= paginate @articles %>
