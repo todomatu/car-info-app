@@ -1,0 +1,8 @@
+# ArticleCar フィクスチャ
+landcruiser_review_link:
+  article: landcruiser_review
+  car: toyota_landcruiser
+
+gt_r_news_link:
+  article: gt_r_news
+  car: nissan_gt_r

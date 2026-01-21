@@ -1,0 +1,22 @@
+# SpecTag フィクスチャ
+landcruiser_engine_official:
+  spec_value: landcruiser_engine
+  tag_type: official
+  source_url: https://toyota.jp/landcruiser
+
+landcruiser_displacement_article:
+  spec_value: landcruiser_displacement
+  tag_type: article
+  source_url: https://example.com/review
+
+civic_engine_unofficial:
+  spec_value: civic_engine
+  tag_type: unofficial
+
+gt_r_horsepower_ai:
+  spec_value: gt_r_horsepower
+  tag_type: ai_research
+
+gt_r_drive_prediction:
+  spec_value: gt_r_drive_system
+  tag_type: prediction

@@ -1,0 +1,12 @@
+# SpecComment フィクスチャ
+landcruiser_engine_comment:
+  spec_value: landcruiser_engine
+  content: 新開発のV35A-FTSエンジンを搭載
+
+civic_engine_comment:
+  spec_value: civic_engine
+  content: VTECターボを採用
+
+gt_r_horsepower_comment:
+  spec_value: gt_r_horsepower
+  content: 2024年モデルで出力アップ

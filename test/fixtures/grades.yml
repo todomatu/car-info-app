@@ -1,0 +1,24 @@
+# Grade フィクスチャ
+landcruiser_base:
+  car: toyota_landcruiser
+  name: GX
+  model_code: VJA300W
+  is_base_grade: true
+
+landcruiser_top:
+  car: toyota_landcruiser
+  name: ZX
+  model_code: VJA300W-TBZX
+  is_base_grade: false
+
+civic_base:
+  car: honda_civic
+  name: LX
+  model_code: FL1
+  is_base_grade: true
+
+gt_r_base:
+  car: nissan_gt_r
+  name: Pure Edition
+  model_code: R35
+  is_base_grade: true

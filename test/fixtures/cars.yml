@@ -1,0 +1,31 @@
+# Car フィクスチャ
+toyota_landcruiser:
+  name: ランドクルーザー
+  maker: トヨタ
+  year: 2023
+  body_type: SUV
+  rating: 5
+  quick_note: 本格オフローダー
+  detailed_note: 信頼性の高い4WDシステム
+  reference_url: https://example.com/landcruiser
+
+honda_civic:
+  name: シビック
+  maker: ホンダ
+  year: 2022
+  body_type: セダン
+  rating: 4
+  quick_note: スポーティなセダン
+
+nissan_gt_r:
+  name: GT-R
+  maker: 日産
+  year: 2024
+  body_type: クーペ
+  rating: 5
+
+car_without_rating:
+  name: テスト車
+  maker: テストメーカー
+  year: 2020
+  body_type: その他
