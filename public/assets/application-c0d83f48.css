@@ -1,0 +1,887 @@
+/* ==============================================
+   Car Info - 私の車図鑑
+   スタイルガイドに基づくデザイン
+   テーマ：ヴィンテージ図鑑・スクラップブック
+   ============================================== */
+
+/* CSS変数 */
+:root {
+  /* カラー - 背景 */
+  --color-bg-paper: #FFFEF5;
+  --color-bg-cream: #F5F0E1;
+  --color-bg-old-paper: #EDE6D6;
+
+  /* カラー - テキスト */
+  --color-text-primary: #3D3229;
+  --color-text-heading: #5C4033;
+  --color-text-secondary: #7A7067;
+
+  /* カラー - アクセント */
+  --color-accent-green: #2D5A45;
+  --color-accent-green-hover: #234836;
+  --color-accent-blue: #1E4A6E;
+  --color-accent-red: #A04030;
+  --color-accent-gold: #C9A227;
+  --color-accent-olive: #5A7247;
+
+  /* カラー - ボーダー・装飾 */
+  --color-border: #D4C4A8;
+  --color-border-dark: #C9B896;
+  --color-shadow: rgba(93, 64, 51, 0.1);
+
+  /* タイポグラフィ */
+  --font-heading: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-body: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", sans-serif;
+  --font-secondary: "Noto Sans JP", "Hiragino Sans", sans-serif;
+
+  /* スペーシング */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+
+  /* その他 */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --max-width: 1000px;
+}
+
+/* リセット・ベース */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg-paper);
+  color: var(--color-text-primary);
+  font-size: 15px;
+  line-height: 1.7;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+}
+
+/* ==============================================
+   ヘッダー - 図鑑の表紙風
+   ============================================== */
+.site-header {
+  background-color: var(--color-bg-old-paper);
+  padding: var(--space-xl) 0 var(--space-lg);
+  text-align: center;
+  border-bottom: 2px solid var(--color-border-dark);
+  position: relative;
+}
+
+.site-title {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: 0.05em;
+}
+
+.site-title a {
+  color: var(--color-text-heading);
+  text-decoration: none;
+}
+
+.site-title a:hover {
+  color: var(--color-accent-green);
+}
+
+.site-tagline {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  margin-top: var(--space-sm);
+  letter-spacing: 0.1em;
+}
+
+.header-decoration {
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background-color: var(--color-accent-green);
+}
+
+/* ==============================================
+   フッター - 本の奥付風
+   ============================================== */
+.site-footer {
+  background-color: var(--color-text-heading);
+  color: var(--color-bg-cream);
+  padding: var(--space-xl) 0;
+  margin-top: auto;
+  text-align: center;
+  font-family: var(--font-heading);
+}
+
+.site-footer p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.site-footer .footer-sub {
+  font-size: 12px;
+  opacity: 0.8;
+  margin-top: var(--space-xs);
+}
+
+/* ==============================================
+   メインコンテンツ
+   ============================================== */
+main {
+  flex: 1;
+  padding: var(--space-2xl) 0;
+}
+
+/* ページヘッダー */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-xl);
+  padding-bottom: var(--space-lg);
+  border-bottom: 1px solid var(--color-border);
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.page-header h1 {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--color-text-heading);
+  margin: 0;
+}
+
+.page-header .actions {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+/* ==============================================
+   ボタン - ラベル・しおり風
+   ============================================== */
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid var(--color-border);
+  background-color: transparent;
+  color: var(--color-text-heading);
+  transition: all 0.2s ease;
+}
+
+.btn:hover {
+  background-color: var(--color-bg-cream);
+  border-color: var(--color-border-dark);
+}
+
+.btn-primary {
+  background-color: var(--color-accent-green);
+  border-color: var(--color-accent-green);
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-accent-green-hover);
+  border-color: var(--color-accent-green-hover);
+}
+
+.btn-secondary {
+  background-color: var(--color-bg-cream);
+  border-color: var(--color-border);
+  color: var(--color-text-heading);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-bg-old-paper);
+}
+
+.btn-danger {
+  background-color: var(--color-accent-red);
+  border-color: var(--color-accent-red);
+  color: white;
+}
+
+.btn-danger:hover {
+  opacity: 0.9;
+}
+
+.btn-small {
+  padding: 6px 14px;
+  font-size: 13px;
+}
+
+/* ==============================================
+   通知・アラート
+   ============================================== */
+.notice {
+  background-color: #f0f5ed;
+  border: 1px solid var(--color-accent-olive);
+  color: var(--color-accent-green);
+  padding: var(--space-md);
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--space-xl);
+  font-size: 14px;
+}
+
+.error-messages {
+  background-color: #fdf2f0;
+  border: 1px solid var(--color-accent-red);
+  color: var(--color-accent-red);
+  padding: var(--space-md);
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--space-xl);
+}
+
+.error-messages h3 {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: var(--space-sm);
+}
+
+.error-messages ul {
+  margin-left: var(--space-lg);
+  font-size: 14px;
+}
+
+/* ==============================================
+   車一覧 - 図鑑の目次風
+   ============================================== */
+.car-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--space-lg);
+}
+
+/* カード - 図鑑の1ページ風 */
+.car-card {
+  background-color: var(--color-bg-cream);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-lg);
+  transition: all 0.2s ease;
+  box-shadow: 2px 2px 8px var(--color-shadow);
+}
+
+.car-card:hover {
+  box-shadow: 4px 4px 12px var(--color-shadow);
+  transform: translateY(-2px);
+}
+
+.car-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px dashed var(--color-border);
+}
+
+.car-card-header h2 {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.car-card-header h2 a {
+  color: var(--color-text-heading);
+  text-decoration: none;
+}
+
+.car-card-header h2 a:hover {
+  color: var(--color-accent-blue);
+}
+
+.rating {
+  color: var(--color-accent-gold);
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.car-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-md);
+}
+
+.car-card-meta .meta-item {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.car-card-note {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-md);
+  padding: var(--space-md);
+  background-color: var(--color-bg-paper);
+  border-left: 3px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  line-height: 1.6;
+}
+
+.car-card-note p {
+  margin: 0;
+}
+
+.car-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-border);
+}
+
+.car-card-footer .updated-at {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  font-family: var(--font-secondary);
+}
+
+.car-card-footer .actions {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+/* 空の状態 */
+.empty-state {
+  text-align: center;
+  padding: var(--space-2xl);
+  color: var(--color-text-secondary);
+  background-color: var(--color-bg-cream);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.empty-state p {
+  margin-bottom: var(--space-sm);
+}
+
+.empty-state p:last-child {
+  margin-bottom: 0;
+}
+
+/* ==============================================
+   車詳細 - 図鑑の見開きページ風
+   ============================================== */
+.car-detail {
+  background-color: var(--color-bg-cream);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-xl);
+  box-shadow:
+    inset 0 0 30px rgba(0,0,0,0.02),
+    2px 2px 8px var(--color-shadow);
+}
+
+.detail-section {
+  margin-bottom: var(--space-xl);
+  padding-bottom: var(--space-xl);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.detail-section:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.detail-section h2 {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-text-heading);
+  margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-sm);
+  border-bottom: 2px solid var(--color-accent-green);
+  display: inline-block;
+}
+
+.detail-list {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.detail-item {
+  display: flex;
+  gap: var(--space-lg);
+  padding: var(--space-sm) 0;
+}
+
+.detail-item dt {
+  font-weight: 500;
+  min-width: 120px;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+.detail-item dd {
+  color: var(--color-text-primary);
+  font-size: 15px;
+}
+
+.note-content {
+  background-color: var(--color-bg-paper);
+  padding: var(--space-lg);
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--color-accent-green);
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+.note-content p {
+  margin-bottom: var(--space-md);
+}
+
+.note-content p:last-child {
+  margin-bottom: 0;
+}
+
+.detail-meta {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  font-family: var(--font-secondary);
+}
+
+.detail-meta p {
+  margin-bottom: var(--space-xs);
+}
+
+/* 削除ゾーン */
+.danger-zone {
+  margin-top: var(--space-xl);
+  padding-top: var(--space-xl);
+  border-top: 1px dashed var(--color-border);
+  text-align: right;
+}
+
+/* ==============================================
+   フォーム - 罫線ノート風
+   ============================================== */
+.car-form {
+  background-color: var(--color-bg-cream);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-xl);
+  box-shadow: 2px 2px 8px var(--color-shadow);
+}
+
+.form-section {
+  margin-bottom: var(--space-xl);
+  padding-bottom: var(--space-xl);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.form-section:last-of-type {
+  border-bottom: none;
+  margin-bottom: var(--space-lg);
+  padding-bottom: 0;
+}
+
+.form-section h3 {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text-heading);
+  margin-bottom: var(--space-lg);
+  padding-left: var(--space-sm);
+  border-left: 3px solid var(--color-accent-green);
+}
+
+.form-group {
+  margin-bottom: var(--space-lg);
+}
+
+.form-group:last-child {
+  margin-bottom: 0;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: var(--space-sm);
+  color: var(--color-text-heading);
+  font-size: 14px;
+}
+
+.form-group .hint {
+  display: block;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-sm);
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group input[type="url"],
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  border: none;
+  border-bottom: 2px solid var(--color-border);
+  border-radius: 0;
+  background-color: var(--color-bg-paper);
+  font-size: 15px;
+  font-family: var(--font-body);
+  color: var(--color-text-primary);
+  transition: border-color 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-bottom-color: var(--color-accent-green);
+  background-color: #FFFFF8;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: var(--color-border);
+}
+
+.form-group select {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%237A7067' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--space-md) center;
+  padding-right: var(--space-xl);
+  appearance: none;
+}
+
+.form-group textarea {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  resize: vertical;
+  min-height: 80px;
+  line-height: 1.8;
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 27px,
+    var(--color-border) 27px,
+    var(--color-border) 28px
+  );
+  background-position: 0 var(--space-sm);
+}
+
+.form-group textarea:focus {
+  border-color: var(--color-accent-green);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+}
+
+/* 星評価入力 */
+.rating-input {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.rating-input input[type="radio"] {
+  display: none;
+}
+
+.rating-input .rating-label {
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  color: var(--color-border-dark);
+  background-color: var(--color-bg-paper);
+  transition: all 0.2s ease;
+  font-size: 14px;
+}
+
+.rating-input input[type="radio"]:checked + .rating-label {
+  background-color: var(--color-accent-gold);
+  color: white;
+  border-color: var(--color-accent-gold);
+}
+
+.rating-input .rating-label:hover {
+  background-color: #FFF8E7;
+  border-color: var(--color-accent-gold);
+}
+
+/* 安全装備選択（評価UIと統一） */
+.feature-input {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.feature-input input[type="checkbox"] {
+  display: none;
+}
+
+.feature-input .feature-label {
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  color: var(--color-border-dark);
+  background-color: var(--color-bg-paper);
+  transition: all 0.2s ease;
+  font-size: 14px;
+}
+
+.feature-input input[type="checkbox"]:checked + .feature-label {
+  background-color: var(--color-accent-green);
+  color: white;
+  border-color: var(--color-accent-green);
+}
+
+.feature-input .feature-label:hover {
+  background-color: #f0f5ed;
+  border-color: var(--color-accent-green);
+}
+
+/* 安全装備タグ（詳細画面表示用） */
+.feature-tags {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.feature-tag {
+  display: inline-block;
+  padding: var(--space-xs) var(--space-md);
+  background-color: var(--color-accent-green);
+  color: white;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+}
+
+.form-actions {
+  display: flex;
+  gap: var(--space-md);
+  padding-top: var(--space-lg);
+  border-top: 1px dashed var(--color-border);
+}
+
+/* ==============================================
+   レスポンシブ対応
+   ============================================== */
+@media (max-width: 899px) {
+  .car-list {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+}
+
+@media (max-width: 599px) {
+  :root {
+    --space-lg: 20px;
+    --space-xl: 28px;
+    --space-2xl: 40px;
+  }
+
+  .container {
+    padding: 0 var(--space-md);
+  }
+
+  .site-title {
+    font-size: 24px;
+  }
+
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .page-header h1 {
+    font-size: 20px;
+  }
+
+  .car-list {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-item {
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .detail-item dt {
+    min-width: auto;
+  }
+
+  .car-detail,
+  .car-form {
+    padding: var(--space-lg);
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .form-actions .btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* ==============================================
+   ユーティリティ
+   ============================================== */
+a {
+  color: var(--color-accent-blue);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* スクロールバー */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-border-dark);
+}
+
+/* ==============================================
+   画像ギャラリー
+   ============================================== */
+.image-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-md);
+}
+
+.gallery-item {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background-color: var(--color-bg-paper);
+}
+
+.gallery-image {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  display: block;
+}
+
+/* フォーム内の画像プレビュー */
+.image-preview-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.image-preview-item {
+  width: 100px;
+  height: 100px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.preview-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ==============================================
+   チェックボックス
+   ============================================== */
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.checkbox-group input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-accent-green);
+  cursor: pointer;
+}
+
+.checkbox-group label {
+  display: inline;
+  margin-bottom: 0;
+  cursor: pointer;
+}
+
+/* ==============================================
+   ファイル入力
+   ============================================== */
+.file-input {
+  padding: var(--space-md);
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-paper);
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.file-input:hover {
+  border-color: var(--color-accent-green);
+}
+
+.file-input:focus {
+  outline: none;
+  border-color: var(--color-accent-green);
+}
+
+/* ==============================================
+   レスポンシブ - 画像ギャラリー
+   ============================================== */
+@media (max-width: 599px) {
+  .image-gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gallery-image {
+    height: 120px;
+  }
+}

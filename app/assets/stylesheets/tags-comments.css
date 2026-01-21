@@ -1,0 +1,346 @@
+/* ==============================================
+   Tags and Comments - タグとコメント表示用スタイル
+   ============================================== */
+
+/* タグスタイル */
+.spec-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 500;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+.spec-tag--official {
+  background: var(--color-accent-green);
+  color: white;
+}
+
+.spec-tag--unofficial {
+  background: #E67E22;
+  color: white;
+}
+
+.spec-tag--article {
+  background: var(--color-accent-blue);
+  color: white;
+}
+
+.spec-tag--prediction {
+  background: #7A7067;
+  color: white;
+}
+
+.spec-tag--ai_research {
+  background: #8E44AD;
+  color: white;
+}
+
+.spec-tag a {
+  color: white;
+  text-decoration: none;
+  margin-left: 4px;
+}
+
+.spec-tag a:hover {
+  opacity: 0.8;
+}
+
+/* 付箋風コメント表示 */
+.spec-comment-indicator {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background: #FFE066;
+  border-radius: 2px;
+  cursor: pointer;
+  position: relative;
+  margin-left: 8px;
+  vertical-align: middle;
+  text-align: center;
+  line-height: 16px;
+  font-size: 12px;
+}
+
+.spec-comment-indicator:hover {
+  background: #FFD700;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.spec-comment-popup {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 200px;
+  padding: 12px;
+  background: #FFFACD;
+  border: 1px solid #E6D85C;
+  border-radius: 4px;
+  box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1);
+  display: none;
+  z-index: 100;
+  margin-top: 8px;
+  animation: fadeIn 0.2s ease;
+}
+
+.spec-comment-indicator:hover .spec-comment-popup {
+  display: block;
+}
+
+.spec-comment-popup p {
+  margin: 0;
+  padding: 4px 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #333;
+}
+
+.spec-comment-popup p:not(:last-child) {
+  border-bottom: 1px dashed #E6D85C;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+}
+
+/* タグ・コメント付きのspec item */
+.spec-item {
+  padding: var(--space-sm) 0;
+}
+
+.spec-item dt {
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+.spec-item dd {
+  color: var(--color-text-primary);
+  font-size: 15px;
+  margin-left: 0;
+  padding-left: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.spec-item dd .spec-value {
+  word-break: break-word;
+}
+
+/* フォーム - タグ・コメント入力 */
+.spec-field {
+  padding: var(--space-md) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.spec-field:last-child {
+  border-bottom: none;
+}
+
+.spec-field label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: var(--space-sm);
+  color: var(--color-text-heading);
+  font-size: 14px;
+}
+
+.spec-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.spec-input-group input[type="text"],
+.spec-input-group input[type="url"] {
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  border: none;
+  border-bottom: 2px solid var(--color-border);
+  border-radius: 0;
+  background-color: var(--color-bg-paper);
+  font-size: 14px;
+  font-family: var(--font-body);
+  color: var(--color-text-primary);
+  transition: border-color 0.2s ease;
+}
+
+.spec-input-group input:focus {
+  outline: none;
+  border-bottom-color: var(--color-accent-green);
+  background-color: #FFFFF8;
+}
+
+/* タグ選択 */
+.tag-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  padding: var(--space-sm) 0;
+}
+
+.tag-selector input[type="checkbox"] {
+  display: none;
+}
+
+.tag-selector .tag-label {
+  display: inline-block;
+  padding: 4px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 12px;
+  background-color: var(--color-bg-paper);
+  transition: all 0.2s ease;
+}
+
+.tag-selector input[type="checkbox"]:checked + .tag-label {
+  color: white;
+  border-color: var(--color-accent-green);
+}
+
+.tag-selector .tag-label--official {
+  border-color: var(--color-accent-green);
+}
+
+.tag-selector input[type="checkbox"]:checked + .tag-label--official {
+  background-color: var(--color-accent-green);
+}
+
+.tag-selector .tag-label--unofficial {
+  border-color: #E67E22;
+}
+
+.tag-selector input[type="checkbox"]:checked + .tag-label--unofficial {
+  background-color: #E67E22;
+}
+
+.tag-selector .tag-label--article {
+  border-color: var(--color-accent-blue);
+}
+
+.tag-selector input[type="checkbox"]:checked + .tag-label--article {
+  background-color: var(--color-accent-blue);
+}
+
+.tag-selector .tag-label--prediction {
+  border-color: #7A7067;
+}
+
+.tag-selector input[type="checkbox"]:checked + .tag-label--prediction {
+  background-color: #7A7067;
+}
+
+.tag-selector .tag-label--ai_research {
+  border-color: #8E44AD;
+}
+
+.tag-selector input[type="checkbox"]:checked + .tag-label--ai_research {
+  background-color: #8E44AD;
+}
+
+/* ソースURL入力 */
+.source-url-input {
+  display: none;
+  margin-top: var(--space-sm);
+}
+
+.source-url-input.active {
+  display: block;
+}
+
+/* コメント入力 */
+.add-comment-btn {
+  display: inline-block;
+  padding: 6px 12px;
+  background: transparent;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  transition: all 0.2s ease;
+  margin-top: var(--space-sm);
+}
+
+.add-comment-btn:hover {
+  border-style: solid;
+  border-color: var(--color-accent-green);
+  color: var(--color-accent-green);
+}
+
+.comment-input {
+  margin-top: var(--space-sm);
+}
+
+.comment-input textarea {
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: #FFFEF5;
+  font-size: 13px;
+  font-family: var(--font-body);
+  color: var(--color-text-primary);
+  resize: vertical;
+  min-height: 60px;
+  transition: all 0.2s ease;
+}
+
+.comment-input textarea:focus {
+  outline: none;
+  border-color: var(--color-accent-green);
+  background-color: white;
+  box-shadow: inset 0 0 0 2px rgba(45, 90, 69, 0.1);
+}
+
+/* アニメーション */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* レスポンシブ */
+@media (max-width: 599px) {
+  .spec-item dd {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .spec-tag {
+    display: inline-block;
+    margin-left: 0;
+    margin-top: 4px;
+  }
+
+  .spec-comment-indicator {
+    margin-left: 0;
+    margin-top: 4px;
+  }
+
+  .spec-comment-popup {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    max-width: none;
+    width: auto;
+  }
+
+  .tag-selector {
+    gap: 4px;
+  }
+
+  .tag-selector .tag-label {
+    padding: 3px 6px;
+    font-size: 11px;
+  }
+}

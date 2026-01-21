@@ -52,6 +52,13 @@ class GradesController < ApplicationController
   end
 
   def grade_params
-    params.require(:grade).permit(:name, :model_code, :is_base_grade)
+    params.require(:grade).permit(
+      :name, :model_code, :is_base_grade,
+      spec_values_attributes: [
+        :id, :spec_key, :spec_value, :_destroy,
+        spec_tags_attributes: [:id, :tag_type, :source_url, :_destroy],
+        spec_comments_attributes: [:id, :content, :_destroy]
+      ]
+    )
   end
 end

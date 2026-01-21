@@ -46,6 +46,15 @@ ja:
         spec_value: 値
         created_at: 登録日
         updated_at: 更新日
+      spec_tag:
+        tag_type: タグ種別
+        source_url: ソースURL
+        created_at: 登録日
+        updated_at: 更新日
+      spec_comment:
+        content: コメント内容
+        created_at: 登録日
+        updated_at: 更新日
     errors:
       messages:
         blank: を入力してください
@@ -103,3 +112,9 @@ ja:
     brake_type: ブレーキ形式
     tire_size: タイヤサイズ
     safety_features: 安全装備
+  spec_tags:
+    official: 公式情報
+    unofficial: 非公式情報
+    article: 記事情報
+    prediction: 予測情報
+    ai_research: AI調べ
