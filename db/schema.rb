@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_01_21_175019) do
+ActiveRecord::Schema[8.1].define(version: 2026_01_21_183425) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.bigint "blob_id", null: false
     t.datetime "created_at", null: false
@@ -56,6 +56,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_21_175019) do
     t.string "url"
   end
 
+  create_table "car_locations", force: :cascade do |t|
+    t.integer "car_id", null: false
+    t.datetime "created_at", null: false
+    t.integer "location_id", null: false
+    t.text "notes"
+    t.datetime "updated_at", null: false
+    t.datetime "visited_date"
+    t.index ["car_id"], name: "index_car_locations_on_car_id"
+    t.index ["location_id"], name: "index_car_locations_on_location_id"
+  end
+
   create_table "cars", force: :cascade do |t|
     t.string "body_type"
     t.datetime "created_at", null: false
@@ -77,6 +88,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_21_175019) do
     t.string "name"
     t.datetime "updated_at", null: false
     t.index ["car_id"], name: "index_grades_on_car_id"
+  end
+
+  create_table "locations", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.decimal "latitude"
+    t.string "location_type"
+    t.decimal "longitude"
+    t.string "name"
+    t.datetime "updated_at", null: false
   end
 
   create_table "spec_comments", force: :cascade do |t|
@@ -109,6 +130,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_21_175019) do
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "article_cars", "articles"
   add_foreign_key "article_cars", "cars"
+  add_foreign_key "car_locations", "cars"
+  add_foreign_key "car_locations", "locations"
   add_foreign_key "grades", "cars"
   add_foreign_key "spec_comments", "spec_values"
   add_foreign_key "spec_tags", "spec_values"

@@ -1,0 +1,215 @@
+<div class="container">
+  <div class="page-header">
+    <h1>📍 <%= @location.name %></h1>
+    <p class="breadcrumb">
+      <%= link_to "ロケーション", locations_path %> > <%= @location.name %>
+    </p>
+  </div>
+
+  <div class="location-details">
+    <div class="location-info-panel">
+      <div class="info-section">
+        <h3>基本情報</h3>
+        <dl>
+          <dt>ロケーション名</dt>
+          <dd><%= @location.name %></dd>
+
+          <dt>タイプ</dt>
+          <dd>
+            <span class="location-type-badge">
+              <%= t(@location.location_type, scope: 'location_types') %>
+            </span>
+          </dd>
+
+          <dt>座標</dt>
+          <dd>
+            緯度: <%= @location.latitude %><br>
+            経度: <%= @location.longitude %>
+          </dd>
+
+          <% if @location.description.present? %>
+            <dt>説明</dt>
+            <dd><%= simple_format(@location.description) %></dd>
+          <% end %>
+
+          <dt>登録日</dt>
+          <dd><%= l(@location.created_at, format: :short) %></dd>
+
+          <dt>更新日</dt>
+          <dd><%= l(@location.updated_at, format: :short) %></dd>
+        </dl>
+      </div>
+
+      <% if @car_locations.any? %>
+        <div class="info-section">
+          <h3>訪問した車</h3>
+          <div class="car-locations-list">
+            <% @car_locations.each do |car_location| %>
+              <div class="car-location-item">
+                <div class="car-location-header">
+                  <strong>
+                    <%= link_to "#{car_location.car.maker} #{car_location.car.name}", car_path(car_location.car) %>
+                  </strong>
+                  <% if car_location.visited_date.present? %>
+                    <span class="visited-date">
+                      <%= l(car_location.visited_date, format: :short) %>
+                    </span>
+                  <% end %>
+                </div>
+                <% if car_location.notes.present? %>
+                  <p class="car-location-notes">
+                    <%= simple_format(car_location.notes) %>
+                  </p>
+                <% end %>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      <% else %>
+        <div class="info-section" style="background: #f9f9f9; padding: 20px; border-radius: 4px;">
+          <p style="margin: 0; color: #666;">このロケーションを訪問した車はまだ登録されていません。</p>
+        </div>
+      <% end %>
+
+      <div class="location-actions" style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #ddd;">
+        <%= link_to "編集", edit_location_path(@location), class: "btn btn-secondary" %>
+        <%= link_to "削除", location_path(@location), method: :delete,
+            data: { turbo_confirm: "このロケーションを削除しますか？" }, class: "btn btn-danger" %>
+        <%= link_to "一覧に戻る", locations_path, class: "btn btn-secondary" %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .location-details {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-top: 30px;
+  }
+
+  .location-info-panel {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 30px;
+  }
+
+  .info-section {
+    margin-bottom: 30px;
+  }
+
+  .info-section:last-child {
+    margin-bottom: 0;
+  }
+
+  .info-section h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #007bff;
+    color: #333;
+  }
+
+  .info-section dl {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 20px 30px;
+    line-height: 1.8;
+  }
+
+  .info-section dt {
+    font-weight: bold;
+    color: #555;
+  }
+
+  .info-section dd {
+    margin: 0;
+    color: #333;
+  }
+
+  .location-type-badge {
+    display: inline-block;
+    background: #007bff;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .car-locations-list {
+    display: grid;
+    gap: 15px;
+  }
+
+  .car-location-item {
+    background: #f9f9f9;
+    border-left: 4px solid #007bff;
+    padding: 15px;
+    border-radius: 4px;
+  }
+
+  .car-location-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .car-location-header strong {
+    font-size: 15px;
+  }
+
+  .car-location-header a {
+    color: #0066cc;
+    text-decoration: none;
+  }
+
+  .car-location-header a:hover {
+    text-decoration: underline;
+  }
+
+  .visited-date {
+    font-size: 13px;
+    color: #999;
+  }
+
+  .car-location-notes {
+    margin: 0;
+    font-size: 14px;
+    color: #666;
+    line-height: 1.5;
+  }
+
+  .location-actions {
+    display: flex;
+    gap: 10px;
+  }
+
+  @media (max-width: 768px) {
+    .location-info-panel {
+      padding: 20px;
+    }
+
+    .info-section dl {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .info-section dt {
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .car-location-header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .visited-date {
+      margin-top: 8px;
+    }
+  }
+</style>

@@ -1,0 +1,73 @@
+<%= form_with(model: @location, local: true) do |form| %>
+  <% if @location.errors.any? %>
+    <div id="error_explanation" style="background: #f8d7da; border: 1px solid #f5c6cb; color: #721c24; padding: 12px; border-radius: 4px; margin-bottom: 20px;">
+      <h2><%= pluralize(@location.errors.count, "error") %> prohibited this location from being saved:</h2>
+      <ul>
+        <% @location.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-group">
+    <%= form.label :name %>
+    <%= form.text_field :name, class: 'form-control', placeholder: t('activerecord.attributes.location.name'), required: true %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :location_type %>
+    <%= form.select :location_type,
+        Location::LOCATION_TYPES.map { |t| [t(t, scope: 'location_types'), t] },
+        { prompt: "選択してください" },
+        class: 'form-control',
+        required: true %>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group" style="flex: 1; margin-right: 10px;">
+      <%= form.label :latitude %>
+      <%= form.number_field :latitude, step: :any, class: 'form-control',
+          placeholder: t('activerecord.attributes.location.latitude'),
+          required: true %>
+      <small class="form-text text-muted">-90 から 90 の間で入力してください</small>
+    </div>
+
+    <div class="form-group" style="flex: 1;">
+      <%= form.label :longitude %>
+      <%= form.number_field :longitude, step: :any, class: 'form-control',
+          placeholder: t('activerecord.attributes.location.longitude'),
+          required: true %>
+      <small class="form-text text-muted">-180 から 180 の間で入力してください</small>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :description %>
+    <%= form.text_area :description, rows: 5, class: 'form-control',
+        placeholder: t('activerecord.attributes.location.description') %>
+  </div>
+
+  <div class="actions">
+    <%= form.submit class: 'btn btn-primary' %>
+    <%= link_to "キャンセル", locations_path, class: 'btn btn-secondary' %>
+  </div>
+<% end %>
+
+<style>
+  .form-row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+  }
+
+  @media (max-width: 768px) {
+    .form-row {
+      flex-direction: column;
+    }
+
+    .form-group {
+      margin-right: 0 !important;
+    }
+  }
+</style>
