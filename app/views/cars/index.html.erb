@@ -1,0 +1,57 @@
+<% content_for :title, t('cars.index.title') %>
+
+<div class="page-header">
+  <h1><%= t('cars.index.title') %></h1>
+  <%= link_to t('cars.index.new_car'), new_car_path, class: "btn btn-primary" %>
+</div>
+
+<% if notice.present? %>
+  <div class="notice"><%= notice %></div>
+<% end %>
+
+<% if @cars.any? %>
+  <div class="car-list">
+    <% @cars.each do |car| %>
+      <div class="car-card">
+        <div class="car-card-header">
+          <h2><%= link_to car.name, car %></h2>
+          <% if car.rating.present? %>
+            <span class="rating"><%= "★" * car.rating %><%= "☆" * (5 - car.rating) %></span>
+          <% end %>
+        </div>
+
+        <div class="car-card-meta">
+          <% if car.maker.present? %>
+            <span class="meta-item"><strong>メーカー:</strong> <%= car.maker %></span>
+          <% end %>
+          <% if car.year.present? %>
+            <span class="meta-item"><strong>年式:</strong> <%= car.year %>年</span>
+          <% end %>
+          <% if car.body_type.present? %>
+            <span class="meta-item"><strong>タイプ:</strong> <%= car.body_type %></span>
+          <% end %>
+        </div>
+
+        <% if car.quick_note.present? %>
+          <div class="car-card-note">
+            <p><%= truncate(car.quick_note, length: 100) %></p>
+          </div>
+        <% end %>
+
+        <div class="car-card-footer">
+          <span class="updated-at">更新: <%= l(car.updated_at, format: :short) rescue car.updated_at.strftime("%Y/%m/%d") %></span>
+          <div class="actions">
+            <%= link_to "詳細", car, class: "btn btn-small" %>
+            <%= link_to "編集", edit_car_path(car), class: "btn btn-small btn-secondary" %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <div class="empty-state">
+    <p><%= t('cars.index.no_cars') %></p>
+    <p>気になる車を見つけたら、ここに記録していきましょう。</p>
+    <p>あなただけの車図鑑を作りませんか？</p>
+  </div>
+<% end %>

@@ -1,0 +1,32 @@
+<%= form_with(model: [@car, @grade], local: true) do |form| %>
+  <% if @grade.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(@grade.errors.count, "error") %> prohibited this grade from being saved:</h2>
+      <ul>
+        <% @grade.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-group">
+    <%= form.label :name %>
+    <%= form.text_field :name, class: 'form-control', placeholder: t('activerecord.attributes.grade.name') %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :model_code %>
+    <%= form.text_field :model_code, class: 'form-control', placeholder: t('activerecord.attributes.grade.model_code') %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :is_base_grade %>
+    <%= form.check_box :is_base_grade, class: 'form-check-input' %>
+    <small class="form-text text-muted"><%= t('activerecord.attributes.grade.is_base_grade') %></small>
+  </div>
+
+  <div class="actions">
+    <%= form.submit class: 'btn btn-primary' %>
+  </div>
+<% end %>

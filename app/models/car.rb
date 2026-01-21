@@ -1,0 +1,29 @@
+class Car < ApplicationRecord
+  has_many :grades, dependent: :destroy
+  has_many :spec_values, through: :grades
+  has_many_attached :images
+
+  validates :name, presence: true
+  validates :rating, numericality: { in: 1..5, allow_nil: true }
+  validates :year, numericality: { greater_than: 1900, less_than_or_equal_to: 2030, allow_nil: true }
+
+  accepts_nested_attributes_for :grades, allow_destroy: true
+
+  BODY_TYPES = %w[セダン SUV ハッチバック ワゴン クーペ ミニバン 軽自動車 オープン その他].freeze
+  DRIVE_SYSTEMS = %w[FF FR MR RR 4WD AWD その他].freeze
+  FUEL_TYPES = %w[ガソリン 軽油 ハイブリッド PHEV EV その他].freeze
+
+  SAFETY_FEATURES = [
+    'ABS',
+    '横滑り防止装置(ESP)',
+    'エアバッグ',
+    '自動ブレーキ',
+    '車線逸脱警報',
+    'バックカメラ',
+    'クルーズコントロール',
+    'デフロック'
+  ].freeze
+
+  scope :recent, -> { order(updated_at: :desc) }
+  scope :by_maker, ->(maker) { where(maker: maker) }
+end
