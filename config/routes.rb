@@ -1,6 +1,10 @@
 Rails.application.routes.draw do
   resources :cars do
-    resources :grades, except: [:index]
+    resources :grades, except: [:index] do
+      member do
+        post :fetch_specs
+      end
+    end
   end
   resources :articles, only: [:index, :create, :destroy]
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html

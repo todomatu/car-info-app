@@ -966,3 +966,1747 @@ FOREIGN KEY ("car_id")
   [1m[36mTRANSACTION (1.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='CarInfoApp'*/[0m
   [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='CarInfoApp'*/[0m
 Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+  [1m[36mActiveRecord::InternalMetadata Load (0.1ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='CarInfoApp'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='CarInfoApp'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='CarInfoApp'*/[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+Started GET "/" for 106.72.132.193 at 2026-01-21 17:57:30 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='CarInfoApp'*/[0m
+Processing by CarsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering cars/index.html.erb within layouts/application
+  [1m[36mCar Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "cars" LIMIT 1 OFFSET 0 /*action='index',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/index.html.erb:13
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" ORDER BY "cars"."updated_at" DESC LIMIT 2 OFFSET 0 /*action='index',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/index.html.erb:16
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" ORDER BY "cars"."updated_at" DESC LIMIT 4 OFFSET 0 /*action='index',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/index.html.erb:55:in 'Enumerable#drop'
+  Rendered cars/index.html.erb within layouts/application (Duration: 13.6ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 16.6ms | GC: 0.0ms)
+Completed 500 Internal Server Error in 84ms (ActiveRecord: 2.2ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+  
+ActionView::Template::Error (The asset 'tags-comments.css' was not found in the load path.)
+Caused by: Propshaft::MissingAssetError (The asset 'tags-comments.css' was not found in the load path.)
+
+Information for: ActionView::Template::Error (The asset 'tags-comments.css' was not found in the load path.):
+    20:     <link rel="apple-touch-icon" href="/icon.png">
+    21: 
+    22:     <%= stylesheet_link_tag :app %>
+    23:     <%= javascript_importmap_tags %>
+    24:   </head>
+    25: 
+    26:   <body>
+  
+app/views/layouts/application.html.erb:23
+
+Information for cause: Propshaft::MissingAssetError (The asset 'tags-comments.css' was not found in the load path.):
+  
+app/views/layouts/application.html.erb:23
+Started GET "/favicon.ico" for 106.72.132.193 at 2026-01-21 17:57:32 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+  
+ActionController::RoutingError (No route matches [GET] "/favicon.ico"):
+  
+Started GET "/" for ::1 at 2026-01-21 17:57:49 +0000
+Processing by CarsController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering cars/index.html.erb within layouts/application
+  [1m[36mCar Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "cars" LIMIT 1 OFFSET 0 /*action='index',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/index.html.erb:13
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" ORDER BY "cars"."updated_at" DESC LIMIT 2 OFFSET 0 /*action='index',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/index.html.erb:16
+  [1m[36mCar Load (0.3ms)[0m  [1m[34mSELECT "cars".* FROM "cars" ORDER BY "cars"."updated_at" DESC LIMIT 4 OFFSET 0 /*action='index',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/index.html.erb:55:in 'Enumerable#drop'
+  Rendered cars/index.html.erb within layouts/application (Duration: 9.7ms | GC: 1.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 11.1ms | GC: 1.0ms)
+Completed 500 Internal Server Error in 13ms (ActiveRecord: 0.7ms (3 queries, 0 cached) | GC: 1.0ms)
+
+
+  
+ActionView::Template::Error (The asset 'tags-comments.css' was not found in the load path.)
+Caused by: Propshaft::MissingAssetError (The asset 'tags-comments.css' was not found in the load path.)
+
+Information for: ActionView::Template::Error (The asset 'tags-comments.css' was not found in the load path.):
+    20:     <link rel="apple-touch-icon" href="/icon.png">
+    21: 
+    22:     <%= stylesheet_link_tag :app %>
+    23:     <%= javascript_importmap_tags %>
+    24:   </head>
+    25: 
+    26:   <body>
+  
+app/views/layouts/application.html.erb:23
+
+Information for cause: Propshaft::MissingAssetError (The asset 'tags-comments.css' was not found in the load path.):
+  
+app/views/layouts/application.html.erb:23
+Started GET "/" for ::1 at 2026-01-21 17:58:00 +0000
+Processing by CarsController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering cars/index.html.erb within layouts/application
+  [1m[36mCar Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "cars" LIMIT 1 OFFSET 0 /*action='index',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/index.html.erb:13
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" ORDER BY "cars"."updated_at" DESC LIMIT 2 OFFSET 0 /*action='index',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/index.html.erb:16
+  [1m[36mCar Load (0.1ms)[0m  [1m[34mSELECT "cars".* FROM "cars" ORDER BY "cars"."updated_at" DESC LIMIT 4 OFFSET 0 /*action='index',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/index.html.erb:55:in 'Enumerable#drop'
+  Rendered cars/index.html.erb within layouts/application (Duration: 6.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 8.0ms | GC: 0.0ms)
+Completed 500 Internal Server Error in 10ms (ActiveRecord: 0.5ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+  
+ActionView::Template::Error (The asset 'tags-comments.css' was not found in the load path.)
+Caused by: Propshaft::MissingAssetError (The asset 'tags-comments.css' was not found in the load path.)
+
+Information for: ActionView::Template::Error (The asset 'tags-comments.css' was not found in the load path.):
+    20:     <link rel="apple-touch-icon" href="/icon.png">
+    21: 
+    22:     <%= stylesheet_link_tag :app %>
+    23:     <%= javascript_importmap_tags %>
+    24:   </head>
+    25: 
+    26:   <body>
+  
+app/views/layouts/application.html.erb:23
+
+Information for cause: Propshaft::MissingAssetError (The asset 'tags-comments.css' was not found in the load path.):
+  
+app/views/layouts/application.html.erb:23
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+Writing tags-comments-82fe87b0.css
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+Started GET "/" for ::1 at 2026-01-21 17:59:30 +0000
+Processing by CarsController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering cars/index.html.erb within layouts/application
+  [1m[36mCar Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "cars" LIMIT 1 OFFSET 0 /*action='index',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/index.html.erb:13
+  [1m[36mCar Load (0.1ms)[0m  [1m[34mSELECT "cars".* FROM "cars" ORDER BY "cars"."updated_at" DESC LIMIT 2 OFFSET 0 /*action='index',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/index.html.erb:16
+  [1m[36mCar Load (0.1ms)[0m  [1m[34mSELECT "cars".* FROM "cars" ORDER BY "cars"."updated_at" DESC LIMIT 4 OFFSET 0 /*action='index',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/index.html.erb:55:in 'Enumerable#drop'
+  Rendered cars/index.html.erb within layouts/application (Duration: 5.1ms | GC: 0.8ms)
+  Rendered layout layouts/application.html.erb (Duration: 6.1ms | GC: 0.8ms)
+Completed 500 Internal Server Error in 8ms (ActiveRecord: 0.3ms (3 queries, 0 cached) | GC: 0.8ms)
+
+
+  
+ActionView::Template::Error (The asset 'tags-comments.css' was not found in the load path.)
+Caused by: Propshaft::MissingAssetError (The asset 'tags-comments.css' was not found in the load path.)
+
+Information for: ActionView::Template::Error (The asset 'tags-comments.css' was not found in the load path.):
+    20:     <link rel="apple-touch-icon" href="/icon.png">
+    21: 
+    22:     <%= stylesheet_link_tag :app %>
+    23:     <%= javascript_importmap_tags %>
+    24:   </head>
+    25: 
+    26:   <body>
+  
+app/views/layouts/application.html.erb:23
+
+Information for cause: Propshaft::MissingAssetError (The asset 'tags-comments.css' was not found in the load path.):
+  
+app/views/layouts/application.html.erb:23
+Started GET "/" for ::1 at 2026-01-21 17:59:38 +0000
+Processing by CarsController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering cars/index.html.erb within layouts/application
+  [1m[36mCar Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "cars" LIMIT 1 OFFSET 0 /*action='index',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/index.html.erb:13
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" ORDER BY "cars"."updated_at" DESC LIMIT 2 OFFSET 0 /*action='index',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/index.html.erb:16
+  [1m[36mCar Load (0.1ms)[0m  [1m[34mSELECT "cars".* FROM "cars" ORDER BY "cars"."updated_at" DESC LIMIT 4 OFFSET 0 /*action='index',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/index.html.erb:55:in 'Enumerable#drop'
+  Rendered cars/index.html.erb within layouts/application (Duration: 5.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 5.9ms | GC: 0.0ms)
+Completed 500 Internal Server Error in 8ms (ActiveRecord: 0.5ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+  
+ActionView::Template::Error (The asset 'tags-comments.css' was not found in the load path.)
+Caused by: Propshaft::MissingAssetError (The asset 'tags-comments.css' was not found in the load path.)
+
+Information for: ActionView::Template::Error (The asset 'tags-comments.css' was not found in the load path.):
+    20:     <link rel="apple-touch-icon" href="/icon.png">
+    21: 
+    22:     <%= stylesheet_link_tag :app %>
+    23:     <%= javascript_importmap_tags %>
+    24:   </head>
+    25: 
+    26:   <body>
+  
+app/views/layouts/application.html.erb:23
+
+Information for cause: Propshaft::MissingAssetError (The asset 'tags-comments.css' was not found in the load path.):
+  
+app/views/layouts/application.html.erb:23
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+Started GET "/" for ::1 at 2026-01-21 18:00:08 +0000
+Processing by CarsController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering cars/index.html.erb within layouts/application
+  [1m[36mCar Exists? (1.2ms)[0m  [1m[34mSELECT 1 AS one FROM "cars" LIMIT 1 OFFSET 0 /*action='index',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/index.html.erb:13
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" ORDER BY "cars"."updated_at" DESC LIMIT 2 OFFSET 0 /*action='index',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/index.html.erb:16
+  [1m[36mCar Load (0.1ms)[0m  [1m[34mSELECT "cars".* FROM "cars" ORDER BY "cars"."updated_at" DESC LIMIT 4 OFFSET 0 /*action='index',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/index.html.erb:55:in 'Enumerable#drop'
+  Rendered cars/index.html.erb within layouts/application (Duration: 7.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 8.6ms | GC: 0.0ms)
+Completed 500 Internal Server Error in 11ms (ActiveRecord: 0.5ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+  
+ActionView::Template::Error (The asset 'tags-comments.css' was not found in the load path.)
+Caused by: Propshaft::MissingAssetError (The asset 'tags-comments.css' was not found in the load path.)
+
+Information for: ActionView::Template::Error (The asset 'tags-comments.css' was not found in the load path.):
+    20:     <link rel="apple-touch-icon" href="/icon.png">
+    21: 
+    22:     <%= stylesheet_link_tag :app %>
+    23:     <%= javascript_importmap_tags %>
+    24:   </head>
+    25: 
+    26:   <body>
+  
+app/views/layouts/application.html.erb:23
+
+Information for cause: Propshaft::MissingAssetError (The asset 'tags-comments.css' was not found in the load path.):
+  
+app/views/layouts/application.html.erb:23
+Started GET "/" for ::1 at 2026-01-21 18:00:14 +0000
+Processing by CarsController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering cars/index.html.erb within layouts/application
+  [1m[36mCar Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "cars" LIMIT 1 OFFSET 0 /*action='index',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/index.html.erb:13
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" ORDER BY "cars"."updated_at" DESC LIMIT 2 OFFSET 0 /*action='index',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/index.html.erb:16
+  [1m[36mCar Load (1.6ms)[0m  [1m[34mSELECT "cars".* FROM "cars" ORDER BY "cars"."updated_at" DESC LIMIT 4 OFFSET 0 /*action='index',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/index.html.erb:55:in 'Enumerable#drop'
+  Rendered cars/index.html.erb within layouts/application (Duration: 11.3ms | GC: 4.4ms)
+  Rendered layout layouts/application.html.erb (Duration: 14.9ms | GC: 6.3ms)
+Completed 500 Internal Server Error in 17ms (ActiveRecord: 1.9ms (3 queries, 0 cached) | GC: 6.8ms)
+
+
+  
+ActionView::Template::Error (The asset 'tags-comments.css' was not found in the load path.)
+Caused by: Propshaft::MissingAssetError (The asset 'tags-comments.css' was not found in the load path.)
+
+Information for: ActionView::Template::Error (The asset 'tags-comments.css' was not found in the load path.):
+    20:     <link rel="apple-touch-icon" href="/icon.png">
+    21: 
+    22:     <%= stylesheet_link_tag :app %>
+    23:     <%= javascript_importmap_tags %>
+    24:   </head>
+    25: 
+    26:   <body>
+  
+app/views/layouts/application.html.erb:23
+
+Information for cause: Propshaft::MissingAssetError (The asset 'tags-comments.css' was not found in the load path.):
+  
+app/views/layouts/application.html.erb:23
+Started GET "/" for ::1 at 2026-01-21 18:00:20 +0000
+Processing by CarsController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering cars/index.html.erb within layouts/application
+  [1m[36mCar Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "cars" LIMIT 1 OFFSET 0 /*action='index',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/index.html.erb:13
+  [1m[36mCar Load (0.1ms)[0m  [1m[34mSELECT "cars".* FROM "cars" ORDER BY "cars"."updated_at" DESC LIMIT 2 OFFSET 0 /*action='index',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/index.html.erb:16
+  [1m[36mCar Load (0.1ms)[0m  [1m[34mSELECT "cars".* FROM "cars" ORDER BY "cars"."updated_at" DESC LIMIT 4 OFFSET 0 /*action='index',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/index.html.erb:55:in 'Enumerable#drop'
+  Rendered cars/index.html.erb within layouts/application (Duration: 5.4ms | GC: 0.9ms)
+  Rendered layout layouts/application.html.erb (Duration: 6.7ms | GC: 0.9ms)
+Completed 500 Internal Server Error in 8ms (ActiveRecord: 0.3ms (3 queries, 0 cached) | GC: 0.9ms)
+
+
+  
+ActionView::Template::Error (The asset 'tags-comments.css' was not found in the load path.)
+Caused by: Propshaft::MissingAssetError (The asset 'tags-comments.css' was not found in the load path.)
+
+Information for: ActionView::Template::Error (The asset 'tags-comments.css' was not found in the load path.):
+    20:     <link rel="apple-touch-icon" href="/icon.png">
+    21: 
+    22:     <%= stylesheet_link_tag :app %>
+    23:     <%= javascript_importmap_tags %>
+    24:   </head>
+    25: 
+    26:   <body>
+  
+app/views/layouts/application.html.erb:23
+
+Information for cause: Propshaft::MissingAssetError (The asset 'tags-comments.css' was not found in the load path.):
+  
+app/views/layouts/application.html.erb:23
+Started GET "/" for ::1 at 2026-01-21 18:00:52 +0000
+Processing by CarsController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering cars/index.html.erb within layouts/application
+  [1m[36mCar Exists? (2.5ms)[0m  [1m[34mSELECT 1 AS one FROM "cars" LIMIT 1 OFFSET 0 /*action='index',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/index.html.erb:13
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" ORDER BY "cars"."updated_at" DESC LIMIT 2 OFFSET 0 /*action='index',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/index.html.erb:16
+  [1m[36mCar Load (1.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" ORDER BY "cars"."updated_at" DESC LIMIT 4 OFFSET 0 /*action='index',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/index.html.erb:55:in 'Enumerable#drop'
+  Rendered cars/index.html.erb within layouts/application (Duration: 10.4ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 11.8ms | GC: 0.0ms)
+Completed 500 Internal Server Error in 13ms (ActiveRecord: 2.8ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+  
+ActionView::Template::Error (The asset 'tags-comments.css' was not found in the load path.)
+Caused by: Propshaft::MissingAssetError (The asset 'tags-comments.css' was not found in the load path.)
+
+Information for: ActionView::Template::Error (The asset 'tags-comments.css' was not found in the load path.):
+    20:     <link rel="apple-touch-icon" href="/icon.png">
+    21: 
+    22:     <%= stylesheet_link_tag :app %>
+    23:     <%= javascript_importmap_tags %>
+    24:   </head>
+    25: 
+    26:   <body>
+  
+app/views/layouts/application.html.erb:23
+
+Information for cause: Propshaft::MissingAssetError (The asset 'tags-comments.css' was not found in the load path.):
+  
+app/views/layouts/application.html.erb:23
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+Started GET "/" for 106.72.132.193 at 2026-01-21 18:02:31 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by CarsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering cars/index.html.erb within layouts/application
+  [1m[36mCar Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "cars" LIMIT 1 OFFSET 0 /*action='index',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/index.html.erb:13
+  [1m[36mCar Load (0.1ms)[0m  [1m[34mSELECT "cars".* FROM "cars" ORDER BY "cars"."updated_at" DESC LIMIT 2 OFFSET 0 /*action='index',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/index.html.erb:16
+  [1m[36mCar Load (0.1ms)[0m  [1m[34mSELECT "cars".* FROM "cars" ORDER BY "cars"."updated_at" DESC LIMIT 4 OFFSET 0 /*action='index',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/index.html.erb:55:in 'Enumerable#drop'
+  Rendered cars/index.html.erb within layouts/application (Duration: 6.7ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 8.3ms | GC: 0.0ms)
+Completed 500 Internal Server Error in 11ms (ActiveRecord: 0.4ms (3 queries, 0 cached) | GC: 0.4ms)
+
+
+  
+ActionView::Template::Error (The asset 'tags-comments.css' was not found in the load path.)
+Caused by: Propshaft::MissingAssetError (The asset 'tags-comments.css' was not found in the load path.)
+
+Information for: ActionView::Template::Error (The asset 'tags-comments.css' was not found in the load path.):
+    20:     <link rel="apple-touch-icon" href="/icon.png">
+    21: 
+    22:     <%= stylesheet_link_tag :app %>
+    23:     <%= javascript_importmap_tags %>
+    24:   </head>
+    25: 
+    26:   <body>
+  
+app/views/layouts/application.html.erb:23
+
+Information for cause: Propshaft::MissingAssetError (The asset 'tags-comments.css' was not found in the load path.):
+  
+app/views/layouts/application.html.erb:23
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+Started GET "/" for 106.72.132.193 at 2026-01-21 18:03:59 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='CarInfoApp'*/[0m
+Processing by CarsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering cars/index.html.erb within layouts/application
+  [1m[36mCar Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "cars" LIMIT 1 OFFSET 0 /*action='index',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/index.html.erb:13
+  [1m[36mCar Load (0.8ms)[0m  [1m[34mSELECT "cars".* FROM "cars" ORDER BY "cars"."updated_at" DESC LIMIT 2 OFFSET 0 /*action='index',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/index.html.erb:16
+  [1m[36mCar Load (0.3ms)[0m  [1m[34mSELECT "cars".* FROM "cars" ORDER BY "cars"."updated_at" DESC LIMIT 4 OFFSET 0 /*action='index',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/index.html.erb:55:in 'Enumerable#drop'
+  Rendered cars/index.html.erb within layouts/application (Duration: 29.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 34.1ms | GC: 0.0ms)
+Completed 200 OK in 129ms (Views: 45.7ms | ActiveRecord: 4.2ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Unable to resolve 'background-diary.jpg' for missing asset 'background-diary.jpg' in diary-theme.css
+Started GET "/cars/2" for 106.72.132.193 at 2026-01-21 18:04:11 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by CarsController#show as HTML
+  Parameters: {"id" => "2"}
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" WHERE "cars"."id" = 2 LIMIT 1 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:51:in 'CarsController#set_car'
+  Rendering layout layouts/application.html.erb
+  Rendering cars/show.html.erb within layouts/application
+  [1m[36mActiveStorage::Attachment Exists? (1.3ms)[0m  [1m[34mSELECT 1 AS one FROM "active_storage_attachments" WHERE "active_storage_attachments"."record_id" = 2 AND "active_storage_attachments"."record_type" = 'Car' AND "active_storage_attachments"."name" = 'images' LIMIT 1 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:17
+  [1m[36mGrade Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "grades" WHERE "grades"."car_id" = 2 LIMIT 1 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:68
+  [1m[36mGrade Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "grades" WHERE "grades"."car_id" = 2 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:70
+  [1m[36mGrade Load (0.1ms)[0m  [1m[34mSELECT "grades".* FROM "grades" WHERE "grades"."car_id" = 2 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:72
+  [1m[36mSpecValue Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "spec_values" WHERE "spec_values"."grade_id" = 1 LIMIT 1 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:83
+  Rendered cars/show.html.erb within layouts/application (Duration: 84.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 85.7ms | GC: 0.0ms)
+Completed 200 OK in 99ms (Views: 84.1ms | ActiveRecord: 2.9ms (6 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/cars/2/grades/1/edit" for 106.72.132.193 at 2026-01-21 18:04:16 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by GradesController#edit as HTML
+  Parameters: {"car_id" => "2", "id" => "1"}
+  [1m[36mCar Load (0.3ms)[0m  [1m[34mSELECT "cars".* FROM "cars" WHERE "cars"."id" = 2 LIMIT 1 /*action='edit',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:47:in 'GradesController#set_car'
+  [1m[36mGrade Load (0.1ms)[0m  [1m[34mSELECT "grades".* FROM "grades" WHERE "grades"."car_id" = 2 AND "grades"."id" = 1 LIMIT 1 /*action='edit',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:51:in 'GradesController#set_grade'
+  Rendering layout layouts/application.html.erb
+  Rendering grades/edit.html.erb within layouts/application
+  Rendered grades/_form.html.erb (Duration: 56.9ms | GC: 20.0ms)
+  Rendered grades/edit.html.erb within layouts/application (Duration: 58.4ms | GC: 20.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 61.9ms | GC: 20.0ms)
+Completed 200 OK in 72ms (Views: 64.4ms | ActiveRecord: 0.4ms (2 queries, 0 cached) | GC: 20.0ms)
+
+
+Started GET "/cars/2/grades/1" for 106.72.132.193 at 2026-01-21 18:04:18 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by GradesController#show as HTML
+  Parameters: {"car_id" => "2", "id" => "1"}
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" WHERE "cars"."id" = 2 LIMIT 1 /*action='show',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:47:in 'GradesController#set_car'
+  [1m[36mGrade Load (0.1ms)[0m  [1m[34mSELECT "grades".* FROM "grades" WHERE "grades"."car_id" = 2 AND "grades"."id" = 1 LIMIT 1 /*action='show',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:51:in 'GradesController#set_grade'
+  Rendering layout layouts/application.html.erb
+  Rendering grades/show.html.erb within layouts/application
+  [1m[36mSpecValue Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "spec_values" WHERE "spec_values"."grade_id" = 1 LIMIT 1 /*action='show',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/views/grades/show.html.erb:35
+  Rendered grades/show.html.erb within layouts/application (Duration: 3.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 4.5ms | GC: 0.0ms)
+Completed 200 OK in 13ms (Views: 4.9ms | ActiveRecord: 0.4ms (3 queries, 0 cached) | GC: 1.7ms)
+
+
+Started GET "/cars/2/grades/1/edit" for 106.72.132.193 at 2026-01-21 18:04:21 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by GradesController#edit as HTML
+  Parameters: {"car_id" => "2", "id" => "1"}
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" WHERE "cars"."id" = 2 LIMIT 1 /*action='edit',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:47:in 'GradesController#set_car'
+  [1m[36mGrade Load (0.1ms)[0m  [1m[34mSELECT "grades".* FROM "grades" WHERE "grades"."car_id" = 2 AND "grades"."id" = 1 LIMIT 1 /*action='edit',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:51:in 'GradesController#set_grade'
+  Rendering layout layouts/application.html.erb
+  Rendering grades/edit.html.erb within layouts/application
+  Rendered grades/_form.html.erb (Duration: 2.1ms | GC: 0.0ms)
+  Rendered grades/edit.html.erb within layouts/application (Duration: 2.9ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 3.9ms | GC: 0.0ms)
+Completed 200 OK in 9ms (Views: 4.5ms | ActiveRecord: 0.3ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/cars/2/grades/1" for 106.72.132.193 at 2026-01-21 18:04:23 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by GradesController#show as HTML
+  Parameters: {"car_id" => "2", "id" => "1"}
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" WHERE "cars"."id" = 2 LIMIT 1 /*action='show',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:47:in 'GradesController#set_car'
+  [1m[36mGrade Load (0.1ms)[0m  [1m[34mSELECT "grades".* FROM "grades" WHERE "grades"."car_id" = 2 AND "grades"."id" = 1 LIMIT 1 /*action='show',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:51:in 'GradesController#set_grade'
+  Rendering layout layouts/application.html.erb
+  Rendering grades/show.html.erb within layouts/application
+  [1m[36mSpecValue Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "spec_values" WHERE "spec_values"."grade_id" = 1 LIMIT 1 /*action='show',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/views/grades/show.html.erb:35
+  Rendered grades/show.html.erb within layouts/application (Duration: 5.3ms | GC: 2.9ms)
+  Rendered layout layouts/application.html.erb (Duration: 7.5ms | GC: 2.9ms)
+Completed 200 OK in 13ms (Views: 8.1ms | ActiveRecord: 0.4ms (3 queries, 0 cached) | GC: 2.9ms)
+
+
+Started GET "/cars/2" for 106.72.132.193 at 2026-01-21 18:04:25 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by CarsController#show as HTML
+  Parameters: {"id" => "2"}
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" WHERE "cars"."id" = 2 LIMIT 1 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:51:in 'CarsController#set_car'
+  Rendering layout layouts/application.html.erb
+  Rendering cars/show.html.erb within layouts/application
+  [1m[36mActiveStorage::Attachment Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "active_storage_attachments" WHERE "active_storage_attachments"."record_id" = 2 AND "active_storage_attachments"."record_type" = 'Car' AND "active_storage_attachments"."name" = 'images' LIMIT 1 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:17
+  [1m[36mGrade Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "grades" WHERE "grades"."car_id" = 2 LIMIT 1 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:68
+  [1m[36mGrade Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "grades" WHERE "grades"."car_id" = 2 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:70
+  [1m[36mGrade Load (0.1ms)[0m  [1m[34mSELECT "grades".* FROM "grades" WHERE "grades"."car_id" = 2 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:72
+  [1m[36mSpecValue Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "spec_values" WHERE "spec_values"."grade_id" = 1 LIMIT 1 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:83
+  Rendered cars/show.html.erb within layouts/application (Duration: 9.9ms | GC: 0.5ms)
+  Rendered layout layouts/application.html.erb (Duration: 10.8ms | GC: 0.5ms)
+Completed 200 OK in 14ms (Views: 10.9ms | ActiveRecord: 0.6ms (6 queries, 0 cached) | GC: 0.5ms)
+
+
+Started DELETE "/cars/2" for 106.72.132.193 at 2026-01-21 18:04:38 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by CarsController#destroy as HTML
+  Parameters: {"authenticity_token" => "[FILTERED]", "id" => "2"}
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" WHERE "cars"."id" = 2 LIMIT 1 /*action='destroy',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:51:in 'CarsController#set_car'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*action='destroy',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:44:in 'CarsController#destroy'
+  [1m[36mGrade Load (2.4ms)[0m  [1m[34mSELECT "grades".* FROM "grades" WHERE "grades"."car_id" = 2 /*action='destroy',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:44:in 'CarsController#destroy'
+  [1m[36mSpecValue Load (0.1ms)[0m  [1m[34mSELECT "spec_values".* FROM "spec_values" WHERE "spec_values"."grade_id" = 1 /*action='destroy',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:44:in 'CarsController#destroy'
+  [1m[36mGrade Destroy (0.1ms)[0m  [1m[31mDELETE FROM "grades" WHERE "grades"."id" = 1 /*action='destroy',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:44:in 'CarsController#destroy'
+  [1m[36mArticleCar Load (0.1ms)[0m  [1m[34mSELECT "article_cars".* FROM "article_cars" WHERE "article_cars"."car_id" = 2 /*action='destroy',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:44:in 'CarsController#destroy'
+  [1m[36mActiveStorage::Attachment Load (0.1ms)[0m  [1m[34mSELECT "active_storage_attachments".* FROM "active_storage_attachments" WHERE "active_storage_attachments"."record_id" = 2 AND "active_storage_attachments"."record_type" = 'Car' AND "active_storage_attachments"."name" = 'images' /*action='destroy',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:44:in 'CarsController#destroy'
+  [1m[36mCar Destroy (0.1ms)[0m  [1m[31mDELETE FROM "cars" WHERE "cars"."id" = 2 /*action='destroy',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:44:in 'CarsController#destroy'
+  [1m[36mTRANSACTION (2.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*action='destroy',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:44:in 'CarsController#destroy'
+Redirected to https://supreme-computing-machine-r4x765xj4vp6fgqw-3000.app.github.dev/cars
+↳ app/controllers/cars_controller.rb:45:in 'CarsController#destroy'
+Completed 303 See Other in 30ms (ActiveRecord: 5.7ms (7 queries, 0 cached) | GC: 1.8ms)
+
+
+Started GET "/cars" for 106.72.132.193 at 2026-01-21 18:04:39 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by CarsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering cars/index.html.erb within layouts/application
+  [1m[36mCar Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "cars" LIMIT 1 OFFSET 0 /*action='index',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/index.html.erb:13
+  Rendered cars/index.html.erb within layouts/application (Duration: 2.5ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 3.6ms | GC: 0.0ms)
+Completed 200 OK in 5ms (Views: 4.1ms | ActiveRecord: 0.2ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/cars/new" for 106.72.132.193 at 2026-01-21 18:04:41 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by CarsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering cars/new.html.erb within layouts/application
+  Rendered cars/_form.html.erb (Duration: 24.0ms | GC: 1.8ms)
+  Rendered cars/new.html.erb within layouts/application (Duration: 25.0ms | GC: 1.8ms)
+  Rendered layout layouts/application.html.erb (Duration: 25.4ms | GC: 1.8ms)
+Completed 500 Internal Server Error in 27ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 1.8ms)
+
+
+  
+ActionView::Template::Error (undefined method 'safety_features' for an instance of Car)
+Caused by: NoMethodError (undefined method 'safety_features' for an instance of Car)
+
+Information for: ActionView::Template::Error (undefined method 'safety_features' for an instance of Car):
+    156:         <% Car::SAFETY_FEATURES.each_with_index do |feature, index| %>
+    157:           <%= check_box_tag "car[safety_features][]", feature,
+    158:               car.safety_features&.include?(feature),
+    159:               id: "safety_feature_#{index}" %>
+    160:           <%= label_tag "safety_feature_#{index}", feature, class: "feature-label" %>
+    161:         <% end %>
+    162:       </div>
+  
+app/views/cars/_form.html.erb:159
+app/views/cars/_form.html.erb:157:in 'Array#each'
+app/views/cars/_form.html.erb:157:in 'Enumerable#each_with_index'
+app/views/cars/_form.html.erb:157
+app/views/cars/_form.html.erb:2
+app/views/cars/new.html.erb:8
+
+Information for cause: NoMethodError (undefined method 'safety_features' for an instance of Car):
+  
+app/views/cars/_form.html.erb:159
+app/views/cars/_form.html.erb:157:in 'Array#each'
+app/views/cars/_form.html.erb:157:in 'Enumerable#each_with_index'
+app/views/cars/_form.html.erb:157
+app/views/cars/_form.html.erb:2
+app/views/cars/new.html.erb:8
+Started GET "/cars/new" for 106.72.132.193 at 2026-01-21 18:06:58 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by CarsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering cars/new.html.erb within layouts/application
+  Rendered cars/_form.html.erb (Duration: 18.0ms | GC: 0.0ms)
+  Rendered cars/new.html.erb within layouts/application (Duration: 18.8ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 20.9ms | GC: 0.0ms)
+Completed 200 OK in 40ms (Views: 21.9ms | ActiveRecord: 2.3ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/cars" for 106.72.132.193 at 2026-01-21 18:07:15 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by CarsController#create as HTML
+  Parameters: {"authenticity_token" => "[FILTERED]", "car" => {"name" => "プリウス", "maker" => "トヨタ", "year" => "", "body_type" => "セダン", "quick_note" => "", "detailed_note" => "", "reference_url" => "", "images" => [""]}, "commit" => "記録する"}
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*action='create',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:26:in 'CarsController#create'
+  [1m[36mCar Create (6.5ms)[0m  [1m[32mINSERT INTO "cars" ("name", "maker", "year", "body_type", "quick_note", "detailed_note", "reference_url", "rating", "created_at", "updated_at") VALUES ('プリウス', 'トヨタ', NULL, 'セダン', '', '', '', NULL, '2026-01-21 18:07:15.731724', '2026-01-21 18:07:15.731724') RETURNING "id" /*action='create',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:26:in 'CarsController#create'
+  [1m[36mActiveStorage::Attachment Load (0.1ms)[0m  [1m[34mSELECT "active_storage_attachments".* FROM "active_storage_attachments" WHERE "active_storage_attachments"."record_id" = 3 AND "active_storage_attachments"."record_type" = 'Car' AND "active_storage_attachments"."name" = 'images' /*action='create',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:26:in 'CarsController#create'
+  [1m[36mTRANSACTION (16.9ms)[0m  [1m[35mCOMMIT TRANSACTION /*action='create',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:26:in 'CarsController#create'
+Redirected to https://supreme-computing-machine-r4x765xj4vp6fgqw-3000.app.github.dev/cars/3
+↳ app/controllers/cars_controller.rb:27:in 'CarsController#create'
+Completed 302 Found in 44ms (ActiveRecord: 23.6ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/cars/3" for 106.72.132.193 at 2026-01-21 18:07:15 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by CarsController#show as HTML
+  Parameters: {"id" => "3"}
+  [1m[36mCar Load (3.0ms)[0m  [1m[34mSELECT "cars".* FROM "cars" WHERE "cars"."id" = 3 LIMIT 1 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:51:in 'CarsController#set_car'
+  Rendering layout layouts/application.html.erb
+  Rendering cars/show.html.erb within layouts/application
+  [1m[36mActiveStorage::Attachment Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "active_storage_attachments" WHERE "active_storage_attachments"."record_id" = 3 AND "active_storage_attachments"."record_type" = 'Car' AND "active_storage_attachments"."name" = 'images' LIMIT 1 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:17
+  [1m[36mGrade Exists? (2.4ms)[0m  [1m[34mSELECT 1 AS one FROM "grades" WHERE "grades"."car_id" = 3 LIMIT 1 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:68
+  Rendered cars/show.html.erb within layouts/application (Duration: 37.6ms | GC: 8.6ms)
+  Rendered layout layouts/application.html.erb (Duration: 39.1ms | GC: 8.6ms)
+Completed 200 OK in 47ms (Views: 36.9ms | ActiveRecord: 5.8ms (3 queries, 0 cached) | GC: 8.6ms)
+
+
+Started GET "/cars/3/grades/new" for 106.72.132.193 at 2026-01-21 18:07:18 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by GradesController#new as HTML
+  Parameters: {"car_id" => "3"}
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" WHERE "cars"."id" = 3 LIMIT 1 /*action='new',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:47:in 'GradesController#set_car'
+  Rendering layout layouts/application.html.erb
+  Rendering grades/new.html.erb within layouts/application
+  Rendered grades/_form.html.erb (Duration: 4.1ms | GC: 1.5ms)
+  Rendered grades/new.html.erb within layouts/application (Duration: 5.4ms | GC: 1.5ms)
+  Rendered layout layouts/application.html.erb (Duration: 6.4ms | GC: 1.5ms)
+Completed 200 OK in 14ms (Views: 7.2ms | ActiveRecord: 0.2ms (1 query, 0 cached) | GC: 1.5ms)
+
+
+Started POST "/cars/3/grades" for 106.72.132.193 at 2026-01-21 18:07:31 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by GradesController#create as HTML
+  Parameters: {"authenticity_token" => "[FILTERED]", "grade" => {"name" => "z", "model_code" => "z", "is_base_grade" => "0"}, "commit" => "Create グレード", "car_id" => "3"}
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" WHERE "cars"."id" = 3 LIMIT 1 /*action='create',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:47:in 'GradesController#set_car'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*action='create',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:22:in 'GradesController#create'
+  [1m[36mGrade Create (1.8ms)[0m  [1m[32mINSERT INTO "grades" ("car_id", "name", "model_code", "is_base_grade", "created_at", "updated_at") VALUES (3, 'z', 'z', FALSE, '2026-01-21 18:07:31.557900', '2026-01-21 18:07:31.557900') RETURNING "id" /*action='create',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:22:in 'GradesController#create'
+  [1m[36mTRANSACTION (0.6ms)[0m  [1m[35mCOMMIT TRANSACTION /*action='create',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:22:in 'GradesController#create'
+Redirected to https://supreme-computing-machine-r4x765xj4vp6fgqw-3000.app.github.dev/cars/3/grades/2
+↳ app/controllers/grades_controller.rb:23:in 'GradesController#create'
+Completed 302 Found in 14ms (ActiveRecord: 2.7ms (2 queries, 0 cached) | GC: 1.4ms)
+
+
+Started GET "/cars/3/grades/2" for 106.72.132.193 at 2026-01-21 18:07:31 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by GradesController#show as HTML
+  Parameters: {"car_id" => "3", "id" => "2"}
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" WHERE "cars"."id" = 3 LIMIT 1 /*action='show',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:47:in 'GradesController#set_car'
+  [1m[36mGrade Load (0.1ms)[0m  [1m[34mSELECT "grades".* FROM "grades" WHERE "grades"."car_id" = 3 AND "grades"."id" = 2 LIMIT 1 /*action='show',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:51:in 'GradesController#set_grade'
+  Rendering layout layouts/application.html.erb
+  Rendering grades/show.html.erb within layouts/application
+  [1m[36mSpecValue Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "spec_values" WHERE "spec_values"."grade_id" = 2 LIMIT 1 /*action='show',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/views/grades/show.html.erb:35
+  Rendered grades/show.html.erb within layouts/application (Duration: 38.0ms | GC: 1.2ms)
+  Rendered layout layouts/application.html.erb (Duration: 39.6ms | GC: 1.2ms)
+Completed 200 OK in 47ms (Views: 39.7ms | ActiveRecord: 0.8ms (3 queries, 0 cached) | GC: 1.2ms)
+
+
+Started GET "/cars/3/grades/2" for 106.72.132.193 at 2026-01-21 18:07:35 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by GradesController#show as HTML
+  Parameters: {"car_id" => "3", "id" => "2"}
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" WHERE "cars"."id" = 3 LIMIT 1 /*action='show',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:47:in 'GradesController#set_car'
+  [1m[36mGrade Load (0.1ms)[0m  [1m[34mSELECT "grades".* FROM "grades" WHERE "grades"."car_id" = 3 AND "grades"."id" = 2 LIMIT 1 /*action='show',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:51:in 'GradesController#set_grade'
+  Rendering layout layouts/application.html.erb
+  Rendering grades/show.html.erb within layouts/application
+  [1m[36mSpecValue Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "spec_values" WHERE "spec_values"."grade_id" = 2 LIMIT 1 /*action='show',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/views/grades/show.html.erb:35
+  Rendered grades/show.html.erb within layouts/application (Duration: 2.4ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 3.8ms | GC: 0.0ms)
+Completed 200 OK in 8ms (Views: 4.3ms | ActiveRecord: 0.4ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/cars/3" for 106.72.132.193 at 2026-01-21 18:07:38 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by CarsController#show as HTML
+  Parameters: {"id" => "3"}
+  [1m[36mCar Load (1.1ms)[0m  [1m[34mSELECT "cars".* FROM "cars" WHERE "cars"."id" = 3 LIMIT 1 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:51:in 'CarsController#set_car'
+  Rendering layout layouts/application.html.erb
+  Rendering cars/show.html.erb within layouts/application
+  [1m[36mActiveStorage::Attachment Exists? (1.6ms)[0m  [1m[34mSELECT 1 AS one FROM "active_storage_attachments" WHERE "active_storage_attachments"."record_id" = 3 AND "active_storage_attachments"."record_type" = 'Car' AND "active_storage_attachments"."name" = 'images' LIMIT 1 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:17
+  [1m[36mGrade Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "grades" WHERE "grades"."car_id" = 3 LIMIT 1 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:68
+  [1m[36mGrade Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "grades" WHERE "grades"."car_id" = 3 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:70
+  [1m[36mGrade Load (0.2ms)[0m  [1m[34mSELECT "grades".* FROM "grades" WHERE "grades"."car_id" = 3 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:72
+  [1m[36mSpecValue Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "spec_values" WHERE "spec_values"."grade_id" = 2 LIMIT 1 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:83
+  Rendered cars/show.html.erb within layouts/application (Duration: 13.0ms | GC: 0.4ms)
+  Rendered layout layouts/application.html.erb (Duration: 14.0ms | GC: 0.4ms)
+Completed 200 OK in 18ms (Views: 12.2ms | ActiveRecord: 3.4ms (6 queries, 0 cached) | GC: 0.4ms)
+
+
+Started GET "/cars/3/grades/2" for 106.72.132.193 at 2026-01-21 18:07:42 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by GradesController#show as HTML
+  Parameters: {"car_id" => "3", "id" => "2"}
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" WHERE "cars"."id" = 3 LIMIT 1 /*action='show',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:47:in 'GradesController#set_car'
+  [1m[36mGrade Load (0.1ms)[0m  [1m[34mSELECT "grades".* FROM "grades" WHERE "grades"."car_id" = 3 AND "grades"."id" = 2 LIMIT 1 /*action='show',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:51:in 'GradesController#set_grade'
+  Rendering layout layouts/application.html.erb
+  Rendering grades/show.html.erb within layouts/application
+  [1m[36mSpecValue Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "spec_values" WHERE "spec_values"."grade_id" = 2 LIMIT 1 /*action='show',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/views/grades/show.html.erb:35
+  Rendered grades/show.html.erb within layouts/application (Duration: 2.8ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 4.2ms | GC: 0.0ms)
+Completed 200 OK in 10ms (Views: 4.8ms | ActiveRecord: 0.4ms (3 queries, 0 cached) | GC: 0.3ms)
+
+
+Started GET "/cars/3/grades/2" for 106.72.132.193 at 2026-01-21 18:07:44 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by GradesController#show as HTML
+  Parameters: {"car_id" => "3", "id" => "2"}
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" WHERE "cars"."id" = 3 LIMIT 1 /*action='show',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:47:in 'GradesController#set_car'
+  [1m[36mGrade Load (0.1ms)[0m  [1m[34mSELECT "grades".* FROM "grades" WHERE "grades"."car_id" = 3 AND "grades"."id" = 2 LIMIT 1 /*action='show',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:51:in 'GradesController#set_grade'
+  Rendering layout layouts/application.html.erb
+  Rendering grades/show.html.erb within layouts/application
+  [1m[36mSpecValue Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "spec_values" WHERE "spec_values"."grade_id" = 2 LIMIT 1 /*action='show',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/views/grades/show.html.erb:35
+  Rendered grades/show.html.erb within layouts/application (Duration: 3.6ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 5.7ms | GC: 0.6ms)
+Completed 200 OK in 11ms (Views: 6.4ms | ActiveRecord: 0.4ms (3 queries, 0 cached) | GC: 1.1ms)
+
+
+Started GET "/cars/3" for 106.72.132.193 at 2026-01-21 18:07:46 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by CarsController#show as HTML
+  Parameters: {"id" => "3"}
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" WHERE "cars"."id" = 3 LIMIT 1 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:51:in 'CarsController#set_car'
+  Rendering layout layouts/application.html.erb
+  Rendering cars/show.html.erb within layouts/application
+  [1m[36mActiveStorage::Attachment Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "active_storage_attachments" WHERE "active_storage_attachments"."record_id" = 3 AND "active_storage_attachments"."record_type" = 'Car' AND "active_storage_attachments"."name" = 'images' LIMIT 1 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:17
+  [1m[36mGrade Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "grades" WHERE "grades"."car_id" = 3 LIMIT 1 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:68
+  [1m[36mGrade Count (2.5ms)[0m  [1m[34mSELECT COUNT(*) FROM "grades" WHERE "grades"."car_id" = 3 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:70
+  [1m[36mGrade Load (0.1ms)[0m  [1m[34mSELECT "grades".* FROM "grades" WHERE "grades"."car_id" = 3 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:72
+  [1m[36mSpecValue Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "spec_values" WHERE "spec_values"."grade_id" = 2 LIMIT 1 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:83
+  Rendered cars/show.html.erb within layouts/application (Duration: 21.4ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 23.5ms | GC: 0.0ms)
+Completed 200 OK in 30ms (Views: 21.6ms | ActiveRecord: 3.1ms (6 queries, 0 cached) | GC: 0.0ms)
+
+
+Started DELETE "/cars/3" for 106.72.132.193 at 2026-01-21 18:07:50 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by CarsController#destroy as HTML
+  Parameters: {"authenticity_token" => "[FILTERED]", "id" => "3"}
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" WHERE "cars"."id" = 3 LIMIT 1 /*action='destroy',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:51:in 'CarsController#set_car'
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*action='destroy',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:44:in 'CarsController#destroy'
+  [1m[36mGrade Load (1.6ms)[0m  [1m[34mSELECT "grades".* FROM "grades" WHERE "grades"."car_id" = 3 /*action='destroy',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:44:in 'CarsController#destroy'
+  [1m[36mSpecValue Load (0.1ms)[0m  [1m[34mSELECT "spec_values".* FROM "spec_values" WHERE "spec_values"."grade_id" = 2 /*action='destroy',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:44:in 'CarsController#destroy'
+  [1m[36mGrade Destroy (0.1ms)[0m  [1m[31mDELETE FROM "grades" WHERE "grades"."id" = 2 /*action='destroy',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:44:in 'CarsController#destroy'
+  [1m[36mArticleCar Load (0.1ms)[0m  [1m[34mSELECT "article_cars".* FROM "article_cars" WHERE "article_cars"."car_id" = 3 /*action='destroy',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:44:in 'CarsController#destroy'
+  [1m[36mActiveStorage::Attachment Load (0.1ms)[0m  [1m[34mSELECT "active_storage_attachments".* FROM "active_storage_attachments" WHERE "active_storage_attachments"."record_id" = 3 AND "active_storage_attachments"."record_type" = 'Car' AND "active_storage_attachments"."name" = 'images' /*action='destroy',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:44:in 'CarsController#destroy'
+  [1m[36mCar Destroy (0.1ms)[0m  [1m[31mDELETE FROM "cars" WHERE "cars"."id" = 3 /*action='destroy',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:44:in 'CarsController#destroy'
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*action='destroy',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:44:in 'CarsController#destroy'
+Redirected to https://supreme-computing-machine-r4x765xj4vp6fgqw-3000.app.github.dev/cars
+↳ app/controllers/cars_controller.rb:45:in 'CarsController#destroy'
+Completed 303 See Other in 22ms (ActiveRecord: 2.7ms (7 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/cars" for 106.72.132.193 at 2026-01-21 18:07:50 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by CarsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering cars/index.html.erb within layouts/application
+  [1m[36mCar Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "cars" LIMIT 1 OFFSET 0 /*action='index',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/index.html.erb:13
+  Rendered cars/index.html.erb within layouts/application (Duration: 7.7ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 8.7ms | GC: 0.0ms)
+Completed 200 OK in 11ms (Views: 9.6ms | ActiveRecord: 0.1ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/cars/new" for 106.72.132.193 at 2026-01-21 18:07:52 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by CarsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering cars/new.html.erb within layouts/application
+  Rendered cars/_form.html.erb (Duration: 4.5ms | GC: 0.0ms)
+  Rendered cars/new.html.erb within layouts/application (Duration: 4.8ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 5.7ms | GC: 0.0ms)
+Completed 200 OK in 7ms (Views: 6.3ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/cars" for 106.72.132.193 at 2026-01-21 18:08:08 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by CarsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering cars/index.html.erb within layouts/application
+  [1m[36mCar Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "cars" LIMIT 1 OFFSET 0 /*action='index',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/index.html.erb:13
+  Rendered cars/index.html.erb within layouts/application (Duration: 2.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 3.6ms | GC: 0.0ms)
+Completed 200 OK in 5ms (Views: 4.2ms | ActiveRecord: 0.1ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='CarInfoApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.1ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='CarInfoApp'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='CarInfoApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.1ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='CarInfoApp'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='CarInfoApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.1ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='CarInfoApp'*/[0m
+  [1m[35m (0.4ms)[0m  [1m[35mDROP TABLE IF EXISTS "active_storage_attachments" /*application='CarInfoApp'*/[0m
+  [1m[35m (4.5ms)[0m  [1m[35mCREATE TABLE "active_storage_attachments" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "blob_id" bigint NOT NULL, "created_at" datetime(6) NOT NULL, "name" varchar NOT NULL, "record_id" bigint NOT NULL, "record_type" varchar NOT NULL) /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_active_storage_attachments_on_blob_id" ON "active_storage_attachments" ("blob_id") /*application='CarInfoApp'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_active_storage_attachments_uniqueness" ON "active_storage_attachments" ("record_type", "record_id", "name", "blob_id") /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mDROP TABLE IF EXISTS "active_storage_blobs" /*application='CarInfoApp'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE TABLE "active_storage_blobs" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "byte_size" bigint NOT NULL, "checksum" varchar, "content_type" varchar, "created_at" datetime(6) NOT NULL, "filename" varchar NOT NULL, "key" varchar NOT NULL, "metadata" text, "service_name" varchar NOT NULL) /*application='CarInfoApp'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_active_storage_blobs_on_key" ON "active_storage_blobs" ("key") /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE IF EXISTS "active_storage_variant_records" /*application='CarInfoApp'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE TABLE "active_storage_variant_records" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "blob_id" bigint NOT NULL, "variation_digest" varchar NOT NULL) /*application='CarInfoApp'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_active_storage_variant_records_uniqueness" ON "active_storage_variant_records" ("blob_id", "variation_digest") /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mDROP TABLE IF EXISTS "article_cars" /*application='CarInfoApp'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE TABLE "article_cars" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "article_id" integer NOT NULL, "car_id" integer NOT NULL, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='CarInfoApp'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE INDEX "index_article_cars_on_article_id" ON "article_cars" ("article_id") /*application='CarInfoApp'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE INDEX "index_article_cars_on_car_id" ON "article_cars" ("car_id") /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mDROP TABLE IF EXISTS "articles" /*application='CarInfoApp'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE TABLE "articles" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "comment" text, "created_at" datetime(6) NOT NULL, "title" varchar, "updated_at" datetime(6) NOT NULL, "url" varchar) /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mDROP TABLE IF EXISTS "cars" /*application='CarInfoApp'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE TABLE "cars" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "body_type" varchar, "created_at" datetime(6) NOT NULL, "detailed_note" text, "maker" varchar, "name" varchar, "quick_note" text, "rating" integer, "reference_url" varchar, "updated_at" datetime(6) NOT NULL, "year" integer) /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mDROP TABLE IF EXISTS "grades" /*application='CarInfoApp'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE TABLE "grades" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "car_id" integer NOT NULL, "created_at" datetime(6) NOT NULL, "is_base_grade" boolean, "model_code" varchar, "name" varchar, "updated_at" datetime(6) NOT NULL) /*application='CarInfoApp'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE INDEX "index_grades_on_car_id" ON "grades" ("car_id") /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mDROP TABLE IF EXISTS "spec_comments" /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "spec_comments" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "content" text, "created_at" datetime(6) NOT NULL, "spec_value_id" integer NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_spec_comments_on_spec_value_id" ON "spec_comments" ("spec_value_id") /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mDROP TABLE IF EXISTS "spec_tags" /*application='CarInfoApp'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE TABLE "spec_tags" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "created_at" datetime(6) NOT NULL, "source_url" varchar, "spec_value_id" integer NOT NULL, "tag_type" varchar, "updated_at" datetime(6) NOT NULL) /*application='CarInfoApp'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE INDEX "index_spec_tags_on_spec_value_id" ON "spec_tags" ("spec_value_id") /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mDROP TABLE IF EXISTS "spec_values" /*application='CarInfoApp'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE TABLE "spec_values" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "created_at" datetime(6) NOT NULL, "grade_id" integer NOT NULL, "spec_key" varchar, "spec_value" text, "updated_at" datetime(6) NOT NULL) /*application='CarInfoApp'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE INDEX "index_spec_values_on_grade_id" ON "spec_values" ("grade_id") /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = ON /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = OFF /*application='CarInfoApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TEMPORARY TABLE "aactive_storage_attachments" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "blob_id" bigint NOT NULL, "created_at" datetime(6) NOT NULL, "name" varchar NOT NULL, "record_id" bigint NOT NULL, "record_type" varchar NOT NULL) /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE UNIQUE INDEX "tindex_aactive_storage_attachments_uniqueness" ON "aactive_storage_attachments" ("record_type", "record_id", "name", "blob_id") /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "tindex_aactive_storage_attachments_on_blob_id" ON "aactive_storage_attachments" ("blob_id") /*application='CarInfoApp'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[32mINSERT INTO "aactive_storage_attachments" ("id","blob_id","created_at","name","record_id","record_type")
+                     SELECT "id","blob_id","created_at","name","record_id","record_type" FROM "active_storage_attachments" /*application='CarInfoApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE "active_storage_attachments" /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "active_storage_attachments" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "blob_id" bigint NOT NULL, "created_at" datetime(6) NOT NULL, "name" varchar NOT NULL, "record_id" bigint NOT NULL, "record_type" varchar NOT NULL, CONSTRAINT "fk_rails_c3b3935057"
+FOREIGN KEY ("blob_id")
+  REFERENCES "active_storage_blobs" ("id")
+) /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_active_storage_attachments_on_blob_id" ON "active_storage_attachments" ("blob_id") /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_active_storage_attachments_uniqueness" ON "active_storage_attachments" ("record_type", "record_id", "name", "blob_id") /*application='CarInfoApp'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[32mINSERT INTO "active_storage_attachments" ("id","blob_id","created_at","name","record_id","record_type")
+                     SELECT "id","blob_id","created_at","name","record_id","record_type" FROM "aactive_storage_attachments" /*application='CarInfoApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE "aactive_storage_attachments" /*application='CarInfoApp'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = 0 /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = 1 /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = ON /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = OFF /*application='CarInfoApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TEMPORARY TABLE "aactive_storage_variant_records" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "blob_id" bigint NOT NULL, "variation_digest" varchar NOT NULL) /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE UNIQUE INDEX "tindex_aactive_storage_variant_records_uniqueness" ON "aactive_storage_variant_records" ("blob_id", "variation_digest") /*application='CarInfoApp'*/[0m
+  [1m[35mSQL (0.3ms)[0m  [1m[32mINSERT INTO "aactive_storage_variant_records" ("id","blob_id","variation_digest")
+                     SELECT "id","blob_id","variation_digest" FROM "active_storage_variant_records" /*application='CarInfoApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE "active_storage_variant_records" /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "active_storage_variant_records" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "blob_id" bigint NOT NULL, "variation_digest" varchar NOT NULL, CONSTRAINT "fk_rails_993965df05"
+FOREIGN KEY ("blob_id")
+  REFERENCES "active_storage_blobs" ("id")
+) /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_active_storage_variant_records_uniqueness" ON "active_storage_variant_records" ("blob_id", "variation_digest") /*application='CarInfoApp'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[32mINSERT INTO "active_storage_variant_records" ("id","blob_id","variation_digest")
+                     SELECT "id","blob_id","variation_digest" FROM "aactive_storage_variant_records" /*application='CarInfoApp'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mDROP TABLE "aactive_storage_variant_records" /*application='CarInfoApp'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = 0 /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = 1 /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = ON /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = OFF /*application='CarInfoApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='CarInfoApp'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE TEMPORARY TABLE "aarticle_cars" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "article_id" integer NOT NULL, "car_id" integer NOT NULL, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "tindex_aarticle_cars_on_car_id" ON "aarticle_cars" ("car_id") /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "tindex_aarticle_cars_on_article_id" ON "aarticle_cars" ("article_id") /*application='CarInfoApp'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[32mINSERT INTO "aarticle_cars" ("id","article_id","car_id","created_at","updated_at")
+                     SELECT "id","article_id","car_id","created_at","updated_at" FROM "article_cars" /*application='CarInfoApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE "article_cars" /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "article_cars" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "article_id" integer NOT NULL, "car_id" integer NOT NULL, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_d155a3dea8"
+FOREIGN KEY ("article_id")
+  REFERENCES "articles" ("id")
+) /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_article_cars_on_article_id" ON "article_cars" ("article_id") /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_article_cars_on_car_id" ON "article_cars" ("car_id") /*application='CarInfoApp'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[32mINSERT INTO "article_cars" ("id","article_id","car_id","created_at","updated_at")
+                     SELECT "id","article_id","car_id","created_at","updated_at" FROM "aarticle_cars" /*application='CarInfoApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE "aarticle_cars" /*application='CarInfoApp'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mPRAGMA defer_foreign_keys = 0 /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = 1 /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = ON /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = OFF /*application='CarInfoApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TEMPORARY TABLE "aarticle_cars" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "article_id" integer NOT NULL, "car_id" integer NOT NULL, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "tindex_aarticle_cars_on_car_id" ON "aarticle_cars" ("car_id") /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "tindex_aarticle_cars_on_article_id" ON "aarticle_cars" ("article_id") /*application='CarInfoApp'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[32mINSERT INTO "aarticle_cars" ("id","article_id","car_id","created_at","updated_at")
+                     SELECT "id","article_id","car_id","created_at","updated_at" FROM "article_cars" /*application='CarInfoApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE "article_cars" /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "article_cars" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "article_id" integer NOT NULL, "car_id" integer NOT NULL, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_d155a3dea8"
+FOREIGN KEY ("article_id")
+  REFERENCES "articles" ("id")
+, CONSTRAINT "fk_rails_d722da83b2"
+FOREIGN KEY ("car_id")
+  REFERENCES "cars" ("id")
+) /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_article_cars_on_article_id" ON "article_cars" ("article_id") /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_article_cars_on_car_id" ON "article_cars" ("car_id") /*application='CarInfoApp'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[32mINSERT INTO "article_cars" ("id","article_id","car_id","created_at","updated_at")
+                     SELECT "id","article_id","car_id","created_at","updated_at" FROM "aarticle_cars" /*application='CarInfoApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE "aarticle_cars" /*application='CarInfoApp'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = 0 /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = 1 /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mPRAGMA defer_foreign_keys /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = ON /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = OFF /*application='CarInfoApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='CarInfoApp'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE TEMPORARY TABLE "agrades" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "car_id" integer NOT NULL, "created_at" datetime(6) NOT NULL, "is_base_grade" boolean, "model_code" varchar, "name" varchar, "updated_at" datetime(6) NOT NULL) /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "tindex_agrades_on_car_id" ON "agrades" ("car_id") /*application='CarInfoApp'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[32mINSERT INTO "agrades" ("id","car_id","created_at","is_base_grade","model_code","name","updated_at")
+                     SELECT "id","car_id","created_at","is_base_grade","model_code","name","updated_at" FROM "grades" /*application='CarInfoApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE "grades" /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "grades" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "car_id" integer NOT NULL, "created_at" datetime(6) NOT NULL, "is_base_grade" boolean, "model_code" varchar, "name" varchar, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_978fc61946"
+FOREIGN KEY ("car_id")
+  REFERENCES "cars" ("id")
+) /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_grades_on_car_id" ON "grades" ("car_id") /*application='CarInfoApp'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[32mINSERT INTO "grades" ("id","car_id","created_at","is_base_grade","model_code","name","updated_at")
+                     SELECT "id","car_id","created_at","is_base_grade","model_code","name","updated_at" FROM "agrades" /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE "agrades" /*application='CarInfoApp'*/[0m
+  [1m[36mTRANSACTION (1.8ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = 0 /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = 1 /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mPRAGMA defer_foreign_keys /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = ON /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = OFF /*application='CarInfoApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TEMPORARY TABLE "aspec_comments" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "content" text, "created_at" datetime(6) NOT NULL, "spec_value_id" integer NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='CarInfoApp'*/[0m
+  [1m[35m (0.4ms)[0m  [1m[35mCREATE INDEX "tindex_aspec_comments_on_spec_value_id" ON "aspec_comments" ("spec_value_id") /*application='CarInfoApp'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[32mINSERT INTO "aspec_comments" ("id","content","created_at","spec_value_id","updated_at")
+                     SELECT "id","content","created_at","spec_value_id","updated_at" FROM "spec_comments" /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE "spec_comments" /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "spec_comments" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "content" text, "created_at" datetime(6) NOT NULL, "spec_value_id" integer NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_a3e2d8d5ca"
+FOREIGN KEY ("spec_value_id")
+  REFERENCES "spec_values" ("id")
+) /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_spec_comments_on_spec_value_id" ON "spec_comments" ("spec_value_id") /*application='CarInfoApp'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[32mINSERT INTO "spec_comments" ("id","content","created_at","spec_value_id","updated_at")
+                     SELECT "id","content","created_at","spec_value_id","updated_at" FROM "aspec_comments" /*application='CarInfoApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE "aspec_comments" /*application='CarInfoApp'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = 0 /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = 1 /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = ON /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = OFF /*application='CarInfoApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TEMPORARY TABLE "aspec_tags" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "created_at" datetime(6) NOT NULL, "source_url" varchar, "spec_value_id" integer NOT NULL, "tag_type" varchar, "updated_at" datetime(6) NOT NULL) /*application='CarInfoApp'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE INDEX "tindex_aspec_tags_on_spec_value_id" ON "aspec_tags" ("spec_value_id") /*application='CarInfoApp'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[32mINSERT INTO "aspec_tags" ("id","created_at","source_url","spec_value_id","tag_type","updated_at")
+                     SELECT "id","created_at","source_url","spec_value_id","tag_type","updated_at" FROM "spec_tags" /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE "spec_tags" /*application='CarInfoApp'*/[0m
+  [1m[35m (0.6ms)[0m  [1m[35mCREATE TABLE "spec_tags" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "created_at" datetime(6) NOT NULL, "source_url" varchar, "spec_value_id" integer NOT NULL, "tag_type" varchar, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_49f6acba89"
+FOREIGN KEY ("spec_value_id")
+  REFERENCES "spec_values" ("id")
+) /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_spec_tags_on_spec_value_id" ON "spec_tags" ("spec_value_id") /*application='CarInfoApp'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[32mINSERT INTO "spec_tags" ("id","created_at","source_url","spec_value_id","tag_type","updated_at")
+                     SELECT "id","created_at","source_url","spec_value_id","tag_type","updated_at" FROM "aspec_tags" /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE "aspec_tags" /*application='CarInfoApp'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = 0 /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = 1 /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mPRAGMA defer_foreign_keys /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = ON /*application='CarInfoApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = OFF /*application='CarInfoApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TEMPORARY TABLE "aspec_values" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "created_at" datetime(6) NOT NULL, "grade_id" integer NOT NULL, "spec_key" varchar, "spec_value" text, "updated_at" datetime(6) NOT NULL) /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "tindex_aspec_values_on_grade_id" ON "aspec_values" ("grade_id") /*application='CarInfoApp'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[32mINSERT INTO "aspec_values" ("id","created_at","grade_id","spec_key","spec_value","updated_at")
+                     SELECT "id","created_at","grade_id","spec_key","spec_value","updated_at" FROM "spec_values" /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE "spec_values" /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "spec_values" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "created_at" datetime(6) NOT NULL, "grade_id" integer NOT NULL, "spec_key" varchar, "spec_value" text, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_7482de5383"
+FOREIGN KEY ("grade_id")
+  REFERENCES "grades" ("id")
+) /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_spec_values_on_grade_id" ON "spec_values" ("grade_id") /*application='CarInfoApp'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[32mINSERT INTO "spec_values" ("id","created_at","grade_id","spec_key","spec_value","updated_at")
+                     SELECT "id","created_at","grade_id","spec_key","spec_value","updated_at" FROM "aspec_values" /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE "aspec_values" /*application='CarInfoApp'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mPRAGMA defer_foreign_keys = 0 /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mPRAGMA foreign_keys = 1 /*application='CarInfoApp'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" varchar NOT NULL PRIMARY KEY) /*application='CarInfoApp'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" (version) VALUES (20260121175019) /*application='CarInfoApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" (version) VALUES
+(20260121175009),
+(20260121174701),
+(20260121174645),
+(20260121173359),
+(20260121173337),
+(20260121173308),
+(20260121173226),
+(20260120183718),
+(20260120141421),
+(20260120141340),
+(20260117020046); /*application='CarInfoApp'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" varchar NOT NULL PRIMARY KEY, "value" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='CarInfoApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.1ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='CarInfoApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (0.2ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2026-01-21 18:15:34.073640', '2026-01-21 18:15:34.073642') RETURNING "key" /*application='CarInfoApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.1ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='CarInfoApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Update (0.1ms)[0m  [1m[33mUPDATE "ar_internal_metadata" SET "value" = 'test', "updated_at" = '2026-01-21 18:15:34.076334' WHERE "ar_internal_metadata"."key" = 'environment' /*application='CarInfoApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.1ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'schema_sha1' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='CarInfoApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (0.1ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('schema_sha1', 'd69adb7aa149bdc425139c17e63a0624e50c08d6', '2026-01-21 18:15:34.078583', '2026-01-21 18:15:34.078585') RETURNING "key" /*application='CarInfoApp'*/[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+Started GET "/" for 106.72.132.193 at 2026-01-21 18:18:57 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='CarInfoApp'*/[0m
+Processing by CarsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering cars/index.html.erb within layouts/application
+  [1m[36mCar Exists? (2.2ms)[0m  [1m[34mSELECT 1 AS one FROM "cars" LIMIT 1 OFFSET 0 /*action='index',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/index.html.erb:13
+  Rendered cars/index.html.erb within layouts/application (Duration: 39.7ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 55.9ms | GC: 0.0ms)
+Completed 200 OK in 131ms (Views: 57.3ms | ActiveRecord: 5.6ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/cars/new" for 106.72.132.193 at 2026-01-21 18:19:00 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by CarsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering cars/new.html.erb within layouts/application
+  Rendered cars/_form.html.erb (Duration: 28.7ms | GC: 0.0ms)
+  Rendered cars/new.html.erb within layouts/application (Duration: 29.7ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 31.4ms | GC: 0.0ms)
+Completed 200 OK in 42ms (Views: 31.4ms | ActiveRecord: 1.3ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/cars" for 106.72.132.193 at 2026-01-21 18:19:14 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by CarsController#create as HTML
+  Parameters: {"authenticity_token" => "[FILTERED]", "car" => {"name" => "プリウス", "maker" => "トヨタ", "year" => "", "body_type" => "", "quick_note" => "", "detailed_note" => "", "reference_url" => "", "images" => [""]}, "commit" => "記録する"}
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*action='create',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:26:in 'CarsController#create'
+  [1m[36mCar Create (2.2ms)[0m  [1m[32mINSERT INTO "cars" ("name", "maker", "year", "body_type", "quick_note", "detailed_note", "reference_url", "rating", "created_at", "updated_at") VALUES ('プリウス', 'トヨタ', NULL, '', '', '', '', NULL, '2026-01-21 18:19:14.640780', '2026-01-21 18:19:14.640780') RETURNING "id" /*action='create',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:26:in 'CarsController#create'
+  [1m[36mActiveStorage::Attachment Load (0.1ms)[0m  [1m[34mSELECT "active_storage_attachments".* FROM "active_storage_attachments" WHERE "active_storage_attachments"."record_id" = 4 AND "active_storage_attachments"."record_type" = 'Car' AND "active_storage_attachments"."name" = 'images' /*action='create',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:26:in 'CarsController#create'
+  [1m[36mTRANSACTION (3.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*action='create',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:26:in 'CarsController#create'
+Redirected to https://supreme-computing-machine-r4x765xj4vp6fgqw-3000.app.github.dev/cars/4
+↳ app/controllers/cars_controller.rb:27:in 'CarsController#create'
+Completed 302 Found in 22ms (ActiveRecord: 5.6ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/cars/4" for 106.72.132.193 at 2026-01-21 18:19:14 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by CarsController#show as HTML
+  Parameters: {"id" => "4"}
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" WHERE "cars"."id" = 4 LIMIT 1 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:51:in 'CarsController#set_car'
+  Rendering layout layouts/application.html.erb
+  Rendering cars/show.html.erb within layouts/application
+  [1m[36mActiveStorage::Attachment Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "active_storage_attachments" WHERE "active_storage_attachments"."record_id" = 4 AND "active_storage_attachments"."record_type" = 'Car' AND "active_storage_attachments"."name" = 'images' LIMIT 1 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:17
+  [1m[36mGrade Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "grades" WHERE "grades"."car_id" = 4 LIMIT 1 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:68
+  Rendered cars/show.html.erb within layouts/application (Duration: 15.8ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 18.8ms | GC: 0.0ms)
+Completed 200 OK in 24ms (Views: 19.1ms | ActiveRecord: 0.9ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/cars/4/grades/new" for 106.72.132.193 at 2026-01-21 18:19:16 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by GradesController#new as HTML
+  Parameters: {"car_id" => "4"}
+  [1m[36mCar Load (0.7ms)[0m  [1m[34mSELECT "cars".* FROM "cars" WHERE "cars"."id" = 4 LIMIT 1 /*action='new',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:47:in 'GradesController#set_car'
+  Rendering layout layouts/application.html.erb
+  Rendering grades/new.html.erb within layouts/application
+  Rendered grades/_form.html.erb (Duration: 7.9ms | GC: 0.0ms)
+  Rendered grades/new.html.erb within layouts/application (Duration: 11.5ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 15.1ms | GC: 0.0ms)
+Completed 200 OK in 38ms (Views: 15.9ms | ActiveRecord: 0.2ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/cars/4/grades" for 106.72.132.193 at 2026-01-21 18:19:23 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by GradesController#create as HTML
+  Parameters: {"authenticity_token" => "[FILTERED]", "grade" => {"name" => "z", "model_code" => "z", "is_base_grade" => "0"}, "commit" => "Create グレード", "car_id" => "4"}
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" WHERE "cars"."id" = 4 LIMIT 1 /*action='create',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:47:in 'GradesController#set_car'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*action='create',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:22:in 'GradesController#create'
+  [1m[36mGrade Create (3.9ms)[0m  [1m[32mINSERT INTO "grades" ("car_id", "name", "model_code", "is_base_grade", "created_at", "updated_at") VALUES (4, 'z', 'z', FALSE, '2026-01-21 18:19:23.929830', '2026-01-21 18:19:23.929830') RETURNING "id" /*action='create',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:22:in 'GradesController#create'
+  [1m[36mTRANSACTION (0.6ms)[0m  [1m[35mCOMMIT TRANSACTION /*action='create',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:22:in 'GradesController#create'
+Redirected to https://supreme-computing-machine-r4x765xj4vp6fgqw-3000.app.github.dev/cars/4/grades/3
+↳ app/controllers/grades_controller.rb:23:in 'GradesController#create'
+Completed 302 Found in 31ms (ActiveRecord: 4.7ms (2 queries, 0 cached) | GC: 9.9ms)
+
+
+Started GET "/cars/4/grades/3" for 106.72.132.193 at 2026-01-21 18:19:24 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by GradesController#show as HTML
+  Parameters: {"car_id" => "4", "id" => "3"}
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" WHERE "cars"."id" = 4 LIMIT 1 /*action='show',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:47:in 'GradesController#set_car'
+  [1m[36mGrade Load (0.1ms)[0m  [1m[34mSELECT "grades".* FROM "grades" WHERE "grades"."car_id" = 4 AND "grades"."id" = 3 LIMIT 1 /*action='show',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:51:in 'GradesController#set_grade'
+  Rendering layout layouts/application.html.erb
+  Rendering grades/show.html.erb within layouts/application
+  [1m[36mSpecValue Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "spec_values" WHERE "spec_values"."grade_id" = 3 LIMIT 1 /*action='show',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/views/grades/show.html.erb:35
+  Rendered grades/show.html.erb within layouts/application (Duration: 10.7ms | GC: 1.1ms)
+  Rendered layout layouts/application.html.erb (Duration: 14.9ms | GC: 3.6ms)
+Completed 200 OK in 49ms (Views: 16.4ms | ActiveRecord: 0.8ms (3 queries, 0 cached) | GC: 26.0ms)
+
+
+Started GET "/cars/4/grades/3/edit" for 106.72.132.193 at 2026-01-21 18:19:26 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by GradesController#edit as HTML
+  Parameters: {"car_id" => "4", "id" => "3"}
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" WHERE "cars"."id" = 4 LIMIT 1 /*action='edit',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:47:in 'GradesController#set_car'
+  [1m[36mGrade Load (1.0ms)[0m  [1m[34mSELECT "grades".* FROM "grades" WHERE "grades"."car_id" = 4 AND "grades"."id" = 3 LIMIT 1 /*action='edit',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:51:in 'GradesController#set_grade'
+  Rendering layout layouts/application.html.erb
+  Rendering grades/edit.html.erb within layouts/application
+  Rendered grades/_form.html.erb (Duration: 2.0ms | GC: 0.0ms)
+  Rendered grades/edit.html.erb within layouts/application (Duration: 3.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 4.3ms | GC: 0.0ms)
+Completed 200 OK in 11ms (Views: 5.1ms | ActiveRecord: 1.2ms (2 queries, 0 cached) | GC: 0.9ms)
+
+
+Started PATCH "/cars/4/grades/3" for 106.72.132.193 at 2026-01-21 18:19:29 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by GradesController#update as HTML
+  Parameters: {"authenticity_token" => "[FILTERED]", "grade" => {"name" => "z", "model_code" => "z", "is_base_grade" => "0"}, "commit" => "Update グレード", "car_id" => "4", "id" => "3"}
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" WHERE "cars"."id" = 4 LIMIT 1 /*action='update',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:47:in 'GradesController#set_car'
+  [1m[36mGrade Load (0.1ms)[0m  [1m[34mSELECT "grades".* FROM "grades" WHERE "grades"."car_id" = 4 AND "grades"."id" = 3 LIMIT 1 /*action='update',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:51:in 'GradesController#set_grade'
+Redirected to https://supreme-computing-machine-r4x765xj4vp6fgqw-3000.app.github.dev/cars/4/grades/3
+↳ app/controllers/grades_controller.rb:32:in 'GradesController#update'
+Completed 303 See Other in 7ms (ActiveRecord: 0.3ms (2 queries, 0 cached) | GC: 0.9ms)
+
+
+Started GET "/cars/4/grades/3" for 106.72.132.193 at 2026-01-21 18:19:29 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by GradesController#show as HTML
+  Parameters: {"car_id" => "4", "id" => "3"}
+  [1m[36mCar Load (0.3ms)[0m  [1m[34mSELECT "cars".* FROM "cars" WHERE "cars"."id" = 4 LIMIT 1 /*action='show',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:47:in 'GradesController#set_car'
+  [1m[36mGrade Load (0.1ms)[0m  [1m[34mSELECT "grades".* FROM "grades" WHERE "grades"."car_id" = 4 AND "grades"."id" = 3 LIMIT 1 /*action='show',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:51:in 'GradesController#set_grade'
+  Rendering layout layouts/application.html.erb
+  Rendering grades/show.html.erb within layouts/application
+  [1m[36mSpecValue Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "spec_values" WHERE "spec_values"."grade_id" = 3 LIMIT 1 /*action='show',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/views/grades/show.html.erb:35
+  Rendered grades/show.html.erb within layouts/application (Duration: 3.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 6.8ms | GC: 0.0ms)
+Completed 200 OK in 14ms (Views: 8.4ms | ActiveRecord: 0.5ms (3 queries, 0 cached) | GC: 0.9ms)
+
+
+Started GET "/cars/4" for 106.72.132.193 at 2026-01-21 18:19:31 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by CarsController#show as HTML
+  Parameters: {"id" => "4"}
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" WHERE "cars"."id" = 4 LIMIT 1 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:51:in 'CarsController#set_car'
+  Rendering layout layouts/application.html.erb
+  Rendering cars/show.html.erb within layouts/application
+  [1m[36mActiveStorage::Attachment Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "active_storage_attachments" WHERE "active_storage_attachments"."record_id" = 4 AND "active_storage_attachments"."record_type" = 'Car' AND "active_storage_attachments"."name" = 'images' LIMIT 1 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:17
+  [1m[36mGrade Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "grades" WHERE "grades"."car_id" = 4 LIMIT 1 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:68
+  [1m[36mGrade Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "grades" WHERE "grades"."car_id" = 4 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:70
+  [1m[36mGrade Load (0.1ms)[0m  [1m[34mSELECT "grades".* FROM "grades" WHERE "grades"."car_id" = 4 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:72
+  [1m[36mSpecValue Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "spec_values" WHERE "spec_values"."grade_id" = 3 LIMIT 1 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:83
+  Rendered cars/show.html.erb within layouts/application (Duration: 11.8ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 13.4ms | GC: 0.3ms)
+Completed 200 OK in 24ms (Views: 13.5ms | ActiveRecord: 0.7ms (6 queries, 0 cached) | GC: 1.3ms)
+
+
+Started GET "/cars/4/edit" for 106.72.132.193 at 2026-01-21 18:19:34 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by CarsController#edit as HTML
+  Parameters: {"id" => "4"}
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" WHERE "cars"."id" = 4 LIMIT 1 /*action='edit',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:51:in 'CarsController#set_car'
+  Rendering layout layouts/application.html.erb
+  Rendering cars/edit.html.erb within layouts/application
+  [1m[36mActiveStorage::Attachment Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "active_storage_attachments" WHERE "active_storage_attachments"."record_id" = 4 AND "active_storage_attachments"."record_type" = 'Car' AND "active_storage_attachments"."name" = 'images' LIMIT 1 /*action='edit',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/_form.html.erb:80
+  Rendered cars/_form.html.erb (Duration: 8.5ms | GC: 0.4ms)
+  Rendered cars/edit.html.erb within layouts/application (Duration: 9.2ms | GC: 0.4ms)
+  Rendered layout layouts/application.html.erb (Duration: 12.5ms | GC: 0.4ms)
+Completed 200 OK in 17ms (Views: 13.0ms | ActiveRecord: 0.3ms (2 queries, 0 cached) | GC: 0.4ms)
+
+
+Started GET "/cars" for 106.72.132.193 at 2026-01-21 18:19:37 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by CarsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering cars/index.html.erb within layouts/application
+  [1m[36mCar Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "cars" LIMIT 1 OFFSET 0 /*action='index',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/index.html.erb:13
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" ORDER BY "cars"."updated_at" DESC LIMIT 2 OFFSET 0 /*action='index',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/index.html.erb:16
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" ORDER BY "cars"."updated_at" DESC LIMIT 4 OFFSET 0 /*action='index',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/index.html.erb:55:in 'Enumerable#drop'
+  Rendered cars/index.html.erb within layouts/application (Duration: 7.7ms | GC: 0.6ms)
+  Rendered layout layouts/application.html.erb (Duration: 8.8ms | GC: 0.6ms)
+Completed 200 OK in 12ms (Views: 10.4ms | ActiveRecord: 0.5ms (3 queries, 0 cached) | GC: 0.6ms)
+
+
+Started GET "/cars/4" for 106.72.132.193 at 2026-01-21 18:19:40 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by CarsController#show as HTML
+  Parameters: {"id" => "4"}
+  [1m[36mCar Load (3.5ms)[0m  [1m[34mSELECT "cars".* FROM "cars" WHERE "cars"."id" = 4 LIMIT 1 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:51:in 'CarsController#set_car'
+  Rendering layout layouts/application.html.erb
+  Rendering cars/show.html.erb within layouts/application
+  [1m[36mActiveStorage::Attachment Exists? (0.9ms)[0m  [1m[34mSELECT 1 AS one FROM "active_storage_attachments" WHERE "active_storage_attachments"."record_id" = 4 AND "active_storage_attachments"."record_type" = 'Car' AND "active_storage_attachments"."name" = 'images' LIMIT 1 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:17
+  [1m[36mGrade Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "grades" WHERE "grades"."car_id" = 4 LIMIT 1 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:68
+  [1m[36mGrade Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "grades" WHERE "grades"."car_id" = 4 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:70
+  [1m[36mGrade Load (0.1ms)[0m  [1m[34mSELECT "grades".* FROM "grades" WHERE "grades"."car_id" = 4 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:72
+  [1m[36mSpecValue Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "spec_values" WHERE "spec_values"."grade_id" = 3 LIMIT 1 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:83
+  Rendered cars/show.html.erb within layouts/application (Duration: 14.7ms | GC: 2.2ms)
+  Rendered layout layouts/application.html.erb (Duration: 17.9ms | GC: 2.2ms)
+Completed 200 OK in 25ms (Views: 17.2ms | ActiveRecord: 4.7ms (6 queries, 0 cached) | GC: 2.8ms)
+
+
+Started GET "/cars/4/grades/3" for 106.72.132.193 at 2026-01-21 18:19:42 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by GradesController#show as HTML
+  Parameters: {"car_id" => "4", "id" => "3"}
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" WHERE "cars"."id" = 4 LIMIT 1 /*action='show',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:47:in 'GradesController#set_car'
+  [1m[36mGrade Load (0.1ms)[0m  [1m[34mSELECT "grades".* FROM "grades" WHERE "grades"."car_id" = 4 AND "grades"."id" = 3 LIMIT 1 /*action='show',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:51:in 'GradesController#set_grade'
+  Rendering layout layouts/application.html.erb
+  Rendering grades/show.html.erb within layouts/application
+  [1m[36mSpecValue Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "spec_values" WHERE "spec_values"."grade_id" = 3 LIMIT 1 /*action='show',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/views/grades/show.html.erb:35
+  Rendered grades/show.html.erb within layouts/application (Duration: 2.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 3.5ms | GC: 0.0ms)
+Completed 200 OK in 8ms (Views: 4.0ms | ActiveRecord: 0.3ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/cars/4/grades/3" for 106.72.132.193 at 2026-01-21 18:19:44 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by GradesController#show as HTML
+  Parameters: {"car_id" => "4", "id" => "3"}
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" WHERE "cars"."id" = 4 LIMIT 1 /*action='show',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:47:in 'GradesController#set_car'
+  [1m[36mGrade Load (0.1ms)[0m  [1m[34mSELECT "grades".* FROM "grades" WHERE "grades"."car_id" = 4 AND "grades"."id" = 3 LIMIT 1 /*action='show',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:51:in 'GradesController#set_grade'
+  Rendering layout layouts/application.html.erb
+  Rendering grades/show.html.erb within layouts/application
+  [1m[36mSpecValue Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "spec_values" WHERE "spec_values"."grade_id" = 3 LIMIT 1 /*action='show',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/views/grades/show.html.erb:35
+  Rendered grades/show.html.erb within layouts/application (Duration: 4.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 7.7ms | GC: 0.0ms)
+Completed 200 OK in 19ms (Views: 8.3ms | ActiveRecord: 0.4ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/cars/4/grades/3/edit" for 106.72.132.193 at 2026-01-21 18:19:46 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by GradesController#edit as HTML
+  Parameters: {"car_id" => "4", "id" => "3"}
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" WHERE "cars"."id" = 4 LIMIT 1 /*action='edit',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:47:in 'GradesController#set_car'
+  [1m[36mGrade Load (0.2ms)[0m  [1m[34mSELECT "grades".* FROM "grades" WHERE "grades"."car_id" = 4 AND "grades"."id" = 3 LIMIT 1 /*action='edit',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:51:in 'GradesController#set_grade'
+  Rendering layout layouts/application.html.erb
+  Rendering grades/edit.html.erb within layouts/application
+  Rendered grades/_form.html.erb (Duration: 2.0ms | GC: 0.0ms)
+  Rendered grades/edit.html.erb within layouts/application (Duration: 2.8ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 3.8ms | GC: 0.0ms)
+Completed 200 OK in 9ms (Views: 4.5ms | ActiveRecord: 0.4ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/cars/4/grades/3" for 106.72.132.193 at 2026-01-21 18:19:51 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by GradesController#show as HTML
+  Parameters: {"car_id" => "4", "id" => "3"}
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" WHERE "cars"."id" = 4 LIMIT 1 /*action='show',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:47:in 'GradesController#set_car'
+  [1m[36mGrade Load (0.1ms)[0m  [1m[34mSELECT "grades".* FROM "grades" WHERE "grades"."car_id" = 4 AND "grades"."id" = 3 LIMIT 1 /*action='show',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:51:in 'GradesController#set_grade'
+  Rendering layout layouts/application.html.erb
+  Rendering grades/show.html.erb within layouts/application
+  [1m[36mSpecValue Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "spec_values" WHERE "spec_values"."grade_id" = 3 LIMIT 1 /*action='show',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/views/grades/show.html.erb:35
+  Rendered grades/show.html.erb within layouts/application (Duration: 2.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 3.5ms | GC: 0.0ms)
+Completed 200 OK in 8ms (Views: 4.0ms | ActiveRecord: 0.3ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/cars/4" for 106.72.132.193 at 2026-01-21 18:19:52 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by CarsController#show as HTML
+  Parameters: {"id" => "4"}
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" WHERE "cars"."id" = 4 LIMIT 1 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:51:in 'CarsController#set_car'
+  Rendering layout layouts/application.html.erb
+  Rendering cars/show.html.erb within layouts/application
+  [1m[36mActiveStorage::Attachment Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "active_storage_attachments" WHERE "active_storage_attachments"."record_id" = 4 AND "active_storage_attachments"."record_type" = 'Car' AND "active_storage_attachments"."name" = 'images' LIMIT 1 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:17
+  [1m[36mGrade Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "grades" WHERE "grades"."car_id" = 4 LIMIT 1 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:68
+  [1m[36mGrade Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "grades" WHERE "grades"."car_id" = 4 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:70
+  [1m[36mGrade Load (0.1ms)[0m  [1m[34mSELECT "grades".* FROM "grades" WHERE "grades"."car_id" = 4 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:72
+  [1m[36mSpecValue Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "spec_values" WHERE "spec_values"."grade_id" = 3 LIMIT 1 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:83
+  Rendered cars/show.html.erb within layouts/application (Duration: 10.7ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 11.9ms | GC: 0.0ms)
+Completed 200 OK in 36ms (Views: 32.8ms | ActiveRecord: 0.7ms (6 queries, 0 cached) | GC: 20.4ms)
+
+
+Started DELETE "/cars/4" for 106.72.132.193 at 2026-01-21 18:19:54 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by CarsController#destroy as HTML
+  Parameters: {"authenticity_token" => "[FILTERED]", "id" => "4"}
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" WHERE "cars"."id" = 4 LIMIT 1 /*action='destroy',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:51:in 'CarsController#set_car'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*action='destroy',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:44:in 'CarsController#destroy'
+  [1m[36mGrade Load (1.8ms)[0m  [1m[34mSELECT "grades".* FROM "grades" WHERE "grades"."car_id" = 4 /*action='destroy',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:44:in 'CarsController#destroy'
+  [1m[36mSpecValue Load (0.1ms)[0m  [1m[34mSELECT "spec_values".* FROM "spec_values" WHERE "spec_values"."grade_id" = 3 /*action='destroy',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:44:in 'CarsController#destroy'
+  [1m[36mGrade Destroy (0.1ms)[0m  [1m[31mDELETE FROM "grades" WHERE "grades"."id" = 3 /*action='destroy',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:44:in 'CarsController#destroy'
+  [1m[36mArticleCar Load (0.1ms)[0m  [1m[34mSELECT "article_cars".* FROM "article_cars" WHERE "article_cars"."car_id" = 4 /*action='destroy',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:44:in 'CarsController#destroy'
+  [1m[36mActiveStorage::Attachment Load (0.1ms)[0m  [1m[34mSELECT "active_storage_attachments".* FROM "active_storage_attachments" WHERE "active_storage_attachments"."record_id" = 4 AND "active_storage_attachments"."record_type" = 'Car' AND "active_storage_attachments"."name" = 'images' /*action='destroy',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:44:in 'CarsController#destroy'
+  [1m[36mCar Destroy (0.1ms)[0m  [1m[31mDELETE FROM "cars" WHERE "cars"."id" = 4 /*action='destroy',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:44:in 'CarsController#destroy'
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT TRANSACTION /*action='destroy',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:44:in 'CarsController#destroy'
+Redirected to https://supreme-computing-machine-r4x765xj4vp6fgqw-3000.app.github.dev/cars
+↳ app/controllers/cars_controller.rb:45:in 'CarsController#destroy'
+Completed 303 See Other in 37ms (ActiveRecord: 3.0ms (7 queries, 0 cached) | GC: 2.2ms)
+
+
+Started GET "/cars" for 106.72.132.193 at 2026-01-21 18:19:54 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by CarsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering cars/index.html.erb within layouts/application
+  [1m[36mCar Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "cars" LIMIT 1 OFFSET 0 /*action='index',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/index.html.erb:13
+  Rendered cars/index.html.erb within layouts/application (Duration: 2.5ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 3.7ms | GC: 0.0ms)
+Completed 200 OK in 5ms (Views: 4.3ms | ActiveRecord: 0.1ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/cars" for 106.72.132.193 at 2026-01-21 18:26:27 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by CarsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering cars/index.html.erb within layouts/application
+  [1m[36mCar Exists? (1.1ms)[0m  [1m[34mSELECT 1 AS one FROM "cars" LIMIT 1 OFFSET 0 /*action='index',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/index.html.erb:13
+  Rendered cars/index.html.erb within layouts/application (Duration: 6.4ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 8.6ms | GC: 0.3ms)
+Completed 200 OK in 21ms (Views: 11.9ms | ActiveRecord: 1.1ms (1 query, 0 cached) | GC: 0.4ms)
+
+
+Started GET "/cars/new" for 106.72.132.193 at 2026-01-21 18:26:29 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by CarsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering cars/new.html.erb within layouts/application
+  Rendered cars/_form.html.erb (Duration: 9.9ms | GC: 0.0ms)
+  Rendered cars/new.html.erb within layouts/application (Duration: 10.8ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 11.8ms | GC: 0.0ms)
+Completed 200 OK in 20ms (Views: 12.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.9ms)
+
+
+Started POST "/cars" for 106.72.132.193 at 2026-01-21 18:26:36 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by CarsController#create as HTML
+  Parameters: {"authenticity_token" => "[FILTERED]", "car" => {"name" => "プリウス", "maker" => "トヨタ", "year" => "", "body_type" => "", "quick_note" => "", "detailed_note" => "", "reference_url" => "", "images" => [""]}, "commit" => "記録する"}
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*action='create',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:26:in 'CarsController#create'
+  [1m[36mCar Create (1.8ms)[0m  [1m[32mINSERT INTO "cars" ("name", "maker", "year", "body_type", "quick_note", "detailed_note", "reference_url", "rating", "created_at", "updated_at") VALUES ('プリウス', 'トヨタ', NULL, '', '', '', '', NULL, '2026-01-21 18:26:36.675400', '2026-01-21 18:26:36.675400') RETURNING "id" /*action='create',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:26:in 'CarsController#create'
+  [1m[36mActiveStorage::Attachment Load (0.1ms)[0m  [1m[34mSELECT "active_storage_attachments".* FROM "active_storage_attachments" WHERE "active_storage_attachments"."record_id" = 5 AND "active_storage_attachments"."record_type" = 'Car' AND "active_storage_attachments"."name" = 'images' /*action='create',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:26:in 'CarsController#create'
+  [1m[36mTRANSACTION (2.4ms)[0m  [1m[35mCOMMIT TRANSACTION /*action='create',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:26:in 'CarsController#create'
+Redirected to https://supreme-computing-machine-r4x765xj4vp6fgqw-3000.app.github.dev/cars/5
+↳ app/controllers/cars_controller.rb:27:in 'CarsController#create'
+Completed 302 Found in 13ms (ActiveRecord: 4.3ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/cars/5" for 106.72.132.193 at 2026-01-21 18:26:37 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by CarsController#show as HTML
+  Parameters: {"id" => "5"}
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" WHERE "cars"."id" = 5 LIMIT 1 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:51:in 'CarsController#set_car'
+  Rendering layout layouts/application.html.erb
+  Rendering cars/show.html.erb within layouts/application
+  [1m[36mActiveStorage::Attachment Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "active_storage_attachments" WHERE "active_storage_attachments"."record_id" = 5 AND "active_storage_attachments"."record_type" = 'Car' AND "active_storage_attachments"."name" = 'images' LIMIT 1 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:17
+  [1m[36mGrade Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "grades" WHERE "grades"."car_id" = 5 LIMIT 1 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:68
+  Rendered cars/show.html.erb within layouts/application (Duration: 9.4ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 10.3ms | GC: 0.0ms)
+Completed 200 OK in 14ms (Views: 10.7ms | ActiveRecord: 0.4ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/cars/5/grades/new" for 106.72.132.193 at 2026-01-21 18:26:39 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by GradesController#new as HTML
+  Parameters: {"car_id" => "5"}
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" WHERE "cars"."id" = 5 LIMIT 1 /*action='new',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:47:in 'GradesController#set_car'
+  Rendering layout layouts/application.html.erb
+  Rendering grades/new.html.erb within layouts/application
+  Rendered grades/_form.html.erb (Duration: 2.5ms | GC: 0.0ms)
+  Rendered grades/new.html.erb within layouts/application (Duration: 3.8ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 4.6ms | GC: 0.0ms)
+Completed 200 OK in 29ms (Views: 5.2ms | ActiveRecord: 0.2ms (1 query, 0 cached) | GC: 17.9ms)
+
+
+Started POST "/cars/5/grades" for 106.72.132.193 at 2026-01-21 18:26:40 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by GradesController#create as HTML
+  Parameters: {"authenticity_token" => "[FILTERED]", "grade" => {"name" => "", "model_code" => "", "is_base_grade" => "0"}, "commit" => "Create グレード", "car_id" => "5"}
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" WHERE "cars"."id" = 5 LIMIT 1 /*action='create',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:47:in 'GradesController#set_car'
+  Rendering layout layouts/application.html.erb
+  Rendering grades/new.html.erb within layouts/application
+  Rendered grades/_form.html.erb (Duration: 3.4ms | GC: 1.1ms)
+  Rendered grades/new.html.erb within layouts/application (Duration: 4.2ms | GC: 1.1ms)
+  Rendered layout layouts/application.html.erb (Duration: 5.2ms | GC: 1.1ms)
+Completed 422 Unprocessable Content in 12ms (Views: 6.0ms | ActiveRecord: 0.3ms (1 query, 0 cached) | GC: 1.1ms)
+
+
+Started POST "/cars/5/grades" for 106.72.132.193 at 2026-01-21 18:26:44 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by GradesController#create as HTML
+  Parameters: {"authenticity_token" => "[FILTERED]", "grade" => {"name" => "", "model_code" => "", "is_base_grade" => "1"}, "commit" => "Create グレード", "car_id" => "5"}
+  [1m[36mCar Load (0.3ms)[0m  [1m[34mSELECT "cars".* FROM "cars" WHERE "cars"."id" = 5 LIMIT 1 /*action='create',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:47:in 'GradesController#set_car'
+  Rendering layout layouts/application.html.erb
+  Rendering grades/new.html.erb within layouts/application
+  Rendered grades/_form.html.erb (Duration: 2.2ms | GC: 0.0ms)
+  Rendered grades/new.html.erb within layouts/application (Duration: 2.9ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 4.0ms | GC: 0.0ms)
+Completed 422 Unprocessable Content in 10ms (Views: 4.7ms | ActiveRecord: 0.2ms (1 query, 0 cached) | GC: 0.8ms)
+
+
+Started POST "/cars/5/grades" for 106.72.132.193 at 2026-01-21 18:26:47 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by GradesController#create as HTML
+  Parameters: {"authenticity_token" => "[FILTERED]", "grade" => {"name" => "", "model_code" => "", "is_base_grade" => "1"}, "commit" => "Create グレード", "car_id" => "5"}
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" WHERE "cars"."id" = 5 LIMIT 1 /*action='create',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:47:in 'GradesController#set_car'
+  Rendering layout layouts/application.html.erb
+  Rendering grades/new.html.erb within layouts/application
+  Rendered grades/_form.html.erb (Duration: 2.9ms | GC: 0.0ms)
+  Rendered grades/new.html.erb within layouts/application (Duration: 3.6ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 4.5ms | GC: 0.0ms)
+Completed 422 Unprocessable Content in 10ms (Views: 5.0ms | ActiveRecord: 0.2ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/cars/5/grades" for 106.72.132.193 at 2026-01-21 18:26:50 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by GradesController#create as HTML
+  Parameters: {"authenticity_token" => "[FILTERED]", "grade" => {"name" => "z", "model_code" => "z", "is_base_grade" => "1"}, "commit" => "Create グレード", "car_id" => "5"}
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" WHERE "cars"."id" = 5 LIMIT 1 /*action='create',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:47:in 'GradesController#set_car'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*action='create',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:22:in 'GradesController#create'
+  [1m[36mGrade Create (1.8ms)[0m  [1m[32mINSERT INTO "grades" ("car_id", "name", "model_code", "is_base_grade", "created_at", "updated_at") VALUES (5, 'z', 'z', TRUE, '2026-01-21 18:26:50.869762', '2026-01-21 18:26:50.869762') RETURNING "id" /*action='create',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:22:in 'GradesController#create'
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT TRANSACTION /*action='create',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:22:in 'GradesController#create'
+Redirected to https://supreme-computing-machine-r4x765xj4vp6fgqw-3000.app.github.dev/cars/5/grades/4
+↳ app/controllers/grades_controller.rb:23:in 'GradesController#create'
+Completed 302 Found in 10ms (ActiveRecord: 2.4ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/cars/5/grades/4" for 106.72.132.193 at 2026-01-21 18:26:51 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by GradesController#show as HTML
+  Parameters: {"car_id" => "5", "id" => "4"}
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" WHERE "cars"."id" = 5 LIMIT 1 /*action='show',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:47:in 'GradesController#set_car'
+  [1m[36mGrade Load (0.1ms)[0m  [1m[34mSELECT "grades".* FROM "grades" WHERE "grades"."car_id" = 5 AND "grades"."id" = 4 LIMIT 1 /*action='show',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:51:in 'GradesController#set_grade'
+  Rendering layout layouts/application.html.erb
+  Rendering grades/show.html.erb within layouts/application
+  [1m[36mSpecValue Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "spec_values" WHERE "spec_values"."grade_id" = 4 LIMIT 1 /*action='show',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/views/grades/show.html.erb:35
+  Rendered grades/show.html.erb within layouts/application (Duration: 9.6ms | GC: 0.2ms)
+  Rendered layout layouts/application.html.erb (Duration: 13.5ms | GC: 0.2ms)
+Completed 200 OK in 21ms (Views: 14.1ms | ActiveRecord: 0.4ms (3 queries, 0 cached) | GC: 0.2ms)
+
+
+Started GET "/cars/5/grades/4/edit" for 106.72.132.193 at 2026-01-21 18:26:55 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by GradesController#edit as HTML
+  Parameters: {"car_id" => "5", "id" => "4"}
+  [1m[36mCar Load (0.7ms)[0m  [1m[34mSELECT "cars".* FROM "cars" WHERE "cars"."id" = 5 LIMIT 1 /*action='edit',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:47:in 'GradesController#set_car'
+  [1m[36mGrade Load (0.1ms)[0m  [1m[34mSELECT "grades".* FROM "grades" WHERE "grades"."car_id" = 5 AND "grades"."id" = 4 LIMIT 1 /*action='edit',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:51:in 'GradesController#set_grade'
+  Rendering layout layouts/application.html.erb
+  Rendering grades/edit.html.erb within layouts/application
+  Rendered grades/_form.html.erb (Duration: 2.0ms | GC: 0.0ms)
+  Rendered grades/edit.html.erb within layouts/application (Duration: 3.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 4.1ms | GC: 0.0ms)
+Completed 200 OK in 17ms (Views: 4.6ms | ActiveRecord: 0.8ms (2 queries, 0 cached) | GC: 0.2ms)
+
+
+Started GET "/cars/5/grades/4" for 106.72.132.193 at 2026-01-21 18:26:59 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by GradesController#show as HTML
+  Parameters: {"car_id" => "5", "id" => "4"}
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" WHERE "cars"."id" = 5 LIMIT 1 /*action='show',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:47:in 'GradesController#set_car'
+  [1m[36mGrade Load (0.1ms)[0m  [1m[34mSELECT "grades".* FROM "grades" WHERE "grades"."car_id" = 5 AND "grades"."id" = 4 LIMIT 1 /*action='show',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:51:in 'GradesController#set_grade'
+  Rendering layout layouts/application.html.erb
+  Rendering grades/show.html.erb within layouts/application
+  [1m[36mSpecValue Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "spec_values" WHERE "spec_values"."grade_id" = 4 LIMIT 1 /*action='show',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/views/grades/show.html.erb:35
+  Rendered grades/show.html.erb within layouts/application (Duration: 2.5ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 4.1ms | GC: 0.0ms)
+Completed 200 OK in 11ms (Views: 4.5ms | ActiveRecord: 0.4ms (3 queries, 0 cached) | GC: 1.6ms)
+
+
+Started GET "/cars/5" for 106.72.132.193 at 2026-01-21 18:27:01 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by CarsController#show as HTML
+  Parameters: {"id" => "5"}
+  [1m[36mCar Load (1.7ms)[0m  [1m[34mSELECT "cars".* FROM "cars" WHERE "cars"."id" = 5 LIMIT 1 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:51:in 'CarsController#set_car'
+  Rendering layout layouts/application.html.erb
+  Rendering cars/show.html.erb within layouts/application
+  [1m[36mActiveStorage::Attachment Exists? (1.7ms)[0m  [1m[34mSELECT 1 AS one FROM "active_storage_attachments" WHERE "active_storage_attachments"."record_id" = 5 AND "active_storage_attachments"."record_type" = 'Car' AND "active_storage_attachments"."name" = 'images' LIMIT 1 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:17
+  [1m[36mGrade Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "grades" WHERE "grades"."car_id" = 5 LIMIT 1 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:68
+  [1m[36mGrade Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "grades" WHERE "grades"."car_id" = 5 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:70
+  [1m[36mGrade Load (0.1ms)[0m  [1m[34mSELECT "grades".* FROM "grades" WHERE "grades"."car_id" = 5 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:72
+  [1m[36mSpecValue Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "spec_values" WHERE "spec_values"."grade_id" = 4 LIMIT 1 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:83
+  Rendered cars/show.html.erb within layouts/application (Duration: 14.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 15.1ms | GC: 0.0ms)
+Completed 200 OK in 20ms (Views: 13.6ms | ActiveRecord: 2.2ms (6 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/cars/5/grades/4" for 106.72.132.193 at 2026-01-21 18:27:05 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by GradesController#show as HTML
+  Parameters: {"car_id" => "5", "id" => "4"}
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" WHERE "cars"."id" = 5 LIMIT 1 /*action='show',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:47:in 'GradesController#set_car'
+  [1m[36mGrade Load (0.1ms)[0m  [1m[34mSELECT "grades".* FROM "grades" WHERE "grades"."car_id" = 5 AND "grades"."id" = 4 LIMIT 1 /*action='show',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/controllers/grades_controller.rb:51:in 'GradesController#set_grade'
+  Rendering layout layouts/application.html.erb
+  Rendering grades/show.html.erb within layouts/application
+  [1m[36mSpecValue Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "spec_values" WHERE "spec_values"."grade_id" = 4 LIMIT 1 /*action='show',application='CarInfoApp',controller='grades'*/[0m
+  ↳ app/views/grades/show.html.erb:35
+  Rendered grades/show.html.erb within layouts/application (Duration: 2.7ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 3.9ms | GC: 0.0ms)
+Completed 200 OK in 9ms (Views: 4.4ms | ActiveRecord: 0.4ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/cars/5" for 106.72.132.193 at 2026-01-21 18:27:07 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by CarsController#show as HTML
+  Parameters: {"id" => "5"}
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" WHERE "cars"."id" = 5 LIMIT 1 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:51:in 'CarsController#set_car'
+  Rendering layout layouts/application.html.erb
+  Rendering cars/show.html.erb within layouts/application
+  [1m[36mActiveStorage::Attachment Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "active_storage_attachments" WHERE "active_storage_attachments"."record_id" = 5 AND "active_storage_attachments"."record_type" = 'Car' AND "active_storage_attachments"."name" = 'images' LIMIT 1 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:17
+  [1m[36mGrade Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "grades" WHERE "grades"."car_id" = 5 LIMIT 1 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:68
+  [1m[36mGrade Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "grades" WHERE "grades"."car_id" = 5 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:70
+  [1m[36mGrade Load (0.1ms)[0m  [1m[34mSELECT "grades".* FROM "grades" WHERE "grades"."car_id" = 5 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:72
+  [1m[36mSpecValue Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "spec_values" WHERE "spec_values"."grade_id" = 4 LIMIT 1 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:83
+  Rendered cars/show.html.erb within layouts/application (Duration: 10.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 11.2ms | GC: 0.0ms)
+Completed 200 OK in 14ms (Views: 11.4ms | ActiveRecord: 0.7ms (6 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/cars/5/edit" for 106.72.132.193 at 2026-01-21 18:27:11 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by CarsController#edit as HTML
+  Parameters: {"id" => "5"}
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" WHERE "cars"."id" = 5 LIMIT 1 /*action='edit',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:51:in 'CarsController#set_car'
+  Rendering layout layouts/application.html.erb
+  Rendering cars/edit.html.erb within layouts/application
+  [1m[36mActiveStorage::Attachment Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "active_storage_attachments" WHERE "active_storage_attachments"."record_id" = 5 AND "active_storage_attachments"."record_type" = 'Car' AND "active_storage_attachments"."name" = 'images' LIMIT 1 /*action='edit',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/_form.html.erb:80
+  Rendered cars/_form.html.erb (Duration: 7.8ms | GC: 1.0ms)
+  Rendered cars/edit.html.erb within layouts/application (Duration: 8.6ms | GC: 1.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 9.6ms | GC: 1.0ms)
+Completed 200 OK in 13ms (Views: 10.1ms | ActiveRecord: 0.3ms (2 queries, 0 cached) | GC: 1.0ms)
+
+
+Started GET "/cars" for 106.72.132.193 at 2026-01-21 18:27:15 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by CarsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering cars/index.html.erb within layouts/application
+  [1m[36mCar Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "cars" LIMIT 1 OFFSET 0 /*action='index',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/index.html.erb:13
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" ORDER BY "cars"."updated_at" DESC LIMIT 2 OFFSET 0 /*action='index',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/index.html.erb:16
+  [1m[36mCar Load (0.1ms)[0m  [1m[34mSELECT "cars".* FROM "cars" ORDER BY "cars"."updated_at" DESC LIMIT 4 OFFSET 0 /*action='index',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/index.html.erb:55:in 'Enumerable#drop'
+  Rendered cars/index.html.erb within layouts/application (Duration: 8.3ms | GC: 0.9ms)
+  Rendered layout layouts/application.html.erb (Duration: 9.3ms | GC: 0.9ms)
+Completed 200 OK in 11ms (Views: 9.3ms | ActiveRecord: 0.5ms (3 queries, 0 cached) | GC: 0.9ms)
+
+
+Started GET "/cars/5" for 106.72.132.193 at 2026-01-21 18:27:16 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by CarsController#show as HTML
+  Parameters: {"id" => "5"}
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" WHERE "cars"."id" = 5 LIMIT 1 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:51:in 'CarsController#set_car'
+  Rendering layout layouts/application.html.erb
+  Rendering cars/show.html.erb within layouts/application
+  [1m[36mActiveStorage::Attachment Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "active_storage_attachments" WHERE "active_storage_attachments"."record_id" = 5 AND "active_storage_attachments"."record_type" = 'Car' AND "active_storage_attachments"."name" = 'images' LIMIT 1 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:17
+  [1m[36mGrade Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "grades" WHERE "grades"."car_id" = 5 LIMIT 1 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:68
+  [1m[36mGrade Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "grades" WHERE "grades"."car_id" = 5 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:70
+  [1m[36mGrade Load (0.1ms)[0m  [1m[34mSELECT "grades".* FROM "grades" WHERE "grades"."car_id" = 5 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:72
+  [1m[36mSpecValue Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "spec_values" WHERE "spec_values"."grade_id" = 4 LIMIT 1 /*action='show',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/show.html.erb:83
+  Rendered cars/show.html.erb within layouts/application (Duration: 8.8ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 10.3ms | GC: 0.6ms)
+Completed 200 OK in 14ms (Views: 10.4ms | ActiveRecord: 0.6ms (6 queries, 0 cached) | GC: 1.3ms)
+
+
+Started DELETE "/cars/5" for 106.72.132.193 at 2026-01-21 18:27:19 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by CarsController#destroy as HTML
+  Parameters: {"authenticity_token" => "[FILTERED]", "id" => "5"}
+  [1m[36mCar Load (0.2ms)[0m  [1m[34mSELECT "cars".* FROM "cars" WHERE "cars"."id" = 5 LIMIT 1 /*action='destroy',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:51:in 'CarsController#set_car'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*action='destroy',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:44:in 'CarsController#destroy'
+  [1m[36mGrade Load (2.2ms)[0m  [1m[34mSELECT "grades".* FROM "grades" WHERE "grades"."car_id" = 5 /*action='destroy',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:44:in 'CarsController#destroy'
+  [1m[36mSpecValue Load (0.1ms)[0m  [1m[34mSELECT "spec_values".* FROM "spec_values" WHERE "spec_values"."grade_id" = 4 /*action='destroy',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:44:in 'CarsController#destroy'
+  [1m[36mGrade Destroy (0.1ms)[0m  [1m[31mDELETE FROM "grades" WHERE "grades"."id" = 4 /*action='destroy',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:44:in 'CarsController#destroy'
+  [1m[36mArticleCar Load (0.1ms)[0m  [1m[34mSELECT "article_cars".* FROM "article_cars" WHERE "article_cars"."car_id" = 5 /*action='destroy',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:44:in 'CarsController#destroy'
+  [1m[36mActiveStorage::Attachment Load (0.1ms)[0m  [1m[34mSELECT "active_storage_attachments".* FROM "active_storage_attachments" WHERE "active_storage_attachments"."record_id" = 5 AND "active_storage_attachments"."record_type" = 'Car' AND "active_storage_attachments"."name" = 'images' /*action='destroy',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:44:in 'CarsController#destroy'
+  [1m[36mCar Destroy (0.1ms)[0m  [1m[31mDELETE FROM "cars" WHERE "cars"."id" = 5 /*action='destroy',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:44:in 'CarsController#destroy'
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*action='destroy',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/controllers/cars_controller.rb:44:in 'CarsController#destroy'
+Redirected to https://supreme-computing-machine-r4x765xj4vp6fgqw-3000.app.github.dev/cars
+↳ app/controllers/cars_controller.rb:45:in 'CarsController#destroy'
+Completed 303 See Other in 33ms (ActiveRecord: 3.4ms (7 queries, 0 cached) | GC: 0.8ms)
+
+
+Started GET "/cars" for 106.72.132.193 at 2026-01-21 18:27:19 +0000
+Cannot render console from 106.72.132.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by CarsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering cars/index.html.erb within layouts/application
+  [1m[36mCar Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "cars" LIMIT 1 OFFSET 0 /*action='index',application='CarInfoApp',controller='cars'*/[0m
+  ↳ app/views/cars/index.html.erb:13
+  Rendered cars/index.html.erb within layouts/application (Duration: 2.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 3.1ms | GC: 0.0ms)
+Completed 200 OK in 5ms (Views: 3.5ms | ActiveRecord: 0.1ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.

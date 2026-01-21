@@ -37,133 +37,6 @@
   </div>
 
   <div class="form-section">
-    <h3>スペック情報</h3>
-
-    <div class="form-row">
-      <div class="form-group">
-        <%= form.label :frame_type %>
-        <%= form.text_field :frame_type, placeholder: "例: ラダーフレーム" %>
-      </div>
-
-      <div class="form-group">
-        <%= form.label :engine_type %>
-        <%= form.text_field :engine_type, placeholder: "例: 直列4気筒ターボ" %>
-      </div>
-    </div>
-
-    <div class="form-row">
-      <div class="form-group">
-        <%= form.label :suspension_type %>
-        <%= form.text_field :suspension_type, placeholder: "例: 前:独立懸架 / 後:リジッド" %>
-      </div>
-
-      <div class="form-group">
-        <%= form.label :drive_system %>
-        <%= form.select :drive_system, Car::DRIVE_SYSTEMS, { include_blank: "選択してください" } %>
-      </div>
-    </div>
-
-    <div class="form-group">
-      <div class="checkbox-group">
-        <%= form.check_box :has_diff_lock, id: "has_diff_lock" %>
-        <%= form.label :has_diff_lock %>
-      </div>
-    </div>
-
-    <div class="form-group">
-      <%= form.label :torque_specs %>
-      <small class="hint">最大トルク、トルクカーブの特性など</small>
-      <%= form.textarea :torque_specs, rows: 3, placeholder: "例: 最大トルク 450Nm / 1,600-2,600rpm" %>
-    </div>
-
-    <h4>エンジン詳細</h4>
-
-    <div class="form-row">
-      <div class="form-group">
-        <%= form.label :displacement %>
-        <%= form.text_field :displacement, placeholder: "例: 2,000cc" %>
-      </div>
-
-      <div class="form-group">
-        <%= form.label :horsepower %>
-        <%= form.text_field :horsepower, placeholder: "例: 150ps" %>
-      </div>
-    </div>
-
-    <div class="form-row">
-      <div class="form-group">
-        <%= form.label :fuel_type %>
-        <%= form.select :fuel_type, Car::FUEL_TYPES, { include_blank: "選択してください" } %>
-      </div>
-
-      <div class="form-group">
-        <%= form.label :fuel_efficiency %>
-        <%= form.text_field :fuel_efficiency, placeholder: "例: 15.0km/L" %>
-      </div>
-    </div>
-
-    <h4>サイズ</h4>
-
-    <div class="form-row">
-      <div class="form-group">
-        <%= form.label :length_mm %>
-        <%= form.number_field :length_mm, placeholder: "例: 4500", min: 0 %>
-      </div>
-
-      <div class="form-group">
-        <%= form.label :width_mm %>
-        <%= form.number_field :width_mm, placeholder: "例: 1800", min: 0 %>
-      </div>
-
-      <div class="form-group">
-        <%= form.label :height_mm %>
-        <%= form.number_field :height_mm, placeholder: "例: 1700", min: 0 %>
-      </div>
-    </div>
-
-    <div class="form-row">
-      <div class="form-group">
-        <%= form.label :wheelbase_mm %>
-        <%= form.number_field :wheelbase_mm, placeholder: "例: 2700", min: 0 %>
-      </div>
-
-      <div class="form-group">
-        <%= form.label :ground_clearance_mm %>
-        <%= form.number_field :ground_clearance_mm, placeholder: "例: 200", min: 0 %>
-      </div>
-    </div>
-
-    <h4>足回り</h4>
-
-    <div class="form-row">
-      <div class="form-group">
-        <%= form.label :brake_type %>
-        <%= form.text_field :brake_type, placeholder: "例: 前後ディスク" %>
-      </div>
-
-      <div class="form-group">
-        <%= form.label :tire_size %>
-        <%= form.text_field :tire_size, placeholder: "例: 225/55R17" %>
-      </div>
-    </div>
-  </div>
-
-  <div class="form-section">
-    <h3>安全装備・運転支援</h3>
-
-    <div class="form-group">
-      <div class="feature-input">
-        <% Car::SAFETY_FEATURES.each_with_index do |feature, index| %>
-          <%= check_box_tag "car[safety_features][]", feature,
-              car.safety_features&.include?(feature),
-              id: "safety_feature_#{index}" %>
-          <%= label_tag "safety_feature_#{index}", feature, class: "feature-label" %>
-        <% end %>
-      </div>
-    </div>
-  </div>
-
-  <div class="form-section">
     <h3>メモ</h3>
 
     <div class="form-group">
@@ -216,6 +89,10 @@
       </div>
     <% end %>
   </div>
+
+  <p class="hint" style="margin-bottom: var(--space-lg); padding: var(--space-md); background: var(--color-bg-cream); border-radius: var(--radius-sm);">
+    ※ スペック情報（エンジン、サイズ、安全装備など）は、車を登録後にグレードを追加して入力できます。
+  </p>
 
   <div class="form-actions">
     <%= form.submit t('cars.form.save'), class: "btn btn-primary" %>

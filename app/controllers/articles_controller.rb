@@ -24,6 +24,7 @@ class ArticlesController < ApplicationController
       redirect_to articles_path, notice: t('articles.messages.created')
     else
       @articles = Article.includes(:cars).recent.page(params[:page]).per(10)
+      @new_article = @article  # バリデーション失敗時にフォームで再表示するため
       @cars = Car.select(:id, :name, :maker).order(:name)
       render :index
     end

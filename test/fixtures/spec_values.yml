@@ -1,0 +1,35 @@
+# SpecValue フィクスチャ
+landcruiser_engine:
+  grade: landcruiser_base
+  spec_key: engine_type
+  spec_value: V6ツインターボ
+
+landcruiser_displacement:
+  grade: landcruiser_base
+  spec_key: displacement
+  spec_value: 3444cc
+
+landcruiser_length:
+  grade: landcruiser_base
+  spec_key: length_mm
+  spec_value: 4985
+
+civic_engine:
+  grade: civic_base
+  spec_key: engine_type
+  spec_value: 直4DOHC
+
+civic_horsepower:
+  grade: civic_base
+  spec_key: horsepower
+  spec_value: 182ps
+
+gt_r_horsepower:
+  grade: gt_r_base
+  spec_key: horsepower
+  spec_value: 570ps
+
+gt_r_drive_system:
+  grade: gt_r_base
+  spec_key: drive_system
+  spec_value: 4WD

@@ -1,0 +1,14 @@
+# Article フィクスチャ
+landcruiser_review:
+  url: https://example.com/landcruiser-review
+  title: ランドクルーザー試乗レビュー
+  comment: オフロード性能が抜群
+
+ev_trend:
+  url: https://example.com/ev-trend-2024
+  title: 2024年EV市場動向
+  comment: 電動化の波が加速
+
+gt_r_news:
+  url: https://example.com/gt-r-2024
+  title: GT-R 2024年モデル発表

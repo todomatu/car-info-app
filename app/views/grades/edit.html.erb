@@ -9,6 +9,27 @@
     </p>
   </div>
 
+  <% if ENV["ANTHROPIC_API_KEY"].present? %>
+    <div class="ai-fetch-section" style="margin-bottom: 20px; padding: 15px; background: #f0f4f8; border-radius: 4px;">
+      <h3 style="margin-top: 0;">🤖 AI スペック取得</h3>
+      <p>Claude AIを使用して車のスペック情報を自動取得します。</p>
+      <%= button_to "スペック情報を取得", car_grade_fetch_specs_path(@car, @grade), method: :post, class: 'btn btn-info' %>
+    </div>
+  <% end %>
+
+  <% if session[:fetched_specs].present? %>
+    <div class="fetched-specs-preview" style="margin-bottom: 20px; padding: 15px; background: #f9f9f9; border: 1px solid #ddd; border-radius: 4px;">
+      <h3>取得されたスペック情報</h3>
+      <dl>
+        <% session[:fetched_specs].each do |key, value| %>
+          <dt><strong><%= key %></strong></dt>
+          <dd><%= value %></dd>
+        <% end %>
+      </dl>
+      <small style="color: #666;">これらのスペックはフォーム下部で確認・編集できます。</small>
+    </div>
+  <% end %>
+
   <div class="form-container">
     <%= render 'form', grade: @grade %>
   </div>
