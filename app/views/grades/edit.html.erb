@@ -1,0 +1,19 @@
+<div class="container">
+  <div class="page-header">
+    <h1><%= t('activerecord.models.grade') %>を編集</h1>
+    <p class="breadcrumb">
+      <%= link_to @car.maker, cars_path %> >
+      <%= link_to "#{@car.maker} #{@car.name}", car_path(@car) %> >
+      <%= link_to @grade.name, car_grade_path(@car, @grade) %> >
+      編集
+    </p>
+  </div>
+
+  <div class="form-container">
+    <%= render 'form', grade: @grade %>
+  </div>
+
+  <div class="actions mt-4">
+    <%= link_to t('back'), car_grade_path(@car, @grade), class: 'btn btn-secondary' %>
+  </div>
+</div>

@@ -1,0 +1,67 @@
+<div class="container">
+  <div class="page-header">
+    <h1><%= "#{@car.maker} #{@car.name}" %> - <%= @grade.name %></h1>
+    <p class="breadcrumb">
+      <%= link_to @car.maker, cars_path %> >
+      <%= link_to "#{@car.maker} #{@car.name}", car_path(@car) %> >
+      <%= @grade.name %>
+    </p>
+  </div>
+
+  <div class="grade-detail">
+    <div class="grade-info">
+      <h2><%= t('activerecord.models.grade') %>情報</h2>
+      <table class="table">
+        <tbody>
+          <tr>
+            <th><%= t('activerecord.attributes.grade.name') %></th>
+            <td><%= @grade.name %></td>
+          </tr>
+          <% if @grade.model_code.present? %>
+            <tr>
+              <th><%= t('activerecord.attributes.grade.model_code') %></th>
+              <td><%= @grade.model_code %></td>
+            </tr>
+          <% end %>
+          <tr>
+            <th><%= t('activerecord.attributes.grade.is_base_grade') %></th>
+            <td><%= @grade.is_base_grade? ? '基本グレード' : '別グレード' %></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <% if @grade.spec_values.any? %>
+      <div class="spec-list">
+        <h2><%= t('activerecord.models.spec_value', count: @grade.spec_values.count) %></h2>
+        <table class="table">
+          <thead>
+            <tr>
+              <th><%= t('activerecord.attributes.spec_value.spec_key') %></th>
+              <th><%= t('activerecord.attributes.spec_value.spec_value') %></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @grade.spec_values.each do |spec| %>
+              <tr>
+                <td><strong><%= t("spec_keys.#{spec.spec_key}", default: spec.spec_key) %></strong></td>
+                <td><%= spec.spec_value %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <div class="alert alert-info">
+        このグレードにはスペック情報が登録されていません。
+      </div>
+    <% end %>
+  </div>
+
+  <div class="actions mt-4">
+    <%= link_to t('edit'), edit_car_grade_path(@car, @grade), class: 'btn btn-warning' %>
+    <%= link_to t('delete'), car_grade_path(@car, @grade), method: :delete,
+        data: { confirm: t('are_you_sure') }, class: 'btn btn-danger' %>
+    <%= link_to t('back'), car_path(@car), class: 'btn btn-secondary' %>
+  </div>
+</div>

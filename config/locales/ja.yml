@@ -1,0 +1,105 @@
+ja:
+  activerecord:
+    models:
+      car: 車
+      grade: グレード
+      spec_value: スペック値
+    attributes:
+      car:
+        name: 車名
+        maker: メーカー
+        year: 年式
+        body_type: ボディタイプ
+        quick_note: クイックメモ
+        detailed_note: 詳細メモ
+        reference_url: 参考URL
+        rating: 評価
+        frame_type: フレーム形式
+        engine_type: エンジン形式
+        suspension_type: サスペンション形式
+        drive_system: 駆動輪
+        has_diff_lock: デフロックの有無
+        torque_specs: トルク特性
+        displacement: 排気量
+        horsepower: 馬力
+        fuel_type: 使用燃料
+        fuel_efficiency: 燃費
+        length_mm: 全長 (mm)
+        width_mm: 全幅 (mm)
+        height_mm: 全高 (mm)
+        wheelbase_mm: ホイールベース (mm)
+        ground_clearance_mm: 最低地上高 (mm)
+        brake_type: ブレーキ形式
+        tire_size: 標準タイヤサイズ
+        safety_features: 安全装備
+        images: 画像
+        created_at: 登録日
+        updated_at: 更新日
+      grade:
+        name: グレード名
+        model_code: 型式
+        is_base_grade: 基本グレード
+        created_at: 登録日
+        updated_at: 更新日
+      spec_value:
+        spec_key: 項目
+        spec_value: 値
+        created_at: 登録日
+        updated_at: 更新日
+    errors:
+      messages:
+        blank: を入力してください
+        invalid: は不正な値です
+        too_short: は%{count}文字以上で入力してください
+        too_long: は%{count}文字以内で入力してください
+        greater_than: は%{count}より大きい値にしてください
+        less_than_or_equal_to: は%{count}以下の値にしてください
+        in: は%{count}の範囲内で入力してください
+  cars:
+    index:
+      title: マイコレクション
+      new_car: "+ 新しい車を記録"
+      no_cars: まだ記録がありません
+    show:
+      title: 車の詳細
+      edit: 編集する
+      back: コレクションに戻る
+      delete: この記録を削除
+      delete_confirm: この記録を削除してもよろしいですか？
+    new:
+      title: 新しい車を記録
+    edit:
+      title: 記録を編集
+    form:
+      save: 記録する
+      errors:
+        one: 1件のエラーがあります
+        other: "%{count}件のエラーがあります"
+    messages:
+      created: 新しい車を記録しました
+      updated: 記録を更新しました
+      deleted: 記録を削除しました
+  grades:
+    messages:
+      created: グレード情報を追加しました
+      updated: グレード情報を更新しました
+      deleted: グレード情報を削除しました
+  spec_keys:
+    frame_type: フレーム形式
+    engine_type: エンジン形式
+    suspension_type: サスペンション形式
+    drive_system: 駆動輪
+    has_diff_lock: デフロック
+    displacement: 排気量
+    horsepower: 馬力
+    fuel_type: 使用燃料
+    fuel_efficiency: 燃費
+    torque_specs: トルク特性
+    length_mm: 全長 (mm)
+    width_mm: 全幅 (mm)
+    height_mm: 全高 (mm)
+    wheelbase_mm: ホイールベース (mm)
+    ground_clearance_mm: 最低地上高 (mm)
+    brake_type: ブレーキ形式
+    tire_size: タイヤサイズ
+    safety_features: 安全装備
