@@ -1,0 +1,300 @@
+/* ==============================================
+   Diary Theme - ゲーム内日記帳のようなUI
+   ============================================== */
+
+/* 日記帳背景 */
+body.diary-layout {
+  background: linear-gradient(135deg, var(--color-bg-paper) 0%, var(--color-bg-cream) 100%);
+  position: relative;
+}
+
+.diary-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("background-diary.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  z-index: -2;
+  opacity: 0.95;
+}
+
+.diary-background::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(rgba(255, 254, 245, 0.85), rgba(245, 240, 225, 0.85));
+  z-index: 1;
+}
+
+/* コンテンツエリア */
+.diary-content {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
+/* フォーカス効果（暗くなるオーバーレイ） */
+.dimmed-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.dimmed-overlay.active {
+  opacity: 1;
+}
+
+/* フォーカス対象はオーバーレイより上 */
+.focused-item {
+  position: relative;
+  z-index: 20;
+}
+
+/* 見開きレイアウト */
+.diary-spread {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--space-2xl) var(--space-lg);
+}
+
+/* 見開きの左右ページ */
+.diary-page-left,
+.diary-page-right {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+/* ダイアリーカード（見開きで最大4つ） */
+.diary-card {
+  background: var(--color-bg-cream);
+  padding: var(--space-lg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  box-shadow: 2px 2px 8px var(--color-shadow);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+.diary-card:hover {
+  transform: scale(1.02);
+  box-shadow: 4px 4px 16px var(--color-shadow);
+}
+
+.diary-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px dashed var(--color-border);
+}
+
+.diary-card-header h2 {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.4;
+  color: var(--color-text-heading);
+  flex: 1;
+}
+
+.diary-card-header h2 a {
+  color: var(--color-text-heading);
+  text-decoration: none;
+}
+
+.diary-card-header h2 a:hover {
+  color: var(--color-accent-blue);
+}
+
+.diary-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-md);
+}
+
+.diary-card-meta .meta-item {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.diary-card-note {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-md);
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.diary-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-border);
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+/* ページネーション */
+.diary-pagination {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-xl) var(--space-lg);
+  margin-top: var(--space-xl);
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-lg);
+}
+
+.diary-pagination .prev,
+.diary-pagination .next {
+  display: inline-block;
+}
+
+.diary-nav-link {
+  display: inline-block;
+  padding: 8px 16px;
+  background-color: var(--color-accent-green);
+  color: white;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  transition: all 0.2s ease;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.diary-nav-link:hover {
+  background-color: var(--color-accent-green-hover);
+  transform: scale(1.05);
+}
+
+.diary-nav-link:disabled,
+.diary-pagination span:not(.prev):not(.next) {
+  pointer-events: none;
+  opacity: 0.5;
+  background-color: var(--color-border);
+  color: var(--color-text-secondary);
+}
+
+.page-info {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-secondary);
+  color: var(--color-text-primary);
+  background: var(--color-bg-cream);
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+}
+
+.current-page {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.total-pages {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 1200px) {
+  .diary-spread {
+    gap: var(--space-lg);
+    padding: var(--space-xl) var(--space-lg);
+  }
+}
+
+@media (max-width: 768px) {
+  .diary-spread {
+    grid-template-columns: 1fr;
+    max-width: 100%;
+    padding: var(--space-lg);
+  }
+
+  .diary-page-left,
+  .diary-page-right {
+    gap: var(--space-md);
+  }
+
+  .diary-card {
+    padding: var(--space-md);
+  }
+
+  .pagination-controls {
+    gap: var(--space-md);
+  }
+}
+
+@media (max-width: 480px) {
+  .diary-spread {
+    padding: var(--space-md);
+  }
+
+  .diary-card {
+    padding: var(--space-sm);
+  }
+
+  .diary-card-header {
+    margin-bottom: var(--space-sm);
+    padding-bottom: var(--space-sm);
+  }
+
+  .diary-card-header h2 {
+    font-size: 16px;
+  }
+
+  .diary-pagination {
+    padding: var(--space-lg) var(--space-sm);
+  }
+
+  .pagination-controls {
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  .page-info {
+    order: 2;
+    width: 100%;
+    justify-content: center;
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+
+  .diary-nav-link {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+}

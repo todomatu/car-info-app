@@ -34,22 +34,38 @@
     <% if @grade.spec_values.any? %>
       <div class="spec-list">
         <h2><%= t('activerecord.models.spec_value', count: @grade.spec_values.count) %></h2>
-        <table class="table">
-          <thead>
-            <tr>
-              <th><%= t('activerecord.attributes.spec_value.spec_key') %></th>
-              <th><%= t('activerecord.attributes.spec_value.spec_value') %></th>
-            </tr>
-          </thead>
-          <tbody>
-            <% @grade.spec_values.each do |spec| %>
-              <tr>
-                <td><strong><%= t("spec_keys.#{spec.spec_key}", default: spec.spec_key) %></strong></td>
-                <td><%= spec.spec_value %></td>
-              </tr>
-            <% end %>
-          </tbody>
-        </table>
+        <dl class="detail-list">
+          <% @grade.spec_values.each do |spec| %>
+            <div class="spec-item">
+              <dt><%= t("spec_keys.#{spec.spec_key}", default: spec.spec_key) %></dt>
+              <dd>
+                <span class="spec-value"><%= spec.spec_value %></span>
+
+                <!-- タグ表示 -->
+                <% spec.spec_tags.each do |tag| %>
+                  <span class="spec-tag spec-tag--<%= tag.tag_type %>">
+                    <%= tag.label %>
+                    <% if tag.source_url.present? %>
+                      <a href="<%= tag.source_url %>" target="_blank" title="ソースを開く">🔗</a>
+                    <% end %>
+                  </span>
+                <% end %>
+
+                <!-- コメント表示（付箋） -->
+                <% if spec.has_comments? %>
+                  <span class="spec-comment-indicator" title="コメントあり">
+                    📝
+                    <div class="spec-comment-popup">
+                      <% spec.spec_comments.each do |comment| %>
+                        <p><%= comment.content %></p>
+                      <% end %>
+                    </div>
+                  </span>
+                <% end %>
+              </dd>
+            </div>
+          <% end %>
+        </dl>
       </div>
     <% else %>
       <div class="alert alert-info">

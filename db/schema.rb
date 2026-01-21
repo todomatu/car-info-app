@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_01_21_173359) do
+ActiveRecord::Schema[8.1].define(version: 2026_01_21_174701) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.bigint "blob_id", null: false
     t.datetime "created_at", null: false
@@ -62,6 +62,23 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_21_173359) do
     t.index ["car_id"], name: "index_grades_on_car_id"
   end
 
+  create_table "spec_comments", force: :cascade do |t|
+    t.text "content"
+    t.datetime "created_at", null: false
+    t.integer "spec_value_id", null: false
+    t.datetime "updated_at", null: false
+    t.index ["spec_value_id"], name: "index_spec_comments_on_spec_value_id"
+  end
+
+  create_table "spec_tags", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "source_url"
+    t.integer "spec_value_id", null: false
+    t.string "tag_type"
+    t.datetime "updated_at", null: false
+    t.index ["spec_value_id"], name: "index_spec_tags_on_spec_value_id"
+  end
+
   create_table "spec_values", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.integer "grade_id", null: false
@@ -74,5 +91,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_21_173359) do
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "grades", "cars"
+  add_foreign_key "spec_comments", "spec_values"
+  add_foreign_key "spec_tags", "spec_values"
   add_foreign_key "spec_values", "grades"
 end
