@@ -3,7 +3,7 @@ class CarsController < ApplicationController
 
   # GET /cars
   def index
-    @cars = Car.recent
+    @cars = Car.recent.page(params[:page])
   end
 
   # GET /cars/1
