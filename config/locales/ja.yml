@@ -93,6 +93,10 @@ ja:
       created: グレード情報を追加しました
       updated: グレード情報を更新しました
       deleted: グレード情報を削除しました
+  articles:
+    messages:
+      created: 記事を保存しました
+      deleted: 記事を削除しました
   spec_keys:
     frame_type: フレーム形式
     engine_type: エンジン形式
