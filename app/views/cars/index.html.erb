@@ -10,44 +10,87 @@
 <% end %>
 
 <% if @cars.any? %>
-  <div class="car-list">
-    <% @cars.each do |car| %>
-      <div class="car-card">
-        <div class="car-card-header">
-          <h2><%= link_to car.name, car %></h2>
-          <% if car.rating.present? %>
-            <span class="rating"><%= "★" * car.rating %><%= "☆" * (5 - car.rating) %></span>
-          <% end %>
-        </div>
-
-        <div class="car-card-meta">
-          <% if car.maker.present? %>
-            <span class="meta-item"><strong>メーカー:</strong> <%= car.maker %></span>
-          <% end %>
-          <% if car.year.present? %>
-            <span class="meta-item"><strong>年式:</strong> <%= car.year %>年</span>
-          <% end %>
-          <% if car.body_type.present? %>
-            <span class="meta-item"><strong>タイプ:</strong> <%= car.body_type %></span>
-          <% end %>
-        </div>
-
-        <% if car.quick_note.present? %>
-          <div class="car-card-note">
-            <p><%= truncate(car.quick_note, length: 100) %></p>
+  <div class="diary-spread" data-controller="focus">
+    <div class="diary-page-left">
+      <% @cars.first(2).each do |car| %>
+        <div class="diary-card" data-focus-target="card" data-action="mouseenter->focus#focus mouseleave->focus#unfocus">
+          <div class="diary-card-header">
+            <h2><%= link_to car.name, car %></h2>
+            <% if car.rating.present? %>
+              <span class="rating"><%= "★" * car.rating %><%= "☆" * (5 - car.rating) %></span>
+            <% end %>
           </div>
-        <% end %>
 
-        <div class="car-card-footer">
-          <span class="updated-at">更新: <%= l(car.updated_at, format: :short) rescue car.updated_at.strftime("%Y/%m/%d") %></span>
-          <div class="actions">
-            <%= link_to "詳細", car, class: "btn btn-small" %>
-            <%= link_to "編集", edit_car_path(car), class: "btn btn-small btn-secondary" %>
+          <div class="diary-card-meta">
+            <% if car.maker.present? %>
+              <span class="meta-item"><strong>メーカー:</strong> <%= car.maker %></span>
+            <% end %>
+            <% if car.year.present? %>
+              <span class="meta-item"><strong>年式:</strong> <%= car.year %>年</span>
+            <% end %>
+            <% if car.body_type.present? %>
+              <span class="meta-item"><strong>タイプ:</strong> <%= car.body_type %></span>
+            <% end %>
+          </div>
+
+          <% if car.quick_note.present? %>
+            <div class="diary-card-note">
+              <%= truncate(car.quick_note, length: 100) %>
+            </div>
+          <% end %>
+
+          <div class="diary-card-footer">
+            <span class="updated-at">更新: <%= l(car.updated_at, format: :short) rescue car.updated_at.strftime("%Y/%m/%d") %></span>
+            <div class="actions">
+              <%= link_to "詳細", car, class: "btn btn-small" %>
+              <%= link_to "編集", edit_car_path(car), class: "btn btn-small btn-secondary" %>
+            </div>
           </div>
         </div>
-      </div>
-    <% end %>
+      <% end %>
+    </div>
+
+    <div class="diary-page-right">
+      <% @cars.drop(2).each do |car| %>
+        <div class="diary-card" data-focus-target="card" data-action="mouseenter->focus#focus mouseleave->focus#unfocus">
+          <div class="diary-card-header">
+            <h2><%= link_to car.name, car %></h2>
+            <% if car.rating.present? %>
+              <span class="rating"><%= "★" * car.rating %><%= "☆" * (5 - car.rating) %></span>
+            <% end %>
+          </div>
+
+          <div class="diary-card-meta">
+            <% if car.maker.present? %>
+              <span class="meta-item"><strong>メーカー:</strong> <%= car.maker %></span>
+            <% end %>
+            <% if car.year.present? %>
+              <span class="meta-item"><strong>年式:</strong> <%= car.year %>年</span>
+            <% end %>
+            <% if car.body_type.present? %>
+              <span class="meta-item"><strong>タイプ:</strong> <%= car.body_type %></span>
+            <% end %>
+          </div>
+
+          <% if car.quick_note.present? %>
+            <div class="diary-card-note">
+              <%= truncate(car.quick_note, length: 100) %>
+            </div>
+          <% end %>
+
+          <div class="diary-card-footer">
+            <span class="updated-at">更新: <%= l(car.updated_at, format: :short) rescue car.updated_at.strftime("%Y/%m/%d") %></span>
+            <div class="actions">
+              <%= link_to "詳細", car, class: "btn btn-small" %>
+              <%= link_to "編集", edit_car_path(car), class: "btn btn-small btn-secondary" %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
   </div>
+
+  <%= paginate @cars %>
 <% else %>
   <div class="empty-state">
     <p><%= t('cars.index.no_cars') %></p>
