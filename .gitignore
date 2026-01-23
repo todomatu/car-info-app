@@ -45,3 +45,7 @@
 # Seed data files (keep templates, ignore actual data)
 /db/seeds/*.csv
 !/db/seeds/*_template.csv
+
+# Ignore key files for decrypting credentials and more.
+/config/*.key
+
