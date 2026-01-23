@@ -3,8 +3,10 @@ class SpecValue < ApplicationRecord
   has_many :spec_tags, dependent: :destroy
   has_many :spec_comments, dependent: :destroy
 
-  accepts_nested_attributes_for :spec_tags, allow_destroy: true
-  accepts_nested_attributes_for :spec_comments, allow_destroy: true
+  accepts_nested_attributes_for :spec_tags, allow_destroy: true,
+    reject_if: ->(attrs) { attrs['tag_type'].blank? }
+  accepts_nested_attributes_for :spec_comments, allow_destroy: true,
+    reject_if: ->(attrs) { attrs['content'].blank? }
 
   # スペック項目の定義
   SPEC_KEYS = %w[

@@ -89,10 +89,34 @@
           </div>
         <% end %>
         <dl class="diary-detail-list">
-          <% default_grade.spec_values.select { |sv| sv.spec_value.present? }.each do |spec_value| %>
-            <div class="diary-detail-item">
+          <% default_grade.spec_values.includes(:spec_tags, :spec_comments).select { |sv| sv.spec_value.present? }.each do |spec_value| %>
+            <div class="spec-item">
               <dt><%= t("spec_keys.#{spec_value.spec_key}") %></dt>
-              <dd><%= spec_value.spec_value %></dd>
+              <dd>
+                <span class="spec-value"><%= spec_value.spec_value %></span>
+
+                <%# タグ表示 %>
+                <% spec_value.spec_tags.each do |tag| %>
+                  <span class="spec-tag spec-tag--<%= tag.tag_type %>">
+                    <%= tag.label %>
+                    <% if tag.source_url.present? %>
+                      <a href="<%= tag.source_url %>" target="_blank" title="ソースを開く">🔗</a>
+                    <% end %>
+                  </span>
+                <% end %>
+
+                <%# コメント表示（付箋） %>
+                <% if spec_value.has_comments? %>
+                  <span class="spec-comment-indicator" title="コメントあり">
+                    📝
+                    <div class="spec-comment-popup">
+                      <% spec_value.spec_comments.each do |comment| %>
+                        <p><%= comment.content %></p>
+                      <% end %>
+                    </div>
+                  </span>
+                <% end %>
+              </dd>
             </div>
           <% end %>
         </dl>

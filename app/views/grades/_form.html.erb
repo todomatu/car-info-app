@@ -51,7 +51,8 @@
         <%= render 'shared/spec_value_fields',
             form: spec_form,
             spec_value: spec_value,
-            fetched_specs: @fetched_specs %>
+            fetched_specs: @fetched_specs,
+            fetched_specs_source: @fetched_specs_source %>
       <% end %>
     </div>
   </div>
@@ -146,10 +147,22 @@
     document.querySelectorAll('.apply-fetched-btn').forEach(function(btn) {
       btn.addEventListener('click', function() {
         var value = this.dataset.value;
+        var source = this.dataset.source;
         var field = this.closest('.spec-field');
         var input = field.querySelector('.spec-input');
         if (input) {
           input.value = value;
+
+          // タグも自動設定（ソースが指定されている場合）
+          if (source) {
+            var tagSelect = field.querySelector('.tag-type-select');
+            if (tagSelect) {
+              tagSelect.value = source;
+              // ソースURL入力欄の表示/非表示を更新
+              toggleSourceUrl(tagSelect);
+            }
+          }
+
           // ヒントを非表示にする
           var hint = this.closest('.fetched-value-hint');
           if (hint) {
@@ -159,4 +172,16 @@
       });
     });
   });
+
+  // タグ種別変更時にソースURL入力欄の表示/非表示を切り替え
+  function toggleSourceUrl(select) {
+    var sourceUrlDiv = select.closest('.tag-select-group').querySelector('.source-url-input');
+    if (sourceUrlDiv) {
+      if (select.value === 'article') {
+        sourceUrlDiv.classList.add('active');
+      } else {
+        sourceUrlDiv.classList.remove('active');
+      }
+    }
+  }
 </script>

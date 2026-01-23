@@ -1,8 +1,9 @@
 <%# スペック入力フィールドのパーシャル %>
-<%# ローカル変数: form (fields_for のフォームビルダー), spec_value, fetched_specs (オプション) %>
+<%# ローカル変数: form (fields_for のフォームビルダー), spec_value, fetched_specs (オプション), fetched_specs_source (オプション) %>
 
 <% spec_key = spec_value.spec_key %>
 <% fetched_value = fetched_specs&.dig(spec_key) %>
+<% source = local_assigns[:fetched_specs_source] %>
 
 <div class="spec-field" data-spec-key="<%= spec_key %>">
   <%= form.hidden_field :spec_key %>
@@ -52,12 +53,61 @@
           <small class="text-muted">
             AI取得値: <strong><%= fetched_value %></strong>
             <button type="button" class="btn btn-xs btn-outline-primary apply-fetched-btn"
-                    data-value="<%= fetched_value %>">
+                    data-value="<%= fetched_value %>"
+                    data-source="<%= source %>">
               適用
             </button>
           </small>
         </div>
       <% end %>
+
+      <%# タグ選択 %>
+      <div class="tag-selector">
+        <%= form.fields_for :spec_tags, spec_value.spec_tags.presence || [spec_value.spec_tags.build] do |tag_form| %>
+          <% if tag_form.object.new_record? && spec_value.spec_tags.any?(&:persisted?) %>
+            <% next %>
+          <% end %>
+          <%= tag_form.hidden_field :id if tag_form.object.persisted? %>
+          <div class="tag-select-group">
+            <%= tag_form.select :tag_type,
+                options_for_select(
+                  SpecTag::TAG_LABELS.map { |k, v| [v, k] },
+                  tag_form.object.tag_type
+                ),
+                { include_blank: "タグを選択" },
+                { class: 'form-control form-control-sm tag-type-select', onchange: "toggleSourceUrl(this)" } %>
+            <div class="source-url-input <%= 'active' if tag_form.object.tag_type == 'article' %>">
+              <%= tag_form.text_field :source_url,
+                  placeholder: "記事URL（任意）",
+                  class: 'form-control form-control-sm' %>
+            </div>
+            <% if tag_form.object.persisted? %>
+              <%= tag_form.check_box :_destroy, { class: 'destroy-checkbox' }, true, false %>
+              <label class="destroy-label">削除</label>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+
+      <%# コメント入力 %>
+      <div class="comment-section">
+        <%= form.fields_for :spec_comments, spec_value.spec_comments.presence || [spec_value.spec_comments.build] do |comment_form| %>
+          <% if comment_form.object.new_record? && spec_value.spec_comments.any?(&:persisted?) %>
+            <% next %>
+          <% end %>
+          <%= comment_form.hidden_field :id if comment_form.object.persisted? %>
+          <div class="comment-input">
+            <%= comment_form.text_area :content,
+                rows: 2,
+                placeholder: "補足コメント（任意）",
+                class: 'form-control' %>
+            <% if comment_form.object.persisted? %>
+              <%= comment_form.check_box :_destroy, { class: 'destroy-checkbox' }, true, false %>
+              <label class="destroy-label">削除</label>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
     </div>
   </div>
 </div>
