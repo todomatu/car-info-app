@@ -61,7 +61,7 @@ end
 
 group :test do
   # One-liner tests for common Rails functionality
-  gem "shoulda-matchers", "~> 6.0"
+  gem "shoulda-matchers", "~> 7.0"
 
   # Database cleaner for test isolation
   gem "database_cleaner-active_record"
