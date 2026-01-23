@@ -220,3 +220,90 @@ ja:
 
 ### バックエンド
 - **ActiveStorage**: 画像添付（将来用）
+
+## テスト
+
+### テストフレームワーク
+- **RSpec**: テストフレームワーク
+- **FactoryBot**: テストデータ生成
+- **Capybara**: システムテスト（E2E）
+- **Selenium WebDriver**: JSテスト用ブラウザドライバ
+
+### テスト実行
+```bash
+# 全テスト実行
+bundle exec rspec
+
+# モデルテストのみ
+bundle exec rspec spec/models
+
+# システムテストのみ
+bundle exec rspec spec/system
+
+# 特定のファイル
+bundle exec rspec spec/models/car_spec.rb
+```
+
+### CI環境でのシステムテスト
+GitHub ActionsでChrome/Seleniumを使用したJSテストを実行するため、以下のワークフロー設定が必要:
+
+```yaml
+# .github/workflows/test.yml
+name: Test
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    services:
+      chrome:
+        image: selenium/standalone-chrome:latest
+        ports:
+          - 4444:4444
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+
+      - name: Setup database
+        run: |
+          bin/rails db:create
+          bin/rails db:migrate
+
+      - name: Run tests
+        run: bundle exec rspec
+        env:
+          SELENIUM_REMOTE_URL: http://localhost:4444/wd/hub
+```
+
+## Rails 7+ / Turbo 注意事項
+
+### 削除リンクの書き方（重要）
+Rails 7以降でTurboが有効な場合、`link_to`に`method: :delete`を指定しても動作しない。
+
+**❌ 非推奨（動作しない）:**
+```erb
+<%= link_to "削除", resource_path(resource), method: :delete %>
+```
+
+**✅ 推奨（button_toを使用）:**
+```erb
+<%= button_to "削除", resource_path(resource),
+    method: :delete,
+    data: { turbo_confirm: "削除しますか？" },
+    class: "btn btn-danger",
+    form: { style: "display: inline;" } %>
+```
+
+### 非推奨パターンの検出
+コードレビュー時に以下のコマンドで`link_to method: :delete`パターンを検出:
+
+```bash
+grep -rn "link_to.*method: :delete" app/views/
+```
+
+このパターンが見つかった場合は、`button_to`に書き換えること。

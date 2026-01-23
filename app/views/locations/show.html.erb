@@ -62,10 +62,10 @@
                   <a href="<%= article.url %>" target="_blank" rel="noopener">
                     <%= article.title.present? ? article.title : article.url.truncate(50) %>
                   </a>
-                  <%= link_to "削除", article_path(article, return_to: 'location'),
+                  <%= button_to "削除", article_path(article, return_to: 'location'),
                       method: :delete,
                       data: { turbo_confirm: "この記事を削除しますか？" },
-                      class: "btn btn-small btn-danger" %>
+                      class: "btn btn-small btn-danger", form: { style: "display: inline;" } %>
                 </div>
                 <% if article.comment.present? %>
                   <p class="article-comment"><%= article.comment %></p>
@@ -112,8 +112,9 @@
 
       <div class="location-actions" style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #ddd;">
         <%= link_to "編集", edit_location_path(@location), class: "btn btn-secondary" %>
-        <%= link_to "削除", location_path(@location), method: :delete,
-            data: { turbo_confirm: "このロケーションを削除しますか？" }, class: "btn btn-danger" %>
+        <%= button_to "削除", location_path(@location), method: :delete,
+            data: { turbo_confirm: "このロケーションを削除しますか？" },
+            class: "btn btn-danger", form: { style: "display: inline;" } %>
         <%= link_to "一覧に戻る", locations_path, class: "btn btn-secondary" %>
       </div>
     </div>
