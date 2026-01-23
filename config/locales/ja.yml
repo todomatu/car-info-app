@@ -1,11 +1,23 @@
 ja:
+  date:
+    formats:
+      default: "%Y年%m月%d日"
+      short: "%m/%d"
+      long: "%Y年%m月%d日(%a)"
+  time:
+    formats:
+      default: "%Y年%m月%d日 %H:%M"
+      short: "%m/%d %H:%M"
+      long: "%Y年%m月%d日(%a) %H:%M"
   activerecord:
     models:
       car: 車
       grade: グレード
       spec_value: スペック値
+      car_spec_master: 車スペックマスター
       location: ロケーション
       car_location: 車のロケーション
+      article: 記事
     attributes:
       car:
         name: 車名
@@ -46,6 +58,36 @@ ja:
       spec_value:
         spec_key: 項目
         spec_value: 値
+        transmission_type: トランスミッション
+        generation: 世代
+        created_at: 登録日
+        updated_at: 更新日
+      car_spec_master:
+        maker: メーカー
+        name: 車名
+        model_year_start: 生産開始年
+        model_year_end: 生産終了年
+        generation: 世代
+        transmission_type: トランスミッション
+        body_type: ボディタイプ
+        frame_type: フレーム形式
+        engine_type: エンジン形式
+        suspension_type: サスペンション形式
+        drive_system: 駆動輪
+        has_diff_lock: デフロック
+        displacement: 排気量
+        horsepower: 馬力
+        fuel_type: 使用燃料
+        fuel_efficiency: 燃費
+        torque_specs: トルク特性
+        length_mm: 全長 (mm)
+        width_mm: 全幅 (mm)
+        height_mm: 全高 (mm)
+        wheelbase_mm: ホイールベース (mm)
+        ground_clearance_mm: 最低地上高 (mm)
+        brake_type: ブレーキ形式
+        tire_size: タイヤサイズ
+        safety_features: 安全装備
         created_at: 登録日
         updated_at: 更新日
       spec_tag:
@@ -61,15 +103,19 @@ ja:
         name: ロケーション名
         latitude: 緯度
         longitude: 経度
-        description: 説明
-        location_type: タイプ
+        description: コメント
         created_at: 登録日
         updated_at: 更新日
       car_location:
         car_id: 車
         location_id: ロケーション
-        visited_date: 訪問日
-        notes: メモ
+        created_at: 登録日
+        updated_at: 更新日
+      article:
+        url: URL
+        title: タイトル
+        comment: コメント
+        location_id: ロケーション
         created_at: 登録日
         updated_at: 更新日
     errors:
@@ -105,11 +151,14 @@ ja:
       created: 新しい車を記録しました
       updated: 記録を更新しました
       deleted: 記録を削除しました
+      specs_fetched: スペック情報を取得しました。確認して保存してください。
   grades:
     messages:
       created: グレード情報を追加しました
       updated: グレード情報を更新しました
       deleted: グレード情報を削除しました
+      cannot_delete_base: 基本グレードは削除できません
+      specs_fetched: スペック情報を取得しました。確認して保存してください。
   articles:
     messages:
       created: 記事を保存しました
@@ -133,23 +182,22 @@ ja:
     brake_type: ブレーキ形式
     tire_size: タイヤサイズ
     safety_features: 安全装備
+    transmission_type: トランスミッション
+    generation: 世代
   spec_tags:
     official: 公式情報
     unofficial: 非公式情報
     article: 記事情報
     prediction: 予測情報
     ai_research: AI調べ
-  location_types:
-    dealership: ディーラー
-    showroom: ショールーム
-    track: サーキット
-    test_facility: テスト施設
-    garage: ガレージ
-    service_center: サービスセンター
-    parking_area: 駐車場
-    other: その他
   locations:
     messages:
       created: ロケーション情報を追加しました
       updated: ロケーション情報を更新しました
       deleted: ロケーション情報を削除しました
+  # 一般的な翻訳
+  show: 詳細
+  edit: 編集
+  delete: 削除
+  add: 追加
+  are_you_sure: 本当によろしいですか？

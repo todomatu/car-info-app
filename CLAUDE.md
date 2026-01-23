@@ -8,7 +8,44 @@
 - **フレームワーク**: Ruby on Rails 8.1
 - **Ruby**: 3.4.7
 - **データベース**: SQLite3
+- **地図**: Leaflet.js (OpenStreetMap)
 - **目的**: 車情報を管理する個人向けナレッジベース
+
+## 主な機能
+
+- **車の管理**: 車両情報の登録・編集・削除
+- **グレード管理**: 車両ごとに複数グレードのスペックを管理
+- **タグ・コメント**: スペック情報に信頼性タグと補足コメントを付与
+- **記事保存**: 気になる記事をURLとコメント付きで保存
+- **ロケーション管理**: 車が使用されている場所を地図上で管理し、記事を紐づけ
+
+## データベース構造
+
+### モデル一覧
+
+| モデル | 説明 |
+|--------|------|
+| Car | 車両情報 |
+| Grade | 車両のグレード（スペック管理の単位） |
+| SpecValue | グレードごとのスペック値 |
+| SpecTag | スペック値の信頼性タグ |
+| SpecComment | スペック値への補足コメント |
+| Article | 気になる記事 |
+| Location | 車が使用されている場所 |
+| CarLocation | 車とロケーションの中間テーブル |
+| ArticleCar | 車と記事の中間テーブル |
+| CarSpecMaster | スペック検索用マスターデータ |
+
+### 主なリレーション
+
+```
+cars --< grades --< spec_values --< spec_tags
+                              \--< spec_comments
+
+cars >--< articles (via article_cars)
+cars >--< locations (via car_locations)
+locations --< articles
+```
 
 ## よく使うコマンド
 
@@ -69,6 +106,7 @@ app/
 ├── models/          # モデル
 ├── views/           # ビュー（ERB）
 ├── helpers/         # ビューヘルパー
+├── services/        # サービスクラス
 └── assets/
     └── stylesheets/ # CSS
 
@@ -84,7 +122,10 @@ db/
 └── seeds.rb         # シードデータ
 
 docs/
-└── design.md        # 設計書
+├── design.md            # 設計書
+├── development-plan.md  # 開発計画書
+├── diary-theme-guide.md # UIデザインガイド
+└── pinmap-refactoring-plan.md # ピンマップ改変計画
 ```
 
 ## コーディング規約
@@ -98,21 +139,25 @@ docs/
 - Rubyスタイルガイドに従う
 - モデルにビジネスロジックを集約
 - コントローラーは薄く保つ
-- N+1クエリに注意
+- N+1クエリに注意（`includes`を活用）
 
 ### モデル
 ```ruby
 class ModelName < ApplicationRecord
-  # 1. バリデーション
+  # 1. アソシエーション
+  belongs_to :parent
+  has_many :children, dependent: :destroy
+
+  # 2. バリデーション
   validates :column, presence: true
 
-  # 2. 定数
+  # 3. 定数
   CONSTANTS = %w[value1 value2].freeze
 
-  # 3. スコープ
-  scope :recent, -> { order(updated_at: :desc) }
+  # 4. スコープ
+  scope :recent, -> { order(created_at: :desc) }
 
-  # 4. メソッド
+  # 5. メソッド
   def method_name
   end
 end
@@ -124,13 +169,13 @@ class ExamplesController < ApplicationController
   before_action :set_example, only: %i[show edit update destroy]
 
   def index
-    @examples = Example.recent
+    @examples = Example.includes(:related).recent
   end
 
   private
 
   def set_example
-    @example = Example.find(params[:id])
+    @example = Example.find(params.expect(:id))
   end
 
   def example_params
@@ -143,6 +188,7 @@ end
 - 共通パーツはパーシャル化（`_form.html.erb`など）
 - 日本語テキストは`t()`でロケールファイルから取得
 - CSSクラスはBEM風の命名（例: `.car-card`, `.car-card-header`）
+- Leaflet.jsはCDNから読み込み（`content_for :head`を使用）
 
 ### ロケール（config/locales/ja.yml）
 ```yaml
@@ -166,9 +212,11 @@ ja:
 ### デフォルトロケール
 - 日本語（:ja）
 
-## 今後の拡張予定（参考）
+## 外部ライブラリ
 
-- 検索・フィルタ機能
-- タグ機能
-- 画像添付
-- エクスポート機能（CSV/PDF）
+### フロントエンド
+- **Leaflet.js**: 地図表示（CDN経由）
+- **Kaminari**: ページネーション
+
+### バックエンド
+- **ActiveStorage**: 画像添付（将来用）

@@ -1,5 +1,8 @@
 Rails.application.routes.draw do
   resources :cars do
+    member do
+      post :fetch_specs
+    end
     resources :grades, except: [:index] do
       member do
         post :fetch_specs

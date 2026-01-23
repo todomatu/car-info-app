@@ -1,7 +1,10 @@
 <% content_for :title, t('cars.new.title') %>
 
-<div class="page-header">
-  <h1><%= t('cars.new.title') %></h1>
-</div>
+<div class="diary-form-page">
+  <div class="diary-form-header">
+    <h1><%= t('cars.new.title') %></h1>
+    <p class="form-subtitle">新しい車の情報を記録しましょう</p>
+  </div>
 
-<%= render "form", car: @car %>
+  <%= render "form", car: @car %>
+</div>

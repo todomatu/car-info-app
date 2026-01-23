@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_01_21_183425) do
+ActiveRecord::Schema[8.1].define(version: 2026_01_22_205337) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.bigint "blob_id", null: false
     t.datetime "created_at", null: false
@@ -51,20 +51,55 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_21_183425) do
   create_table "articles", force: :cascade do |t|
     t.text "comment"
     t.datetime "created_at", null: false
+    t.integer "location_id"
     t.string "title"
     t.datetime "updated_at", null: false
     t.string "url"
+    t.index ["location_id"], name: "index_articles_on_location_id"
   end
 
   create_table "car_locations", force: :cascade do |t|
     t.integer "car_id", null: false
     t.datetime "created_at", null: false
     t.integer "location_id", null: false
-    t.text "notes"
     t.datetime "updated_at", null: false
-    t.datetime "visited_date"
     t.index ["car_id"], name: "index_car_locations_on_car_id"
     t.index ["location_id"], name: "index_car_locations_on_location_id"
+  end
+
+  create_table "car_spec_masters", force: :cascade do |t|
+    t.string "body_type"
+    t.string "brake_type"
+    t.datetime "created_at", null: false
+    t.string "displacement"
+    t.string "drive_system"
+    t.string "engine_type"
+    t.string "frame_type"
+    t.string "fuel_efficiency"
+    t.string "fuel_type"
+    t.string "generation"
+    t.integer "ground_clearance_mm"
+    t.string "has_diff_lock"
+    t.integer "height_mm"
+    t.string "horsepower"
+    t.integer "length_mm"
+    t.string "maker"
+    t.integer "model_year_end"
+    t.integer "model_year_start"
+    t.string "name"
+    t.text "safety_features"
+    t.string "suspension_type"
+    t.string "tire_size"
+    t.string "torque_specs"
+    t.string "transmission_type"
+    t.datetime "updated_at", null: false
+    t.integer "wheelbase_mm"
+    t.integer "width_mm"
+    t.index ["maker", "name"], name: "index_car_spec_masters_on_maker_and_name"
+    t.index ["maker"], name: "index_car_spec_masters_on_maker"
+    t.index ["model_year_end"], name: "index_car_spec_masters_on_model_year_end"
+    t.index ["model_year_start"], name: "index_car_spec_masters_on_model_year_start"
+    t.index ["name"], name: "index_car_spec_masters_on_name"
   end
 
   create_table "cars", force: :cascade do |t|
@@ -94,7 +129,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_21_183425) do
     t.datetime "created_at", null: false
     t.text "description"
     t.decimal "latitude"
-    t.string "location_type"
     t.decimal "longitude"
     t.string "name"
     t.datetime "updated_at", null: false
@@ -130,6 +164,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_21_183425) do
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "article_cars", "articles"
   add_foreign_key "article_cars", "cars"
+  add_foreign_key "articles", "locations"
   add_foreign_key "car_locations", "cars"
   add_foreign_key "car_locations", "locations"
   add_foreign_key "grades", "cars"

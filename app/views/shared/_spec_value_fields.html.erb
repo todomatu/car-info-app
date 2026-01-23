@@ -1,0 +1,63 @@
+<%# スペック入力フィールドのパーシャル %>
+<%# ローカル変数: form (fields_for のフォームビルダー), spec_value, fetched_specs (オプション) %>
+
+<% spec_key = spec_value.spec_key %>
+<% fetched_value = fetched_specs&.dig(spec_key) %>
+
+<div class="spec-field" data-spec-key="<%= spec_key %>">
+  <%= form.hidden_field :spec_key %>
+  <%= form.hidden_field :id if spec_value.persisted? %>
+
+  <div class="spec-field-row">
+    <label class="spec-label"><%= t("spec_keys.#{spec_key}") %></label>
+
+    <div class="spec-input-wrapper">
+      <% case spec_key %>
+      <% when 'drive_system' %>
+        <%= form.select :spec_value, Car::DRIVE_SYSTEMS,
+            { include_blank: "選択してください" },
+            { class: 'form-control spec-input', data: { fetched: fetched_value } } %>
+
+      <% when 'fuel_type' %>
+        <%= form.select :spec_value, Car::FUEL_TYPES,
+            { include_blank: "選択してください" },
+            { class: 'form-control spec-input', data: { fetched: fetched_value } } %>
+
+      <% when 'has_diff_lock' %>
+        <%= form.select :spec_value, [['あり', 'あり'], ['なし', 'なし']],
+            { include_blank: "選択してください" },
+            { class: 'form-control spec-input', data: { fetched: fetched_value } } %>
+
+      <% when 'safety_features' %>
+        <%= form.text_area :spec_value, rows: 2,
+            class: 'form-control spec-input',
+            placeholder: "例: ABS, エアバッグ, 自動ブレーキ",
+            data: { fetched: fetched_value } %>
+
+      <% when 'displacement', 'horsepower', 'length_mm', 'width_mm', 'height_mm', 'wheelbase_mm', 'ground_clearance_mm' %>
+        <%= form.text_field :spec_value,
+            class: 'form-control spec-input',
+            placeholder: spec_placeholder(spec_key),
+            data: { fetched: fetched_value } %>
+
+      <% else %>
+        <%= form.text_field :spec_value,
+            class: 'form-control spec-input',
+            placeholder: spec_placeholder(spec_key),
+            data: { fetched: fetched_value } %>
+      <% end %>
+
+      <% if fetched_value.present? && fetched_value != spec_value.spec_value %>
+        <div class="fetched-value-hint">
+          <small class="text-muted">
+            AI取得値: <strong><%= fetched_value %></strong>
+            <button type="button" class="btn btn-xs btn-outline-primary apply-fetched-btn"
+                    data-value="<%= fetched_value %>">
+              適用
+            </button>
+          </small>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

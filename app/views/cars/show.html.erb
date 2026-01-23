@@ -4,139 +4,270 @@
   <div class="notice"><%= notice %></div>
 <% end %>
 
-<div class="page-header" style="border-bottom: 2px solid var(--color-accent-green);">
-  <h1><%= @car.name %></h1>
-  <div class="actions">
-    <%= link_to t('cars.show.edit'), edit_car_path(@car), class: "btn btn-secondary" %>
-    <%= link_to t('cars.show.back'), cars_path, class: "btn" %>
+<div class="diary-detail-page">
+  <div class="diary-detail-header">
+    <h1><%= @car.name %></h1>
+    <% if @car.rating.present? %>
+      <div class="rating-display">
+        <span class="rating"><%= "★" * @car.rating %><%= "☆" * (5 - @car.rating) %></span>
+      </div>
+    <% end %>
+    <div class="header-actions">
+      <%= link_to t('cars.show.edit'), edit_car_path(@car), class: "btn btn-secondary" %>
+      <%= link_to t('cars.show.back'), cars_path, class: "btn" %>
+    </div>
   </div>
-</div>
 
-<div class="car-detail">
   <% if @car.images.attached? %>
-    <section class="detail-section">
-      <h2>画像</h2>
-      <div class="image-gallery">
-        <% @car.images.each do |image| %>
-          <div class="gallery-item">
-            <%= image_tag image, class: "gallery-image" %>
-          </div>
-        <% end %>
+    <div class="diary-section">
+      <div class="diary-section-header">
+        <h2>画像</h2>
       </div>
-    </section>
+      <div class="diary-section-content">
+        <div class="image-gallery">
+          <% @car.images.each do |image| %>
+            <div class="gallery-item">
+              <%= image_tag image, class: "gallery-image" %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
   <% end %>
 
-  <section class="detail-section">
-    <h2>基本情報</h2>
-    <dl class="detail-list">
-      <div class="detail-item">
-        <dt>車名</dt>
-        <dd><%= @car.name %></dd>
+  <div class="diary-section">
+    <div class="diary-section-header">
+      <h2>基本情報</h2>
+    </div>
+    <div class="diary-section-content">
+      <dl class="diary-detail-list">
+        <div class="diary-detail-item">
+          <dt>車名</dt>
+          <dd><%= @car.name %></dd>
+        </div>
+
+        <% if @car.maker.present? %>
+          <div class="diary-detail-item">
+            <dt>メーカー</dt>
+            <dd><%= @car.maker %></dd>
+          </div>
+        <% end %>
+
+        <% if @car.year.present? %>
+          <div class="diary-detail-item">
+            <dt>年式</dt>
+            <dd><%= @car.year %>年</dd>
+          </div>
+        <% end %>
+
+        <% if @car.body_type.present? %>
+          <div class="diary-detail-item">
+            <dt>ボディタイプ</dt>
+            <dd><%= @car.body_type %></dd>
+          </div>
+        <% end %>
+      </dl>
+    </div>
+  </div>
+
+  <%# 基本スペック表示（デフォルトグレードのスペック） %>
+  <% default_grade = @car.default_grade %>
+  <% if default_grade && default_grade.spec_values.any? { |sv| sv.spec_value.present? } %>
+    <div class="diary-section">
+      <div class="diary-section-header">
+        <h2>基本スペック</h2>
       </div>
-
-      <% if @car.maker.present? %>
-        <div class="detail-item">
-          <dt>メーカー</dt>
-          <dd><%= @car.maker %></dd>
+      <div class="diary-section-content">
+        <% if default_grade.name.present? || default_grade.model_code.present? %>
+          <div class="grade-info-badge">
+            <% if default_grade.name.present? %>
+              <span class="grade-name"><%= default_grade.name %></span>
+            <% end %>
+            <% if default_grade.model_code.present? %>
+              <span class="grade-model-code">（型式: <%= default_grade.model_code %>）</span>
+            <% end %>
+          </div>
+        <% end %>
+        <dl class="diary-detail-list">
+          <% default_grade.spec_values.select { |sv| sv.spec_value.present? }.each do |spec_value| %>
+            <div class="diary-detail-item">
+              <dt><%= t("spec_keys.#{spec_value.spec_key}") %></dt>
+              <dd><%= spec_value.spec_value %></dd>
+            </div>
+          <% end %>
+        </dl>
+        <div class="section-action">
+          <%= link_to '基本スペックを編集', edit_car_grade_path(@car, default_grade), class: 'btn btn-sm btn-secondary' %>
         </div>
-      <% end %>
+      </div>
+    </div>
+  <% end %>
 
-      <% if @car.year.present? %>
-        <div class="detail-item">
-          <dt>年式</dt>
-          <dd><%= @car.year %>年</dd>
-        </div>
-      <% end %>
-
-      <% if @car.body_type.present? %>
-        <div class="detail-item">
-          <dt>ボディタイプ</dt>
-          <dd><%= @car.body_type %></dd>
-        </div>
-      <% end %>
-
-      <% if @car.rating.present? %>
-        <div class="detail-item">
-          <dt>評価</dt>
-          <dd class="rating"><%= "★" * @car.rating %><%= "☆" * (5 - @car.rating) %></dd>
-        </div>
-      <% end %>
-    </dl>
-  </section>
-
-  <% if @car.grades.any? %>
-    <section class="detail-section">
-      <h2><%= t('activerecord.models.grade', count: @car.grades.count) %></h2>
-      <div class="grades-list">
-        <% @car.grades.each do |grade| %>
-          <div class="grade-card">
-            <div class="grade-header">
-              <h3><%= grade.name %></h3>
-              <% if grade.is_base_grade? %>
-                <span class="badge badge-primary">基本グレード</span>
+  <%# 追加グレード一覧 %>
+  <% additional_grades = @car.grades.reject { |g| g.is_base_grade? } %>
+  <% if additional_grades.any? %>
+    <div class="diary-section">
+      <div class="diary-section-header">
+        <h2>追加グレード</h2>
+      </div>
+      <div class="diary-section-content">
+        <div class="grades-list">
+          <% additional_grades.each do |grade| %>
+            <div class="grade-card">
+              <div class="grade-header">
+                <h3><%= grade.display_name %></h3>
+              </div>
+              <% if grade.model_code.present? %>
+                <p class="grade-model-code">型式: <%= grade.model_code %></p>
               <% end %>
+              <% if grade.spec_values.any? { |sv| sv.spec_value.present? } %>
+                <p class="grade-spec-count"><%= grade.spec_values.select { |sv| sv.spec_value.present? }.count %>件のスペック</p>
+              <% end %>
+              <div class="grade-actions">
+                <%= link_to t('show'), car_grade_path(@car, grade), class: 'btn btn-sm btn-primary' %>
+                <%= link_to t('edit'), edit_car_grade_path(@car, grade), class: 'btn btn-sm btn-secondary' %>
+                <%= link_to t('delete'), car_grade_path(@car, grade), method: :delete,
+                    data: { confirm: t('are_you_sure') }, class: 'btn btn-sm btn-danger' %>
+              </div>
             </div>
-            <% if grade.model_code.present? %>
-              <p class="grade-model-code">型式: <%= grade.model_code %></p>
-            <% end %>
-            <% if grade.spec_values.any? %>
-              <p class="grade-spec-count"><%= t('activerecord.models.spec_value', count: grade.spec_values.count) %>件</p>
-            <% end %>
-            <div class="grade-actions">
-              <%= link_to t('show'), car_grade_path(@car, grade), class: 'btn btn-sm btn-primary' %>
-              <%= link_to t('edit'), edit_car_grade_path(@car, grade), class: 'btn btn-sm btn-warning' %>
-              <%= link_to t('delete'), car_grade_path(@car, grade), method: :delete,
-                  data: { confirm: t('are_you_sure') }, class: 'btn btn-sm btn-danger' %>
-            </div>
-          </div>
-        <% end %>
+          <% end %>
+        </div>
       </div>
-      <div class="mt-3">
-        <%= link_to t('add'), new_car_grade_path(@car), class: 'btn btn-success' %>
-      </div>
-    </section>
-  <% else %>
-    <section class="detail-section">
-      <div class="alert alert-info">
-        グレード情報が登録されていません。
-        <%= link_to t('add'), new_car_grade_path(@car), class: 'btn btn-sm btn-primary' %>
-      </div>
-    </section>
+    </div>
   <% end %>
+
+  <div class="diary-section">
+    <div class="diary-section-content" style="text-align: center;">
+      <%= link_to '+ グレードを追加', new_car_grade_path(@car), class: 'btn btn-success' %>
+    </div>
+  </div>
 
   <% if @car.quick_note.present? %>
-    <section class="detail-section">
-      <h2>クイックメモ</h2>
-      <div class="note-content">
-        <%= simple_format(@car.quick_note) %>
+    <div class="diary-section">
+      <div class="diary-section-header">
+        <h2>クイックメモ</h2>
       </div>
-    </section>
+      <div class="diary-section-content">
+        <div class="diary-note-content">
+          <%= simple_format(@car.quick_note) %>
+        </div>
+      </div>
+    </div>
   <% end %>
 
   <% if @car.detailed_note.present? %>
-    <section class="detail-section">
-      <h2>詳細メモ</h2>
-      <div class="note-content">
-        <%= simple_format(@car.detailed_note) %>
+    <div class="diary-section">
+      <div class="diary-section-header">
+        <h2>詳細メモ</h2>
       </div>
-    </section>
+      <div class="diary-section-content">
+        <div class="diary-note-content">
+          <%= simple_format(@car.detailed_note) %>
+        </div>
+      </div>
+    </div>
   <% end %>
 
   <% if @car.reference_url.present? %>
-    <section class="detail-section">
-      <h2>参考URL</h2>
-      <p><%= link_to @car.reference_url, @car.reference_url, target: "_blank", rel: "noopener noreferrer" %></p>
-    </section>
+    <div class="diary-section">
+      <div class="diary-section-header">
+        <h2>参考URL</h2>
+      </div>
+      <div class="diary-section-content">
+        <p><%= link_to @car.reference_url, @car.reference_url, target: "_blank", rel: "noopener noreferrer" %></p>
+      </div>
+    </div>
   <% end %>
 
-  <section class="detail-section detail-meta">
+  <div class="diary-meta-section">
     <p>登録日: <%= @car.created_at.strftime("%Y年%m月%d日 %H:%M") %></p>
     <p>更新日: <%= @car.updated_at.strftime("%Y年%m月%d日 %H:%M") %></p>
-  </section>
+  </div>
+
+  <div class="diary-danger-zone">
+    <%= button_to t('cars.show.delete'), @car, method: :delete,
+        class: "btn btn-danger",
+        data: { turbo_confirm: t('cars.show.delete_confirm') } %>
+  </div>
 </div>
 
-<div class="danger-zone">
-  <%= button_to t('cars.show.delete'), @car, method: :delete,
-      class: "btn btn-danger",
-      data: { turbo_confirm: t('cars.show.delete_confirm') } %>
-</div>
+<style>
+  .rating-display {
+    margin: var(--space-md) 0;
+  }
+
+  .rating-display .rating {
+    font-size: 20px;
+    color: var(--color-accent-gold);
+  }
+
+  .grade-info-badge {
+    margin-bottom: var(--space-md);
+    padding: var(--space-sm) var(--space-md);
+    background: var(--color-bg-old-paper);
+    border-radius: var(--radius-sm);
+    display: inline-block;
+  }
+
+  .grade-name {
+    font-weight: 600;
+  }
+
+  .grade-model-code {
+    color: var(--color-text-secondary);
+    font-size: 13px;
+  }
+
+  .grades-list {
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  .grade-card {
+    background: var(--color-bg-paper);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: var(--space-md);
+  }
+
+  .grade-card h3 {
+    margin: 0 0 var(--space-sm) 0;
+    font-size: 16px;
+  }
+
+  .grade-spec-count {
+    color: var(--color-text-secondary);
+    font-size: 13px;
+    margin-bottom: var(--space-sm);
+  }
+
+  .grade-actions {
+    display: flex;
+    gap: var(--space-xs);
+    flex-wrap: wrap;
+  }
+
+  .section-action {
+    margin-top: var(--space-md);
+    padding-top: var(--space-md);
+    border-top: 1px dashed var(--color-border);
+  }
+
+  .image-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: var(--space-md);
+  }
+
+  .gallery-item {
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+  }
+
+  .gallery-image {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+</style>

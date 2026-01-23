@@ -1,7 +1,7 @@
-<%= form_with(model: [@car, @grade], local: true) do |form| %>
+<%= form_with(model: [@car, @grade], local: true, class: "grade-form") do |form| %>
   <% if @grade.errors.any? %>
-    <div id="error_explanation">
-      <h2><%= pluralize(@grade.errors.count, "error") %> prohibited this grade from being saved:</h2>
+    <div class="error-messages">
+      <h3><%= t('cars.form.errors', count: @grade.errors.count) %></h3>
       <ul>
         <% @grade.errors.full_messages.each do |message| %>
           <li><%= message %></li>
@@ -10,23 +10,153 @@
     </div>
   <% end %>
 
-  <div class="form-group">
-    <%= form.label :name %>
-    <%= form.text_field :name, class: 'form-control', placeholder: t('activerecord.attributes.grade.name') %>
+  <div class="form-section">
+    <h3>グレード情報</h3>
+
+    <% if @grade.is_base_grade? %>
+      <%= form.hidden_field :is_base_grade, value: true %>
+      <div class="base-grade-notice">
+        <p>これは基本グレードです。グレード名・型式は任意入力です。</p>
+      </div>
+    <% end %>
+
+    <div class="form-group">
+      <%= form.label :name %>
+      <%= form.text_field :name, class: 'form-control', placeholder: @grade.is_base_grade? ? '例: X Four（空欄可）' : t('activerecord.attributes.grade.name') %>
+      <% if @grade.is_base_grade? %>
+        <small class="hint">空欄の場合は「基本グレード」として表示されます</small>
+      <% end %>
+    </div>
+
+    <div class="form-group">
+      <%= form.label :model_code %>
+      <%= form.text_field :model_code, class: 'form-control', placeholder: t('activerecord.attributes.grade.model_code') %>
+    </div>
+
+    <% unless @grade.is_base_grade? %>
+      <div class="form-group">
+        <%= form.label :is_base_grade %>
+        <%= form.check_box :is_base_grade, class: 'form-check-input' %>
+        <small class="form-text text-muted"><%= t('activerecord.attributes.grade.is_base_grade') %></small>
+      </div>
+    <% end %>
   </div>
 
-  <div class="form-group">
-    <%= form.label :model_code %>
-    <%= form.text_field :model_code, class: 'form-control', placeholder: t('activerecord.attributes.grade.model_code') %>
+  <div class="form-section">
+    <h3>スペック情報</h3>
+
+    <div class="spec-fields-container">
+      <%= form.fields_for :spec_values do |spec_form| %>
+        <% spec_value = spec_form.object %>
+        <%= render 'shared/spec_value_fields',
+            form: spec_form,
+            spec_value: spec_value,
+            fetched_specs: @fetched_specs %>
+      <% end %>
+    </div>
   </div>
 
-  <div class="form-group">
-    <%= form.label :is_base_grade %>
-    <%= form.check_box :is_base_grade, class: 'form-check-input' %>
-    <small class="form-text text-muted"><%= t('activerecord.attributes.grade.is_base_grade') %></small>
-  </div>
-
-  <div class="actions">
+  <div class="form-actions">
     <%= form.submit class: 'btn btn-primary' %>
+    <%= link_to 'キャンセル', car_path(@car), class: 'btn btn-secondary' %>
   </div>
 <% end %>
+
+<style>
+  .grade-form .form-section {
+    margin-bottom: var(--space-lg);
+    padding: var(--space-md);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+
+  .grade-form .form-section h3 {
+    margin-top: 0;
+    margin-bottom: var(--space-md);
+    padding-bottom: var(--space-sm);
+    border-bottom: 2px solid var(--color-accent-green);
+  }
+
+  .base-grade-notice {
+    padding: var(--space-sm);
+    background: #e8f4fd;
+    border-radius: var(--radius-sm);
+    margin-bottom: var(--space-md);
+  }
+
+  .base-grade-notice p {
+    margin: 0;
+    color: #004085;
+  }
+
+  .spec-fields-container {
+    display: grid;
+    gap: var(--space-sm);
+  }
+
+  .spec-field {
+    padding: var(--space-sm);
+    background: var(--color-bg-cream);
+    border-radius: var(--radius-sm);
+  }
+
+  .spec-field-row {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-md);
+  }
+
+  .spec-label {
+    min-width: 140px;
+    font-weight: 500;
+    padding-top: 8px;
+  }
+
+  .spec-input-wrapper {
+    flex: 1;
+  }
+
+  .spec-input {
+    width: 100%;
+  }
+
+  .fetched-value-hint {
+    margin-top: var(--space-xs);
+    padding: var(--space-xs);
+    background: #e8f4fd;
+    border-radius: var(--radius-xs);
+  }
+
+  .apply-fetched-btn {
+    margin-left: var(--space-xs);
+    padding: 2px 8px;
+    font-size: 0.75rem;
+  }
+
+  .form-actions {
+    display: flex;
+    gap: var(--space-md);
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // AI取得値を適用するボタンのイベントリスナー
+    document.querySelectorAll('.apply-fetched-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var value = this.dataset.value;
+        var field = this.closest('.spec-field');
+        var input = field.querySelector('.spec-input');
+        if (input) {
+          input.value = value;
+          // ヒントを非表示にする
+          var hint = this.closest('.fetched-value-hint');
+          if (hint) {
+            hint.style.display = 'none';
+          }
+        }
+      });
+    });
+  });
+</script>

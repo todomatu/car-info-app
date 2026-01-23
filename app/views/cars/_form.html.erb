@@ -1,4 +1,4 @@
-<%= form_with(model: car, class: "car-form") do |form| %>
+<%= form_with(model: car, class: "diary-form") do |form| %>
   <% if car.errors.any? %>
     <div class="error-messages">
       <h3><%= t('cars.form.errors', count: car.errors.count) %></h3>
@@ -10,54 +10,93 @@
     </div>
   <% end %>
 
-  <div class="form-section">
+  <div class="diary-form-section">
     <h3>基本情報</h3>
 
     <div class="form-group">
       <%= form.label :name %>
-      <%= form.text_field :name, placeholder: "例: プリウス", required: true %>
+      <%= form.text_field :name, placeholder: "例: プリウス", required: true, class: "diary-input" %>
     </div>
 
     <div class="form-row">
       <div class="form-group">
         <%= form.label :maker %>
-        <%= form.text_field :maker, placeholder: "例: トヨタ" %>
+        <%= form.text_field :maker, placeholder: "例: トヨタ", class: "diary-input" %>
       </div>
 
       <div class="form-group">
         <%= form.label :year %>
-        <%= form.number_field :year, placeholder: "例: 2024", min: 1900, max: 2030 %>
+        <%= form.number_field :year, placeholder: "例: 2024", min: 1900, max: 2030, class: "diary-input" %>
       </div>
     </div>
 
     <div class="form-group">
       <%= form.label :body_type %>
-      <%= form.select :body_type, Car::BODY_TYPES, { include_blank: "選択してください" } %>
+      <%= form.select :body_type, Car::BODY_TYPES, { include_blank: "選択してください" }, class: "diary-input" %>
     </div>
   </div>
 
-  <div class="form-section">
+  <%# デフォルトグレードのスペック入力セクション %>
+  <% default_grade = car.grades.find { |g| g.is_base_grade? } || car.grades.first %>
+  <% if default_grade %>
+    <%= form.fields_for :grades, [default_grade] do |grade_form| %>
+      <%= grade_form.hidden_field :is_base_grade, value: true %>
+
+      <div class="diary-form-section">
+        <h3>スペック情報</h3>
+        <p class="section-hint">基本的なスペック情報を入力できます（すべて任意）</p>
+
+        <details class="grade-details"<%= car.persisted? ? ' open' : '' %>>
+          <summary>グレード名・型式（任意）</summary>
+          <div class="grade-optional-fields">
+            <div class="form-group">
+              <%= grade_form.label :name, 'グレード名' %>
+              <%= grade_form.text_field :name, class: 'diary-input', placeholder: "例: X Four" %>
+              <small class="hint">空欄の場合は「基本グレード」として表示されます</small>
+            </div>
+
+            <div class="form-group">
+              <%= grade_form.label :model_code, '型式' %>
+              <%= grade_form.text_field :model_code, class: 'diary-input', placeholder: "例: ZVW50" %>
+            </div>
+          </div>
+        </details>
+
+        <div class="spec-fields-container">
+          <%= grade_form.fields_for :spec_values do |spec_form| %>
+            <% spec_value = spec_form.object %>
+            <%= render 'shared/spec_value_fields',
+                form: spec_form,
+                spec_value: spec_value,
+                fetched_specs: @fetched_specs %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  <% end %>
+
+  <div class="diary-form-section">
     <h3>メモ</h3>
 
     <div class="form-group">
       <%= form.label :quick_note %>
       <small class="hint">ネット閲覧中にサッと記録するメモ</small>
-      <%= form.textarea :quick_note, rows: 3, placeholder: "気になった点をサッとメモ..." %>
+      <%= form.textarea :quick_note, rows: 3, placeholder: "気になった点をサッとメモ...", class: "diary-textarea" %>
     </div>
 
     <div class="form-group">
       <%= form.label :detailed_note %>
       <small class="hint">時間がある時に追記・整理する詳細メモ</small>
-      <%= form.textarea :detailed_note, rows: 6, placeholder: "詳細な感想や所感..." %>
+      <%= form.textarea :detailed_note, rows: 6, placeholder: "詳細な感想や所感...", class: "diary-textarea" %>
     </div>
   </div>
 
-  <div class="form-section">
+  <div class="diary-form-section">
     <h3>その他</h3>
 
     <div class="form-group">
       <%= form.label :reference_url %>
-      <%= form.url_field :reference_url, placeholder: "https://..." %>
+      <%= form.url_field :reference_url, placeholder: "https://...", class: "diary-input" %>
     </div>
 
     <div class="form-group">
@@ -90,12 +129,137 @@
     <% end %>
   </div>
 
-  <p class="hint" style="margin-bottom: var(--space-lg); padding: var(--space-md); background: var(--color-bg-cream); border-radius: var(--radius-sm);">
-    ※ スペック情報（エンジン、サイズ、安全装備など）は、車を登録後にグレードを追加して入力できます。
-  </p>
-
-  <div class="form-actions">
+  <div class="diary-form-actions">
     <%= form.submit t('cars.form.save'), class: "btn btn-primary" %>
     <%= link_to "キャンセル", cars_path, class: "btn btn-secondary" %>
   </div>
 <% end %>
+
+<style>
+  .grade-details {
+    margin-bottom: var(--space-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: var(--space-sm);
+    background: var(--color-bg-paper);
+  }
+
+  .grade-details summary {
+    cursor: pointer;
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+  }
+
+  .grade-details[open] summary {
+    margin-bottom: var(--space-sm);
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: var(--space-sm);
+  }
+
+  .grade-optional-fields {
+    padding-top: var(--space-sm);
+  }
+
+  .section-hint {
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: var(--space-md);
+  }
+
+  .spec-fields-container {
+    display: grid;
+    gap: var(--space-sm);
+  }
+
+  .spec-field {
+    padding: var(--space-sm);
+    background: var(--color-bg-paper);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+  }
+
+  .spec-field-row {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-md);
+  }
+
+  .spec-label {
+    min-width: 140px;
+    font-weight: 500;
+    padding-top: 8px;
+    color: var(--color-text-secondary);
+  }
+
+  .spec-input-wrapper {
+    flex: 1;
+  }
+
+  .spec-input {
+    width: 100%;
+    background: var(--color-bg-paper);
+    border: none;
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--space-sm);
+  }
+
+  .spec-input:focus {
+    outline: none;
+    border-bottom-color: var(--color-accent-green);
+  }
+
+  .fetched-value-hint {
+    margin-top: var(--space-xs);
+    padding: var(--space-xs);
+    background: #e8f4fd;
+    border-radius: var(--radius-xs);
+  }
+
+  .apply-fetched-btn {
+    margin-left: var(--space-xs);
+    padding: 2px 8px;
+    font-size: 0.75rem;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-md);
+  }
+
+  @media (max-width: 768px) {
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+
+    .spec-field-row {
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .spec-label {
+      min-width: auto;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // AI取得値を適用するボタンのイベントリスナー
+    document.querySelectorAll('.apply-fetched-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var value = this.dataset.value;
+        var field = this.closest('.spec-field');
+        var input = field.querySelector('.spec-input');
+        if (input) {
+          input.value = value;
+          // ヒントを非表示にする
+          var hint = this.closest('.fetched-value-hint');
+          if (hint) {
+            hint.style.display = 'none';
+          }
+        }
+      });
+    });
+  });
+</script>
