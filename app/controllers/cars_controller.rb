@@ -58,15 +58,19 @@ class CarsController < ApplicationController
 
   # POST /cars/1/fetch_specs
   def fetch_specs
-    fetcher = CarSpecFetcher.new(@car.name, @car.reference_url)
-    result = fetcher.fetch_specs
+    service = SpecSearchService.new(
+      car_name: @car.name,
+      maker: @car.maker
+    )
 
-    if result[:error]
-      redirect_to edit_car_path(@car), alert: result[:error], status: :see_other
+    service.find_best_match
+
+    if service.found?
+      session[:fetched_specs] = service.result[:specs]
+      session[:fetched_specs_source] = service.result[:source]
+      redirect_to edit_car_path(@car), notice: service.success_message, status: :see_other
     else
-      session[:fetched_specs] = result[:specs]
-      session[:fetched_specs_source] = result[:source]
-      redirect_to edit_car_path(@car), notice: t('cars.messages.specs_fetched'), status: :see_other
+      redirect_to edit_car_path(@car), alert: service.not_found_message, status: :see_other
     end
   end
 

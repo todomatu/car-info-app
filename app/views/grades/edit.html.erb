@@ -12,7 +12,7 @@
   <div class="ai-fetch-section" style="margin-bottom: 20px; padding: 15px; background: #f0f4f8; border-radius: 4px;">
     <h3 style="margin-top: 0;">🔍 スペック情報を取得</h3>
     <p>マスターデータから車のスペック情報を自動取得します。</p>
-    <%= button_to "スペック情報を取得", car_grade_fetch_specs_path(@car, @grade), method: :post, class: 'btn btn-info' %>
+    <%= button_to "スペック情報を取得", fetch_specs_car_grade_path(@car, @grade), method: :post, class: 'btn btn-info' %>
     <p class="hint" style="margin-top: 10px; font-size: 0.85em; color: #666;">
       💡 車名に「旧」「クラシック」を含めると旧車データを優先します
     </p>
