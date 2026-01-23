@@ -23,24 +23,34 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
-    <header class="site-header">
-      <div class="container">
-        <h1 class="site-title"><%= link_to "Car Info", root_path %></h1>
-        <p class="site-tagline">私の車図鑑</p>
-      </div>
-      <div class="header-decoration"></div>
-    </header>
+  <body class="diary-layout">
+    <div class="diary-background"></div>
+    <div class="dimmed-overlay" data-focus-target="overlay"></div>
 
-    <main class="container">
-      <%= yield %>
-    </main>
+    <div class="diary-content">
+      <header class="site-header">
+        <div class="container">
+          <h1 class="site-title"><%= link_to "Car Info", root_path %></h1>
+          <p class="site-tagline">私の車図鑑</p>
+          <nav class="site-nav">
+            <%= link_to "マイコレクション", cars_path %>
+            <%= link_to "気になる記事", articles_path %>
+            <%= link_to "使用場所マップ", locations_path %>
+          </nav>
+        </div>
+        <div class="header-decoration"></div>
+      </header>
 
-    <footer class="site-footer">
-      <div class="container">
-        <p>Car Info</p>
-        <p class="footer-sub">大切な車の記録をここに</p>
-      </div>
-    </footer>
+      <main class="container">
+        <%= yield %>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container">
+          <p>Car Info</p>
+          <p class="footer-sub">大切な車の記録をここに</p>
+        </div>
+      </footer>
+    </div>
   </body>
 </html>

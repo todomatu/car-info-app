@@ -14,7 +14,7 @@ body.diary-layout {
   left: 0;
   width: 100%;
   height: 100%;
-  background-image: url('background-diary.jpg');
+  background-image: url('/images/diary-background.jpg');
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
@@ -295,6 +295,274 @@ body.diary-layout {
 
   .diary-nav-link {
     padding: 6px 12px;
+    font-size: 13px;
+  }
+}
+
+/* ==============================================
+   ナビゲーション
+   ============================================== */
+
+.site-nav {
+  display: flex;
+  gap: var(--space-lg);
+  margin-top: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: 1px dashed var(--color-border);
+}
+
+.site-nav a {
+  color: var(--color-text-heading);
+  text-decoration: none;
+  font-size: 14px;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  transition: all 0.2s ease;
+}
+
+.site-nav a:hover {
+  background: var(--color-bg-cream);
+  color: var(--color-accent-green);
+}
+
+@media (max-width: 768px) {
+  .site-nav {
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  .site-nav a {
+    font-size: 13px;
+  }
+}
+
+/* ==============================================
+   詳細画面 - 日記帳スタイル
+   ============================================== */
+
+.diary-detail-page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: var(--space-xl);
+}
+
+.diary-detail-header {
+  text-align: center;
+  margin-bottom: var(--space-xl);
+  padding-bottom: var(--space-lg);
+  border-bottom: 2px solid var(--color-accent-green);
+}
+
+.diary-detail-header h1 {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  color: var(--color-text-heading);
+  margin-bottom: var(--space-md);
+}
+
+.diary-detail-header .header-actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-md);
+}
+
+.diary-section {
+  background: var(--color-bg-cream);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-lg);
+  overflow: hidden;
+}
+
+.diary-section-header {
+  background: var(--color-bg-old-paper);
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.diary-section-header h2 {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  color: var(--color-text-heading);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.diary-section-header h2::before {
+  content: '◆';
+  font-size: 12px;
+  color: var(--color-accent-green);
+}
+
+.diary-section-content {
+  padding: var(--space-lg);
+}
+
+.diary-detail-list {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.diary-detail-item {
+  display: flex;
+  padding: var(--space-sm) 0;
+  border-bottom: 1px dashed var(--color-border);
+}
+
+.diary-detail-item:last-child {
+  border-bottom: none;
+}
+
+.diary-detail-item dt {
+  min-width: 140px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.diary-detail-item dd {
+  flex: 1;
+  margin: 0;
+  color: var(--color-text-primary);
+}
+
+.diary-note-content {
+  background: var(--color-bg-paper);
+  padding: var(--space-md);
+  border-radius: var(--radius-sm);
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+.diary-meta-section {
+  text-align: center;
+  padding: var(--space-lg);
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+
+.diary-danger-zone {
+  text-align: center;
+  margin-top: var(--space-xl);
+  padding-top: var(--space-lg);
+  border-top: 1px dashed var(--color-border);
+}
+
+/* ==============================================
+   フォーム画面 - 日記帳スタイル
+   ============================================== */
+
+.diary-form-page {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: var(--space-xl);
+}
+
+.diary-form-header {
+  text-align: center;
+  margin-bottom: var(--space-xl);
+}
+
+.diary-form-header h1 {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  color: var(--color-text-heading);
+}
+
+.diary-form {
+  background: var(--color-bg-cream);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-xl);
+}
+
+.diary-form-section {
+  margin-bottom: var(--space-xl);
+  padding-bottom: var(--space-lg);
+  border-bottom: 1px dashed var(--color-border);
+}
+
+.diary-form-section:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.diary-form-section h3 {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  color: var(--color-text-heading);
+  margin-bottom: var(--space-md);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.diary-form-section h3::before {
+  content: '▸';
+  color: var(--color-accent-green);
+}
+
+.diary-input {
+  background: var(--color-bg-paper);
+  border: none;
+  border-bottom: 2px solid var(--color-border);
+  padding: var(--space-sm) var(--space-md);
+  font-size: 15px;
+  width: 100%;
+  transition: border-color 0.2s ease;
+}
+
+.diary-input:focus {
+  outline: none;
+  border-bottom-color: var(--color-accent-green);
+}
+
+.diary-textarea {
+  background: var(--color-bg-paper);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-md);
+  font-size: 15px;
+  line-height: 1.8;
+  width: 100%;
+  min-height: 120px;
+  resize: vertical;
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 28px,
+    var(--color-border) 28px,
+    var(--color-border) 29px
+  );
+  background-position: 0 var(--space-md);
+}
+
+.diary-textarea:focus {
+  outline: none;
+  border-color: var(--color-accent-green);
+}
+
+.diary-form-actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+}
+
+@media (max-width: 768px) {
+  .diary-detail-page,
+  .diary-form-page {
+    padding: var(--space-lg);
+  }
+
+  .diary-detail-item {
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .diary-detail-item dt {
+    min-width: auto;
     font-size: 13px;
   }
 }

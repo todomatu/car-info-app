@@ -2,17 +2,31 @@ class LocationsController < ApplicationController
   before_action :set_location, only: %i[show edit update destroy]
 
   def index
-    @locations = Location.recent.page(params[:page]).per(10)
-    @location_type_filter = params[:type]
-    @locations = @locations.by_type(@location_type_filter) if @location_type_filter.present?
+    @car_filter = params[:car_id]
+
+    # 地図用：全ロケーションデータ（フィルター適用）
+    @all_locations = Location.includes(:cars).recent
+    if @car_filter.present?
+      @all_locations = @all_locations.joins(:car_locations).where(car_locations: { car_id: @car_filter })
+    end
+
+    # カードリスト用：ページネーション
+    @locations = @all_locations.page(params[:page]).per(10)
+
+    # サイドバー用：車一覧
+    @cars = Car.select(:id, :name, :maker).order(:maker, :name)
   end
 
   def show
-    @car_locations = @location.car_locations.recent
+    @car_locations = @location.car_locations.includes(:car)
+    @articles = @location.articles.recent
   end
 
   def new
     @location = Location.new
+    # 地図クリックからの座標を受け取る
+    @location.latitude = params[:lat] if params[:lat].present?
+    @location.longitude = params[:lng] if params[:lng].present?
   end
 
   def create
@@ -47,6 +61,6 @@ class LocationsController < ApplicationController
   end
 
   def location_params
-    params.require(:location).permit(:name, :latitude, :longitude, :description, :location_type)
+    params.require(:location).permit(:name, :latitude, :longitude, :description)
   end
 end

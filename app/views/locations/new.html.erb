@@ -1,3 +1,8 @@
+<% content_for :head do %>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<% end %>
+
 <div class="container">
   <div class="page-header">
     <h1>📍 新しいロケーションを追加</h1>
@@ -6,7 +11,130 @@
     </p>
   </div>
 
-  <div class="form-container" style="max-width: 500px; margin: 0 auto;">
-    <%= render 'form', location: @location %>
+  <% if @location.latitude.present? && @location.longitude.present? %>
+    <div class="coords-notice" style="background: #e3f2fd; border: 1px solid #90caf9; padding: 12px; border-radius: 4px; margin-bottom: 20px;">
+      <p style="margin: 0;">📍 地図から選択された座標が入力されています: <strong><%= @location.latitude %>, <%= @location.longitude %></strong></p>
+    </div>
+  <% end %>
+
+  <div class="new-location-layout">
+    <div class="form-container">
+      <%= render 'form', location: @location %>
+    </div>
+
+    <div class="preview-map-container">
+      <h3>位置を確認</h3>
+      <p class="hint">地図をクリックして座標を変更できます</p>
+      <div id="preview-map"></div>
+    </div>
   </div>
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // 初期座標（フォームの値、またはデフォルト）
+  const latInput = document.querySelector('input[name="location[latitude]"]');
+  const lngInput = document.querySelector('input[name="location[longitude]"]');
+
+  let initialLat = parseFloat(latInput.value) || 35.6762;
+  let initialLng = parseFloat(lngInput.value) || 139.6503;
+  let hasInitialCoords = latInput.value && lngInput.value;
+
+  // 地図の初期化
+  const map = L.map('preview-map').setView([initialLat, initialLng], hasInitialCoords ? 15 : 5);
+
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    maxZoom: 19
+  }).addTo(map);
+
+  // マーカー（初期座標がある場合は表示）
+  let marker = null;
+  if (hasInitialCoords) {
+    marker = L.marker([initialLat, initialLng]).addTo(map);
+  }
+
+  // 地図クリックで座標を更新
+  map.on('click', function(e) {
+    const lat = e.latlng.lat.toFixed(6);
+    const lng = e.latlng.lng.toFixed(6);
+
+    // フォームの値を更新
+    latInput.value = lat;
+    lngInput.value = lng;
+
+    // マーカーを更新
+    if (marker) {
+      map.removeLayer(marker);
+    }
+    marker = L.marker([e.latlng.lat, e.latlng.lng]).addTo(map);
+  });
+
+  // フォームの入力変更を監視して地図を更新
+  function updateMapFromInputs() {
+    const lat = parseFloat(latInput.value);
+    const lng = parseFloat(lngInput.value);
+
+    if (!isNaN(lat) && !isNaN(lng) && lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180) {
+      map.setView([lat, lng], 15);
+      if (marker) {
+        map.removeLayer(marker);
+      }
+      marker = L.marker([lat, lng]).addTo(map);
+    }
+  }
+
+  latInput.addEventListener('change', updateMapFromInputs);
+  lngInput.addEventListener('change', updateMapFromInputs);
+});
+</script>
+
+<style>
+.new-location-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: start;
+}
+
+.form-container {
+  max-width: 100%;
+}
+
+.preview-map-container {
+  position: sticky;
+  top: 20px;
+}
+
+.preview-map-container h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.preview-map-container .hint {
+  font-size: 12px;
+  color: #666;
+  margin: 0 0 10px;
+}
+
+#preview-map {
+  height: 350px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+  .new-location-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .preview-map-container {
+    order: -1;
+    position: static;
+  }
+
+  #preview-map {
+    height: 250px;
+  }
+}
+</style>

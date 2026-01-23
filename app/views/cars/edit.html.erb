@@ -1,7 +1,104 @@
 <% content_for :title, "#{@car.name} - #{t('cars.edit.title')}" %>
 
-<div class="page-header">
-  <h1><%= t('cars.edit.title') %>: <%= @car.name %></h1>
+<div class="diary-form-page">
+  <div class="diary-form-header">
+    <h1><%= t('cars.edit.title') %>: <%= @car.name %></h1>
+  </div>
+
+  <% if notice.present? %>
+    <div class="notice"><%= notice %></div>
+  <% end %>
+
+  <% if alert.present? %>
+    <div class="alert alert-danger"><%= alert %></div>
+  <% end %>
+
+  <%# AI自動スペック取得セクション %>
+  <% if @car.persisted? %>
+    <div class="ai-fetch-section">
+      <div class="ai-fetch-header">
+        <h3>AIスペック自動取得</h3>
+      </div>
+      <div class="ai-fetch-content">
+        <p class="hint">車名と参考URLを元に、AIがスペック情報を自動取得します。</p>
+        <%= button_to 'AIでスペックを取得', fetch_specs_car_path(@car),
+            method: :post,
+            class: 'btn btn-info',
+            data: { turbo: false, disable_with: '取得中...' } %>
+
+        <% if @fetched_specs.present? %>
+          <div class="fetched-specs-notice">
+            <p><strong>スペック情報を取得しました！</strong></p>
+            <% if @fetched_specs_source %>
+              <p class="text-muted">取得元: <%= @fetched_specs_source %></p>
+            <% end %>
+            <p>下のフォームで「適用」ボタンをクリックして値を反映してください。</p>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+
+  <%= render "form", car: @car %>
 </div>
 
-<%= render "form", car: @car %>
+<style>
+  .ai-fetch-section {
+    margin-bottom: var(--space-xl);
+    background: var(--color-bg-cream);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  .ai-fetch-header {
+    background: linear-gradient(135deg, #e8f4fd 0%, #d1e9fb 100%);
+    padding: var(--space-md) var(--space-lg);
+    border-bottom: 1px solid #b8daff;
+  }
+
+  .ai-fetch-header h3 {
+    margin: 0;
+    color: #004085;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  .ai-fetch-header h3::before {
+    content: '🤖';
+  }
+
+  .ai-fetch-content {
+    padding: var(--space-lg);
+  }
+
+  .ai-fetch-content .hint {
+    color: #004085;
+    margin-bottom: var(--space-md);
+  }
+
+  .fetched-specs-notice {
+    margin-top: var(--space-md);
+    padding: var(--space-md);
+    background: #d4edda;
+    border: 1px solid #c3e6cb;
+    border-radius: var(--radius-sm);
+    color: #155724;
+  }
+
+  .alert-danger {
+    padding: var(--space-md);
+    background: #f8d7da;
+    border: 1px solid #f5c6cb;
+    border-radius: var(--radius-sm);
+    color: #721c24;
+    margin-bottom: var(--space-md);
+  }
+
+  .form-subtitle {
+    color: var(--color-text-secondary);
+    margin-top: var(--space-sm);
+  }
+</style>

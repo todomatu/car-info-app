@@ -1,11 +1,17 @@
 <% content_for :title, '気になる記事' %>
 
 <div class="page-header">
-  <h1>📰 気になる記事</h1>
+  <h1>気になる記事</h1>
   <% if @selected_car %>
     <span class="filter-badge">
       <%= @selected_car.maker %> <%= @selected_car.name %> の記事
-      <%= link_to "✕", articles_path, class: "clear-filter" %>
+      <%= link_to "×", articles_path(location_id: params[:location_id]), class: "clear-filter" %>
+    </span>
+  <% end %>
+  <% if @selected_location %>
+    <span class="filter-badge">
+      <%= @selected_location.name %> の記事
+      <%= link_to "×", articles_path(car_id: params[:car_id]), class: "clear-filter" %>
     </span>
   <% end %>
 </div>
@@ -14,14 +20,37 @@
   <div class="notice"><%= notice %></div>
 <% end %>
 
-<!-- 車でフィルタリング -->
-<div class="article-filter">
-  <label>車で絞り込み:</label>
-  <%= select_tag :car_filter,
-      options_from_collection_for_select(@cars, :id, ->(c) { "#{c.maker} #{c.name}" }, params[:car_id]),
-      include_blank: "すべての記事",
-      onchange: "window.location.href = this.value ? '/articles?car_id=' + this.value : '/articles'" %>
+<!-- フィルタリング -->
+<div class="article-filters">
+  <div class="article-filter">
+    <label>車で絞り込み:</label>
+    <%= select_tag :car_filter,
+        options_from_collection_for_select(@cars, :id, ->(c) { "#{c.maker} #{c.name}" }, params[:car_id]),
+        include_blank: "すべて",
+        onchange: "updateFilters()" %>
+  </div>
+
+  <div class="article-filter">
+    <label>ロケーションで絞り込み:</label>
+    <%= select_tag :location_filter,
+        options_from_collection_for_select(@locations, :id, :name, params[:location_id]),
+        include_blank: "すべて",
+        onchange: "updateFilters()" %>
+  </div>
 </div>
+
+<script>
+function updateFilters() {
+  const carId = document.querySelector('select[name="car_filter"]').value;
+  const locationId = document.querySelector('select[name="location_filter"]').value;
+  let url = '/articles';
+  const params = [];
+  if (carId) params.push('car_id=' + carId);
+  if (locationId) params.push('location_id=' + locationId);
+  if (params.length > 0) url += '?' + params.join('&');
+  window.location.href = url;
+}
+</script>
 
 <!-- 新規記事追加フォーム -->
 <div class="article-form-section">
@@ -50,6 +79,15 @@
     <div class="form-group">
       <%= f.label :comment, "コメント" %>
       <%= f.text_area :comment, rows: 3, placeholder: "記事についてのコメント（任意）" %>
+    </div>
+
+    <!-- ロケーション選択 -->
+    <div class="form-group">
+      <%= f.label :location_id, "関連ロケーション（任意）" %>
+      <%= f.select :location_id,
+          options_from_collection_for_select(@locations, :id, :name),
+          { include_blank: "選択なし" },
+          class: "form-control" %>
     </div>
 
     <!-- 車との紐付け（複数選択可） -->
@@ -88,6 +126,13 @@
           </div>
         <% end %>
 
+        <!-- 紐付けられたロケーションを表示 -->
+        <% if article.location.present? %>
+          <div class="article-location">
+            <%= link_to article.location.name, location_path(article.location), class: "location-badge" %>
+          </div>
+        <% end %>
+
         <% if article.comment.present? %>
           <div class="article-comment">
             <%= simple_format article.comment %>
@@ -109,3 +154,63 @@
 </div>
 
 <%= paginate @articles %>
+
+<style>
+.article-filters {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.article-filter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.article-filter label {
+  font-size: 14px;
+  color: #666;
+}
+
+.article-filter select {
+  padding: 6px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.filter-badge {
+  display: inline-block;
+  background: #e3f2fd;
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 14px;
+  margin-left: 10px;
+}
+
+.clear-filter {
+  margin-left: 8px;
+  color: #666;
+  text-decoration: none;
+}
+
+.article-location {
+  margin-top: 8px;
+}
+
+.location-badge {
+  display: inline-block;
+  background: #e8f5e9;
+  color: #2e7d32;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.location-badge:hover {
+  background: #c8e6c9;
+}
+</style>

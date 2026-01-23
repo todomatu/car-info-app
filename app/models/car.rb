@@ -11,7 +11,9 @@ class Car < ApplicationRecord
   validates :rating, numericality: { in: 1..5, allow_nil: true }
   validates :year, numericality: { greater_than: 1900, less_than_or_equal_to: 2030, allow_nil: true }
 
-  accepts_nested_attributes_for :grades, allow_destroy: true
+  accepts_nested_attributes_for :grades, allow_destroy: true, reject_if: :all_blank
+
+  after_create :create_default_grade
 
   BODY_TYPES = %w[セダン SUV ハッチバック ワゴン クーペ ミニバン 軽自動車 オープン その他].freeze
   DRIVE_SYSTEMS = %w[FF FR MR RR 4WD AWD その他].freeze
@@ -30,4 +32,25 @@ class Car < ApplicationRecord
 
   scope :recent, -> { order(updated_at: :desc) }
   scope :by_maker, ->(maker) { where(maker: maker) }
+
+  # デフォルトグレードを取得
+  def default_grade
+    grades.find_by(is_base_grade: true)
+  end
+
+  # デフォルトグレードが存在するか確認
+  def has_default_grade?
+    grades.exists?(is_base_grade: true)
+  end
+
+  # デフォルトグレードを確保（存在しなければ作成）
+  def ensure_default_grade
+    default_grade || grades.create!(is_base_grade: true)
+  end
+
+  private
+
+  def create_default_grade
+    grades.create!(is_base_grade: true) unless has_default_grade?
+  end
 end

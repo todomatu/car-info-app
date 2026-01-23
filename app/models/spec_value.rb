@@ -12,6 +12,7 @@ class SpecValue < ApplicationRecord
     displacement horsepower fuel_type fuel_efficiency torque_specs
     length_mm width_mm height_mm wheelbase_mm ground_clearance_mm
     brake_type tire_size safety_features
+    transmission_type generation
   ].freeze
 
   validates :spec_key, presence: true, inclusion: { in: SPEC_KEYS }
