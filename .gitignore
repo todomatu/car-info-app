@@ -41,3 +41,7 @@
 *.swp
 *.swo
 *~
+
+# Seed data files (keep templates, ignore actual data)
+/db/seeds/*.csv
+!/db/seeds/*_template.csv

@@ -140,8 +140,9 @@ function updateFilters() {
         <% end %>
 
         <div class="article-actions">
-          <%= link_to "削除", article_path(article), method: :delete,
-              data: { turbo_confirm: "この記事を削除しますか？" }, class: "btn btn-small btn-danger" %>
+          <%= button_to "削除", article_path(article), method: :delete,
+              data: { turbo_confirm: "この記事を削除しますか？" },
+              class: "btn btn-small btn-danger", form: { style: "display: inline;" } %>
         </div>
       </div>
     <% end %>

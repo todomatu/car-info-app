@@ -126,8 +126,9 @@
               <div class="grade-actions">
                 <%= link_to t('show'), car_grade_path(@car, grade), class: 'btn btn-sm btn-primary' %>
                 <%= link_to t('edit'), edit_car_grade_path(@car, grade), class: 'btn btn-sm btn-secondary' %>
-                <%= link_to t('delete'), car_grade_path(@car, grade), method: :delete,
-                    data: { confirm: t('are_you_sure') }, class: 'btn btn-sm btn-danger' %>
+                <%= button_to t('delete'), car_grade_path(@car, grade), method: :delete,
+                    data: { turbo_confirm: t('are_you_sure') },
+                    class: 'btn btn-sm btn-danger', form: { style: "display: inline;" } %>
               </div>
             </div>
           <% end %>
